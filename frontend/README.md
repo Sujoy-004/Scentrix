@@ -6,18 +6,18 @@ Next.js 16 (TypeScript) application for anonymous fragrance discovery: an adapti
 
 | Route | Component | Purpose |
 |-------|-----------|---------|
-| `/` | CatalogPage | Fragrance grid with search and accord family filters |
+| `/` | `page.tsx` (home) | Fragrance grid with search and accord family filters |
 | `/quiz` | StandardQuiz | Adaptive preference quiz with confidence-based extension |
-| `/recommendations` | RecommendationsPage | 3-state recommendations with StateIndicator |
-| `/families` | FamiliesPage | Fragrance family browse/directory |
-| `/families/[family]` | FamilyPage | Fragrances within one olfactory family |
-| `/fragrances/[id]` | FragranceDetailPage | Single fragrance detail + rating control |
+| `/recommendations` | `recommendations/page.tsx` | 3-state recommendations with StateIndicator |
+| `/families` | `families/page.tsx` | Fragrance family browse/directory |
+| `/families/[family]` | `families/[family]/page.tsx` | Fragrances within one olfactory family |
+| `/fragrances/[id]` | `fragrances/[id]/page.tsx` | Single fragrance detail + rating control |
 
 There is no login, register, or profile surface — the product flow is anonymous end to end.
 
 ## Key Components
 
-- **StandardQuiz** — Adaptive quiz that rates fragrances on a signed 1–10 scale (1–4 Dislike, 5 Neutral, 6–10 Like), evaluates confidence, and requests extension questions when needed. Guest sessions are persisted in a process-local quiz session store (no Redis/Postgres).
+- **StandardQuiz** — Adaptive quiz that rates fragrances on a signed 1–10 scale (1–4 Dislike, 5 Neutral, 6–10 Like), evaluates confidence, and requests extension questions when needed. Quiz sessions are persisted server-side in the database (`quiz_sessions` table, 30-minute TTL) — no Redis required. See [`../docs/architecture.md`](../docs/architecture.md).
 - **StateIndicator** — Visual badge showing the user's current recommendation state (0–2: Anonymous, Quiz User/Cold, Warm) with strategy description, next-action CTA, and progress bars for state transitions.
 - **RatingControls** — Shared Dislike/Neutral/Love selector mapping to the signed scale: Dislike=3, Neutral=5, Love=9. Each selection feeds the local quiz store, which the `/recommendations/guest` request forwards to the backend.
 - **FragranceCard** — Clickable recommendation card (navigates to `/fragrances/[id]`) with match score, recommendation reason, and the inline Dislike/Neutral/Love rating.
@@ -50,7 +50,11 @@ npm run test:e2e     # Playwright E2E tests
 
 ## Production
 
-Build with `npm run build` then `npm start`. For Docker-based deployment, see the root `Dockerfile` and `DEPLOYMENT.md`.
+Build with `npm run build` then `npm start` for local production testing. The live frontend is deployed to Cloudflare Workers via OpenNext (`npm run deploy`) — see [`../docs/deployment.md`](../docs/deployment.md) and [`../DEPLOYMENT.md`](../DEPLOYMENT.md). There is no root `Dockerfile`; the backend image is `backend/Dockerfile`.
+
+## Documentation
+
+- [Getting started](../docs/getting-started.md) · [User guide](../docs/user-guide.md) · [API reference](../docs/api.md) · [Configuration](../docs/configuration.md) · [Deployment](../docs/deployment.md)
 
 ## Architecture
 

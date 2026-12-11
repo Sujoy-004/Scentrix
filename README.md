@@ -103,6 +103,23 @@ Minimal by design — a FastAPI backend that owns all the logic, a Next.js front
 
 ---
 
+## Documentation
+
+| I want to… | Guide |
+|---|---|
+| Run it locally in minutes | [docs/getting-started.md](docs/getting-started.md) |
+| See how discovery works as a user | [docs/user-guide.md](docs/user-guide.md) |
+| Understand the architecture | [docs/architecture.md](docs/architecture.md) |
+| Call the API | [docs/api.md](docs/api.md) |
+| Configure env vars | [docs/configuration.md](docs/configuration.md) |
+| Develop / test the code | [docs/development.md](docs/development.md) · [docs/testing.md](docs/testing.md) |
+| Understand the ML + evaluation honesty | [docs/ml-and-evaluation.md](docs/ml-and-evaluation.md) |
+| Deploy the $0 stack | [docs/deployment.md](docs/deployment.md) · [DEPLOYMENT.md](DEPLOYMENT.md) |
+| Fix a problem | [docs/troubleshooting.md](docs/troubleshooting.md) |
+| Full index | [docs/README.md](docs/README.md) |
+
+---
+
 ## Quickstart
 
 Prerequisites: **Python 3.11+**, **Node 20+**, PowerShell 7+.
@@ -299,8 +316,8 @@ cd backend
 python -m pytest tests -q
 ```
 
-The backend suite (`python -m pytest tests -q` - 57 tests) covers the dispatcher state transitions, user-vector + KNN behavior, feature-based scoring, catalog loading and its query cache, the quiz flow and its persistent session store, database failure tolerance, CORS/env parsing, and the public `/health` check.
+The backend suite (`python -m pytest tests -q` — 59 test functions at audit time; count with `--collect-only`) covers the dispatcher state transitions, user-vector + KNN behavior, feature-based scoring, catalog loading and its query cache, the quiz flow and its persistent session store, database failure tolerance, CORS/env parsing, and the public `/health` check.
 
-ML/training tests (`python -m pytest ml/tests -q` — 185 tests, needs `pip install -e ".[ml]"`) cover the training pipeline, embedding-validation gates, and the cold-start evaluator and its oracle. The evaluator is also isolated as pure functions so it runs without the app or a database.
+ML/training tests (`python -m pytest ml/tests -q` — 195 test functions at audit time, needs `pip install -e ".[ml]"`; see [docs/testing.md](docs/testing.md)) cover the training pipeline, embedding-validation gates, and the cold-start evaluator and its oracle. The evaluator is also isolated as pure functions so it runs without the app or a database.
 
 ---

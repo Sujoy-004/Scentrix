@@ -8,7 +8,7 @@ FastAPI-based REST API for fragrance discovery, preference collection via adapti
 - **3-state recommendation dispatcher** — ANONYMOUS → popularity, COLD → GraphSAGE user-vector KNN, WARM → feature-overlap scoring; popularity is the safety net in every state
 - Direct ratings and an adaptive quiz feed the same preference profile; submitting a quiz pins the user to COLD regardless of rating count
 - Offline-trained ML artifact serving — no runtime model, pure NumPy lookup
-- Legacy local JWT auth (HS256) remains mounted for API compatibility, but the product is anonymous — catalog, quiz, and recommendation routes never require a token
+- Legacy local JWT auth (HS256) code exists under `app/auth/` but is **not mounted** — the product is anonymous; catalog, quiz, and recommendation routes never require a token
 
 ## Stack
 
@@ -16,7 +16,7 @@ FastAPI-based REST API for fragrance discovery, preference collection via adapti
 - **Database:** SQLite (sync SQLAlchemy) — users, ratings, quiz state
 - **Catalog:** static JSON source-of-truth (`data/scentrix_master_cleaned.json`, 4,559 fragrances) loaded into memory
 - **ML:** precomputed GraphSAGE embeddings shipped as artifacts in `app/data/`; no runtime model, no vector database
-- **Auth:** legacy local JWT HS256 (python-jose), 15-minute expiry — kept mounted, unused by the demo app
+- **Auth:** legacy JWT code in `app/auth/` (python-jose) — not mounted as a router and unused by the demo app; the app starts without any JWT configuration
 
 ## Local Development
 
@@ -49,11 +49,11 @@ backend/
 │   ├── main.py              # FastAPI app, lifespan (SQLite init + embedding cache)
 │   ├── config.py            # Pydantic settings (env-based)
 │   ├── database.py          # Sync SQLAlchemy engine + sessions (SQLite)
-│   ├── routers/             # auth, catalog, quiz, recommendations, users
+│   ├── routers/             # catalog, quiz, recommendations, users (no auth router mounted)
 │   ├── models/              # SQLAlchemy ORM models
 │   ├── schemas/             # Pydantic request/response schemas
 │   ├── services/            # dispatcher, embeddings, feature_based, popularity, catalog
-│   ├── auth/                # JWT signing + dependencies
+│   ├── auth/                # legacy JWT signing + dependencies (unused, not mounted)
 │   └── data/                # catalog JSON SSOT + ML artifacts (see below)
 ├── ml/
 │   ├── tests/               # ML test suite
@@ -108,6 +108,10 @@ See `/docs` when the backend is running for OpenAPI documentation.
 - `scentrix_master_cleaned.json` — catalog source of truth (4,559 fragrances)
 
 Serving never loads torch; the embeddings are read as NumPy — "the artifacts are the model." Retrain with `python train.py`, which validates its outputs, writes `metadata.json`, and atomically replaces the artifacts. Offline cold-start evaluation lives in `ml/eval/` (protocol in `ml/eval/README-COLD-START.md`, recorded runs in `ml/eval/runs/`). Honesty note: it is an intrinsic, content-oracle proxy — there is no real user-interaction data in the repo.
+
+## Documentation
+
+- [Architecture](../docs/architecture.md) · [API reference](../docs/api.md) · [Configuration](../docs/configuration.md) · [Testing](../docs/testing.md) · [ML & evaluation](../docs/ml-and-evaluation.md)
 
 ## Configuration
 

@@ -64,7 +64,7 @@ Nothing else to do. The API creates its own tables (`users`,
 1. Sign up at <https://dashboard.render.com/register>. **No credit card
    needed** for the free tier.
 2. **New → Blueprint** → connect GitHub → pick `Sujoy-004/Scentrix` → branch
-   `feature/free-tier-deploy`.
+   `main` (matches `render.yaml`).
    Render reads [`render.yaml`](render.yaml) from the repo root, which sets:
    runtime `docker`, `dockerfilePath: ./backend/Dockerfile`, build context
    the repo root, `plan: free`, `region: frankfurt`, health check `/health`.
@@ -81,7 +81,7 @@ Nothing else to do. The API creates its own tables (`users`,
 <details>
 <summary>Prefer the dashboard over a Blueprint?</summary>
 
-**New → Web Service** → pick the repo → branch `feature/free-tier-deploy` →
+**New → Web Service** → pick the repo → branch `main` →
 *Language* **Docker** → *Dockerfile Path* `backend/Dockerfile` → *Region*
 **Frankfurt** → compute plan **Free** → *Health Check Path* `/health` →
 add env var `DATABASE_URL` (Neon) and `ALLOWED_ORIGINS`.
@@ -228,12 +228,10 @@ failed request, so the API client does this:
 So the first visitor after a quiet period waits up to a minute, and sees why,
 instead of an error. Every request after that is fast.
 
-**Optional: keep it warm.** A scheduled ping every 10 minutes stops it ever
-sleeping, at the cost of ~720 of the 750 monthly instance-hours — too tight to
-recommend. A ping every 16 minutes drops that to ~675 hours and leaves a
-1-in-16 chance of a cold start. If you want it, add a GitHub Actions cron
-(free on a public repo) or a Cloudflare Worker cron trigger that GETs
-`/health`. On GitHub Actions it is a 12-line workflow file.
+**Keep-warm (active).** `.github/workflows/keep-warm.yml` pings `/health`
+every 16 minutes (~675 of the 750 monthly instance-hours, leaving a 1-in-16
+chance of a cold start). This is the only GitHub Actions workflow in the repo —
+there is no CI test workflow. See [`docs/deployment.md`](docs/deployment.md).
 
 ### Known limits of this architecture
 
@@ -254,7 +252,7 @@ recommend. A ping every 16 minutes drops that to ~675 hours and leaves a
 ```bash
 # Backend
 cd backend
-python -m pytest tests -q                      # 57 tests
+python -m pytest tests -q                      # 59 test functions (counted; see docs/testing.md)
 python -m uvicorn app.main:app --reload
 
 # Frontend
