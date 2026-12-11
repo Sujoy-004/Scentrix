@@ -6,6 +6,18 @@ AI-driven fragrance discovery built for the cold-start problem: a 3-state "warmt
 
 ---
 
+## 🎬 Watch the film
+
+<p align="center">
+  <a href="video-production/renders/master/scentrix-product-film-60s-1080p.mp4">
+    <img src="video-production/renders/previews/scentrix-film-loop-preview.webp" width="720" alt="Scentrix 60-second product film — looping preview. Click to watch the full film with sound." />
+  </a>
+</p>
+
+<p align="center"><em>60-second product film — hook → quiz → personalized recommendations → note breakdown. The preview above loops continuously; click it to watch the full 1920×1080 film (<a href="video-production/renders/master/scentrix-product-film-60s-1080p.mp4">MP4 with sound</a>) or the <a href="video-production/renders/social/scentrix-product-film-60s-vertical-1080x1920.mp4">vertical 1080×1920</a> cut. Behind the scenes: <a href="video-production/README.md">video-production/</a>.</em></p>
+
+---
+
 ## ✨ Try it live
 
 **[→ Open Scentrix](https://scentrix.iamsujoy004.workers.dev)**

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--bg:#080707;--gold:#C9A86C;--gold2:#F0D090;--amber:#f4bb92;--cream:#f3ead9;--mut:#b8ab98;--line:rgba(201,168,108,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Inter,Arial,Helvetica,sans-serif;color:var(--cream)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 700px at 50% 30%,#1a120b 0%,#080707 60%)}
+.clip{position:absolute}
+.serif{font-family:Georgia,'Times New Roman',serif;font-style:italic}
+.eyebrow{font-size:24px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65);background:#000}
+.shot img{display:block;width:100%}
+.cap{left:0;right:0;bottom:64px;display:flex;justify-content:center;pointer-events:none}
+.cap span{background:rgba(8,7,7,.82);border:1px solid rgba(201,168,108,.5);color:var(--cream);font-size:28px;padding:14px 30px;border-radius:999px;max-width:980px;text-align:center;line-height:1.35}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:20px;color:var(--amber);margin:0 8px 10px 0;background:rgba(201,168,108,.08)}
+.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(201,168,108,.10),rgba(201,168,108,.02));padding:36px 32px}
+.panel h3{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:44px;color:var(--cream);margin:14px 0 12px}
+.panel p{font-size:26px;line-height:1.5;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main-vertical" data-start="0" data-duration="60" data-width="1080" data-height="1920">
+<section style="inset:0">
+<video id="hero-broll" class="clip" data-start="0" data-duration="3" data-track-index="10" muted playsinline src="assets/hero-broll.mp4" style="left:-600px;top:0px;width:2280px;height:1920px;object-fit:cover"></video>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,7,.55),rgba(8,7,7,.25) 45%,rgba(8,7,7,.88))"></div>
+<div class="clip" data-start="0" data-duration="3" data-track-index="11" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px">
+<div id="s1-eye" class="eyebrow">Scentrix</div>
+<div id="s1-title" class="serif" style="font-size:84px;line-height:1.16;margin-top:26px;color:#fff7e8;text-shadow:0 6px 40px rgba(0,0,0,.7)">Finding your signature scent<br/>shouldn&rsquo;t be guesswork.</div>
+<div id="s1-rule" class="rule" style="width:340px;margin-top:34px"></div>
+</div>
+</section>
+<section class="clip" data-start="3" data-duration="5" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:70px;top:150px;width:940px">
+<div id="s2-eye" class="eyebrow">Discover</div>
+<div id="s2-title" class="serif" style="font-size:72px;line-height:1.16;margin-top:22px">Discover fragrances<br/>around your taste.</div>
+<div id="s2-sub" style="font-size:24px;line-height:1.55;color:var(--mut);margin-top:26px">Start with popular picks &mdash; or answer a short quiz<br/>built around what you enjoy.</div>
+<div id="s2-cta" style="margin-top:36px"><span style="display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:14px 34px;font-size:21px;letter-spacing:.18em">START DISCOVERY</span></div>
+</div>
+<div id="s2-shot" class="shot" style="position:absolute;left:70px;top:720px;width:940px"><div style="position:relative;height:450px;overflow:hidden"><img src="assets/screenshots/home.png" alt="Scentrix home page" style="width:940px"/><div style="position:absolute;left:0;right:0;top:352px;display:flex;justify-content:center"><span style="background:#14100c;border:1px solid var(--line);color:var(--amber);font-size:21px;padding:9px 26px;border-radius:999px">A guided way to find scents you&rsquo;ll love</span></div></div></div>
+</section>
+<section class="clip" data-start="8" data-duration="5" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:0;right:0;top:64px;text-align:center"><div id="s3-eye" class="eyebrow">Fragrance Families</div><div id="s3-title" class="serif" style="font-size:68px;margin-top:14px;padding:0 60px">18 fragrance families. <span style="color:var(--amber)">Endless possibilities.</span></div></div>
+<div id="s3-shot" class="shot" style="position:absolute;left:70px;top:340px;width:940px"><div style="height:780px;overflow:hidden"><img src="assets/screenshots/families.png" alt="Scentrix fragrance families" style="width:940px"/></div></div>
+</section>
+<section class="clip" data-start="13" data-duration="8" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:70px;top:150px;width:940px">
+<div id="s4-eye" class="eyebrow">The Discovery Quiz</div>
+<div id="s4-title" class="serif" style="font-size:64px;line-height:1.18;margin-top:22px">Tell us<br/>what you love.</div>
+<div id="s4-sub" style="font-size:25px;line-height:1.55;color:var(--mut);margin-top:24px">Rate fragrances from 1&ndash;10.<br/>Dislike, neutral, or love each one.</div>
+<div id="s4-scale" style="margin-top:34px;font-size:21px;color:var(--mut)">1 &middot; 2 &middot; 3 &middot; 4 &middot; 5 &middot; 6 &middot; 7 &middot; <span style="color:#080707;background:var(--amber);border-radius:50%;padding:6px 13px;font-weight:700">8</span> &middot; 9 &middot; 10</div>
+</div>
+<div id="s4-shot" class="shot" style="position:absolute;left:70px;top:820px;width:940px"><div style="height:450px;overflow:hidden"><img src="assets/screenshots/quiz-rated.png" alt="Scentrix quiz rating screen" style="width:940px"/></div></div>
+</section>
+<section class="clip" data-start="21" data-duration="7" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:70px;top:150px;width:940px">
+<div id="s5-eye" class="eyebrow">Adaptive Discovery</div>
+<div id="s5-title" class="serif" style="font-size:70px;line-height:1.16;margin-top:20px">Not just a fixed<br/>questionnaire.</div>
+<div id="s5-steps" style="margin-top:38px;font-size:23px;line-height:1.7;color:var(--cream)"><div><span style="color:var(--gold)">01</span>&nbsp;&nbsp;Eight core questions</div><div><span style="color:var(--gold)">02</span>&nbsp;&nbsp;Confidence check</div><div><span style="color:var(--gold)">03</span>&nbsp;&nbsp;Follow-ups only if more clarity is needed</div></div>
+<div id="s5-note" style="font-size:21px;line-height:1.5;color:var(--mut);margin-top:30px;max-width:680px">In this live session, eight answers gave high confidence &mdash;<br/>so no follow-ups were needed.</div>
+</div>
+<div id="s5-shot" class="shot" style="position:absolute;left:70px;top:1000px;width:940px"><div style="height:450px;overflow:hidden"><img src="assets/screenshots/quiz-complete.png" alt="Scentrix quiz complete profile" style="width:940px"/></div></div>
+</section>
+<section class="clip" data-start="28" data-duration="9" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:0;right:0;top:56px;text-align:center"><div id="s6-eye" class="eyebrow">Your Recommendations</div><div id="s6-title" class="serif" style="font-size:64px;margin-top:14px;padding:0 60px">Your taste. <span style="color:var(--amber)">Your fragrance recommendations.</span></div></div>
+<div id="s6-shot" class="shot" style="position:absolute;left:70px;top:300px;width:940px"><div style="height:620px;overflow:hidden"><img src="assets/screenshots/rec-cards.png" alt="Personalized Scentrix recommendations" style="width:940px;margin-top:-135px"/></div></div>
+</section>
+<section class="clip" data-start="37" data-duration="8" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><div id="s7-eye" class="eyebrow">The Discovery Engine</div><div id="s7-title" class="serif" style="font-size:64px;margin-top:16px;padding:0 60px">One discovery engine.<br/><span style="color:var(--amber)">Three recommendation strategies.</span></div></div>
+<div style="position:absolute;left:70px;right:70px;top:420px;display:flex;flex-direction:column;gap:24px">
+<div id="s7-p1" class="panel" style="flex:1"><div style="color:var(--gold);font-size:19px;letter-spacing:.3em">BEFORE YOU BEGIN</div><h3>Popular</h3><p>Ordered by overall popularity &mdash; the starting point for every new visitor.</p></div>
+<div id="s7-p2" class="panel" style="flex:1"><div style="color:var(--gold);font-size:19px;letter-spacing:.3em">AFTER THE QUIZ</div><h3>Graph-based</h3><p>Your ratings become a taste vector, matched to fragrances that share your notes and families.</p></div>
+<div id="s7-p3" class="panel" style="flex:1"><div style="color:var(--gold);font-size:19px;letter-spacing:.3em">AS YOU RATE</div><h3>Feature-based</h3><p>Scored on shared notes, accords, family and occasion as your signal grows.</p></div>
+</div>
+<div id="s7-note" style="position:absolute;left:0;right:0;top:1550px;text-align:center;font-size:24px;padding:0 60px;color:var(--mut)">The engine uses the strategy that fits the signals available.</div>
+</section>
+<section class="clip" data-start="45" data-duration="7" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:0;right:0;top:64px;text-align:center"><div id="s8-eye" class="eyebrow">Live Feedback</div><div id="s8-title" class="serif" style="font-size:62px;margin-top:14px;padding:0 60px">Your feedback makes discovery <span style="color:var(--amber)">more personal.</span></div></div>
+<div id="s8-left" class="shot" style="position:absolute;left:70px;top:300px;width:940px"><div style="height:430px;overflow:hidden"><img src="assets/screenshots/feedback-before.png" alt="Recommendations before rating" style="width:940px"/></div><div style="background:#14100c;color:var(--mut);font-size:19px;letter-spacing:.24em;text-align:center;padding:10px">BEFORE &middot; FIRST PICKS</div></div>
+<div id="s8-arrow" style="position:absolute;left:505px;top:850px;font-size:60px;transform:rotate(90deg);color:var(--gold)">&rarr;</div>
+<div id="s8-right" class="shot" style="position:absolute;left:70px;top:1020px;width:940px"><div style="height:430px;overflow:hidden"><img src="assets/screenshots/feedback-after.png" alt="Recommendations after rating Love" style="width:940px"/></div><div style="background:#14100c;color:var(--amber);font-size:19px;letter-spacing:.24em;text-align:center;padding:10px">AFTER &middot; RE-RANKED AROUND YOUR TASTE</div></div>
+<div id="s8-note" style="position:absolute;left:0;right:0;top:1620px;text-align:center;font-size:24px;padding:0 70px;color:var(--mut)">One &ldquo;Love&rdquo; rating in this live session moved soleil-blanc to the top of the next set.</div>
+</section>
+<section class="clip" data-start="52" data-duration="5" data-track-index="0" style="inset:0">
+<div style="position:absolute;left:70px;top:140px;width:940px">
+<div id="s9-eye" class="eyebrow">Fragrance Detail</div>
+<div id="s9-title" class="serif" style="font-size:70px;line-height:1.16;margin-top:22px">Know what&rsquo;s behind<br/>every scent.</div>
+<div id="s9-notes" style="margin-top:36px"><div style="font-size:19px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px">TOP NOTES</div><div><span class="chip">Pistachio</span><span class="chip">Bergamot</span><span class="chip">Cardamom</span><span class="chip">Pink Pepper</span></div><div style="font-size:19px;letter-spacing:.3em;color:var(--gold);margin:20px 0 12px">MIDDLE NOTES</div><div><span class="chip">Tuberose</span><span class="chip">Ylang-Ylang</span><span class="chip">Jasmine</span></div><div style="font-size:19px;letter-spacing:.3em;color:var(--gold);margin:20px 0 12px">BASE NOTES</div><div><span class="chip">Coconut</span><span class="chip">Amber</span><span class="chip">Tonka</span><span class="chip">Benzoin</span></div></div>
+<div id="s9-sub" style="font-size:21px;color:var(--mut);margin-top:22px">Explore top, middle, and base notes before you decide.</div>
+</div>
+<div id="s9-shot" class="shot" style="position:absolute;right:80px;top:150px;width:1060px"><div style="height:504px;overflow:hidden"><img src="assets/screenshots/detail.png" alt="Scentrix fragrance detail with notes" style="width:1060px"/></div></div>
+</section>
+<section class="clip" data-start="57" data-duration="3" data-track-index="0" style="inset:0">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div id="s10-logo"><img src="assets/logo.svg" alt="Scentrix logo" style="width:150px;height:150px"/></div><div id="s10-name" class="serif" style="font-size:64px;margin-top:22px;letter-spacing:.06em">SCENTRIX</div><div id="s10-line" style="font-size:27px;color:var(--amber);margin-top:16px">Discover your next signature scent.</div><div id="s10-cta" style="margin-top:30px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:15px 44px;font-size:21px;letter-spacing:.22em">START YOUR DISCOVERY</div><div id="s10-small" style="font-size:20px;color:var(--mut);margin-top:20px">No account required to begin.</div></div>
+</section>
+<div class="clip cap" data-start="0" data-duration="3" data-track-index="20"><span id="c1">Finding a fragrance shouldn&rsquo;t feel like guesswork.</span></div>
+<div class="clip cap" data-start="3" data-duration="5" data-track-index="20"><span id="c2">Scentrix helps you discover scents around what you actually enjoy.</span></div>
+<div class="clip cap" data-start="8" data-duration="5" data-track-index="20"><span id="c3">Browse popular picks, or explore fragrance families.</span></div>
+<div class="clip cap" data-start="13" data-duration="8" data-track-index="20"><span id="c4">Want a more personal match? Rate each fragrance from one to ten.</span></div>
+<div class="clip cap" data-start="21" data-duration="7" data-track-index="20"><span id="c5">The quiz starts with eight questions, and can adapt with follow-ups when more clarity is needed.</span></div>
+<div class="clip cap" data-start="28" data-duration="9" data-track-index="20"><span id="c6">Your answers shape a taste profile, and personalized recommendations.</span></div>
+<div class="clip cap" data-start="37" data-duration="8" data-track-index="20"><span id="c7">Scentrix uses popularity, graph-based matching, and feature-based matching, depending on the signals available.</span></div>
+<div class="clip cap" data-start="45" data-duration="7" data-track-index="20"><span id="c8">Rate what you see to refine the next set of picks.</span></div>
+<div class="clip cap" data-start="52" data-duration="5" data-track-index="20"><span id="c9">Explore top, middle, and base notes, before you decide.</span></div>
+<div class="clip cap" data-start="57" data-duration="3" data-track-index="20"><span id="c10">No account needed. Discover with Scentrix.</span></div>
+<audio id="music-bed" class="clip" data-start="0" data-duration="60" data-track-index="30" src="assets/music60.mp3" data-volume="0.35"></audio>
+<audio id="vo-01" class="clip" data-start="0.2" data-duration="2.6" data-track-index="31" src="assets/audio/vo-01.wav"></audio>
+<audio id="vo-02" class="clip" data-start="3.2" data-duration="4.6" data-track-index="31" src="assets/audio/vo-02.wav"></audio>
+<audio id="vo-03" class="clip" data-start="8.2" data-duration="4.6" data-track-index="31" src="assets/audio/vo-03.wav"></audio>
+<audio id="vo-04" class="clip" data-start="13.2" data-duration="7.6" data-track-index="31" src="assets/audio/vo-04.wav"></audio>
+<audio id="vo-05" class="clip" data-start="21.2" data-duration="6.6" data-track-index="31" src="assets/audio/vo-05.wav"></audio>
+<audio id="vo-06" class="clip" data-start="28.2" data-duration="8.6" data-track-index="31" src="assets/audio/vo-06.wav"></audio>
+<audio id="vo-07" class="clip" data-start="37.2" data-duration="7.6" data-track-index="31" src="assets/audio/vo-07.wav"></audio>
+<audio id="vo-08" class="clip" data-start="45.2" data-duration="6.6" data-track-index="31" src="assets/audio/vo-08.wav"></audio>
+<audio id="vo-09" class="clip" data-start="52.2" data-duration="4.6" data-track-index="31" src="assets/audio/vo-09.wav"></audio>
+<audio id="vo-10" class="clip" data-start="57.15" data-duration="2.7" data-track-index="31" src="assets/audio/vo-10.wav"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+function rise(id, at, dur){ tl.fromTo(id, {opacity:0, y:44}, {opacity:1, y:0, duration:dur||0.7, ease:"power3.out"}, at); }
+function shot(id, at){ tl.fromTo(id, {opacity:0, y:60, scale:0.985}, {opacity:1, y:0, scale:1, duration:0.9, ease:"power3.out"}, at); }
+rise("#s1-eye",0.05,0.5); rise("#s1-title",0.2,0.8); tl.fromTo("#s1-rule",{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:0.7,ease:"power3.out"},0.55);
+rise("#s2-eye",3.1,0.5); rise("#s2-title",3.25,0.7); rise("#s2-sub",3.55,0.6); rise("#s2-cta",3.85,0.6); shot("#s2-shot",3.2);
+rise("#s3-eye",8.1,0.5); rise("#s3-title",8.25,0.7); shot("#s3-shot",8.35);
+rise("#s4-eye",13.1,0.5); rise("#s4-title",13.25,0.7); rise("#s4-sub",13.55,0.6); rise("#s4-scale",13.85,0.6); shot("#s4-shot",13.2);
+rise("#s5-eye",21.1,0.5); rise("#s5-title",21.25,0.7); rise("#s5-steps",21.55,0.7); rise("#s5-note",22.1,0.6); shot("#s5-shot",21.3);
+rise("#s6-eye",28.1,0.5); rise("#s6-title",28.25,0.7); shot("#s6-shot",28.4);
+rise("#s7-eye",37.1,0.5); rise("#s7-title",37.25,0.7); shot("#s7-p1",37.5); shot("#s7-p2",37.75); shot("#s7-p3",38.0); rise("#s7-note",38.4,0.6);
+rise("#s8-eye",45.1,0.5); rise("#s8-title",45.25,0.7); shot("#s8-left",45.4); tl.fromTo("#s8-arrow",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},46.3); shot("#s8-right",46.05); rise("#s8-note",46.6,0.6);
+rise("#s9-eye",52.1,0.5); rise("#s9-title",52.25,0.7); rise("#s9-notes",52.55,0.7); rise("#s9-sub",53.0,0.6); shot("#s9-shot",52.3);
+tl.fromTo("#s10-logo",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.7,ease:"power3.out"},57.1);
+rise("#s10-name",57.25,0.6); rise("#s10-line",57.45,0.6); rise("#s10-cta",57.65,0.5); rise("#s10-small",57.85,0.5);
+var caps=[["#c1",0],["#c2",3],["#c3",8],["#c4",13],["#c5",21],["#c6",28],["#c7",37],["#c8",45],["#c9",52],["#c10",57]];
+caps.forEach(function(p){ tl.fromTo(p[0],{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out"},p[1]+0.15); });
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

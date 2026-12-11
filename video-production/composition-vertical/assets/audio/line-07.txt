@@ -1,0 +1,1 @@
+Scentrix uses popularity, graph-based matching, and feature-based matching, depending on the signals available.

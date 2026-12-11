@@ -1,0 +1,27 @@
+{
+  "project": "Scentrix 60s product film",
+  "generated": "2026-12-11",
+  "compositions": {
+    "master": "video-production/composition/index.html (1920x1080, id main)",
+    "vertical": "video-production/composition-vertical/index.html (1080x1920, id main-vertical, recomposed layout)"
+  },
+  "renders": {
+    "master": "video-production/renders/master/scentrix-product-film-60s-1080p.mp4",
+    "vertical": "video-production/renders/social/scentrix-product-film-60s-vertical-1080x1920.mp4",
+    "preview": "video-production/renders/previews/scentrix-product-film-60s-preview-960x540.mp4",
+    "poster": "video-production/renders/previews/scentrix-product-film-poster.jpg"
+  },
+  "subtitles": [
+    "video-production/subtitles/scentrix-product-film-60s.srt",
+    "video-production/subtitles/scentrix-product-film-60s.vtt"
+  ],
+  "qa": [
+    "video-production/qa/contact-sheet-10frames.jpg",
+    "video-production/qa/qa-report.md"
+  ],
+  "source_capture": {
+    "site": "https://scentrix.iamsujoy004.workers.dev",
+    "session": "live Chrome DevTools, quiz 8 ratings + Love feedback + detail page"
+  },
+  "notes": "Screenshots are genuine live product captures. Hero b-roll is frontend/public/assets/top_hero.mp4 (repo asset). S1 crop pushes Veo watermark out of frame in both compositions."
+}

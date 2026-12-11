@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "historyId": "6b4063fd-7f12-427d-8b7a-7c1640c51535",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "b9d4b9eef2e92fa7a699e96a0267463b97ab986dc5bbaf3003608b45a6b1ac88",
+      "content": "C:\\Users\\KIIT\\.cache\\hyperframes\\history\\6b4063fd-7f12-427d-8b7a-7c1640c51535\\blobs\\b9\\b9d4b9eef2e92fa7a699e96a0267463b97ab986dc5bbaf3003608b45a6b1ac88"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "e7382c56-68b5-4ff6-82d0-86567a815db6"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "e7382c56-68b5-4ff6-82d0-86567a815db6",
+        "scope": "project",
+        "report": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\checks\\e7382c56-68b5-4ff6-82d0-86567a815db6.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796997439183,
+        "contentHash": "4d9f8729f0d5286f02df57790137dfa1066edb3637f2aa98acd4bc258039a5dc",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-10"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-0",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-00-at-1.5s.png",
+        "time": 1.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459723,
+        "contentHash": "a1a59e6703abbedbb80228c09757f457c769a720e7c0b5cd2a156e257e66ee7a",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-1",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-01-at-5.5s.png",
+        "time": 5.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459723,
+        "contentHash": "262935ca885065fe994026633bfaec729e2b0906678988e18760ea2a6b928e15",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-2",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-02-at-10.5s.png",
+        "time": 10.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459723,
+        "contentHash": "731de013cf00f7517010801418f5726add99a0f393de0038263d4efa78c5fbbe",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-3",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-03-at-16.5s.png",
+        "time": 16.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459724,
+        "contentHash": "e19290b0d60150915e308d91c6b7357622c68a6559a46602cf5dcad53f730a61",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-4",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-04-at-24s.png",
+        "time": 24,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459724,
+        "contentHash": "0cce36ff5b3e5707155318b3309e8470008d750019ac5fc06483c87a29db8844",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-5",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-05-at-32.5s.png",
+        "time": 32.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459724,
+        "contentHash": "d8af298ba8b223db7351c3afcfac9d7fc55ffe6a6e8c5ee9240848f175cc523b",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-6",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-06-at-41s.png",
+        "time": 41,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459724,
+        "contentHash": "f292639bbeb66ab8b10355bbece9ed96664c2664fb681c042bbc0d8a3753f650",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-7",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-07-at-48.5s.png",
+        "time": 48.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459724,
+        "contentHash": "78e16bf1a16011cc5f2b1b610d9522b97c5fc8044c08d93599cee6d948c34f26",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-8",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-08-at-54.5s.png",
+        "time": 54.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459724,
+        "contentHash": "ffab621f06ede3ac9c2223dfc70a790fbf77867670e6759305524eff74a0fb30",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-9",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-09-at-58.5s.png",
+        "time": 58.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459725,
+        "contentHash": "5437e0e35c62e0079f8e89ea8d7aa8f6856a72a3272d56faa906834d404e290c",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1689f59d-2f2c-4cae-8919-e0350b24626f-10",
+        "image": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\composition-vertical\\.hyperframes\\artifacts\\snapshots\\10f05deb-a794-4baa-983d-517b9f509966\\frame-10-at-59.75s.png",
+        "time": 59.75,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796997459725,
+        "contentHash": "5437e0e35c62e0079f8e89ea8d7aa8f6856a72a3272d56faa906834d404e290c",
+        "revision": null,
+        "inputFingerprint": "305676b67c209454afafada16c711b1aa6096154af1f150a921f347a831b06b7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "7a5db3a3-d759-4dad-9197-10892da71ec0",
+      "completedAt": 1796997620439,
+      "output": "C:\\Users\\KIIT\\Documents\\projects\\Scentrix\\video-production\\renders\\social\\scentrix-product-film-60s-vertical-1080x1920.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
