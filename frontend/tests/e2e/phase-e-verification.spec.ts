@@ -24,7 +24,10 @@ test.describe('Phase 11 — Quiz→Recommendations Pipeline E2E Verification', (
     const capturedRecBodies: string[] = [];
     const capturedRecResponses: string[] = [];
 
-    // Capture /recommendations/guest POST with full body + response
+    // Capture /recommendations/guest POST with full body + response.
+    // route.fetch() forwards to whatever NEXT_PUBLIC_API_URL the app was
+    // built with: in CI that is the isolated local backend (localhost:8001,
+    // throwaway SQLite), so this POST can never mutate production data.
     await page.route('**/recommendations/guest', async (route) => {
       if (route.request().method() === 'POST') {
         capturedRecBodies.push(route.request().postData() || '');

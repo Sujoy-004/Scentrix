@@ -19,7 +19,12 @@ services:
     region: frankfurt
     branch: main
     healthCheckPath: /health
-    autoDeployTrigger: commit
+    # Gated deploys only: never deploy on commit. The GitHub Actions
+    # workflow (.github/workflows/ci-cd.yml) validates first, then triggers
+    # an exact-SHA deploy via the Render Deploy Hook (ref=<sha>).
+    # checksPass was rejected: it waits for ALL checks on the commit,
+    # including the keep-warm schedule check, and never deploys on zero checks.
+    autoDeployTrigger: "off"
     envVars:
       # Neon pooled connection string - the hostname must contain "-pooler".
       # Render prompts for the value so it never enters the repository.

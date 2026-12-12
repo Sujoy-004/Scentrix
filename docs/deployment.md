@@ -33,6 +33,10 @@ Or connect the GitHub repo in the dashboard (root directory `frontend`, build `n
 
 After the first deploy, add the worker origin (and any custom domain) to Render's `ALLOWED_ORIGINS` — **until then the API is unreachable from a browser**.
 
+## Gated CI/CD pipeline
+
+`.github/workflows/ci-cd.yml` is the only path to production: PRs validate only and never deploy (Playwright e2e runs against an isolated local backend on `localhost:8001` with throwaway SQLite — never the production API); a push to `main` re-runs validation and, only if the backend job (pytest + Ruff on `app/` + Docker build) and frontend job (ESLint, `tsc`, `next build`, OpenNext build) succeed, deploys **backend first** (Render Deploy Hook, exact `ref=<SHA>`; Render auto-deploy is `off` in `render.yaml`) and **waits until that exact deploy is `live` with `commit.id` == the validated SHA** (HTTP 200 → `deploy.id`; HTTP 202 → discovered via List Deploys, never re-triggered; polling via `GET /v1/services/{id}/deploys/{id}`), and only then deploys the frontend (Cloudflare Worker `scentrix`) and smoke-checks `/health`, the frontend, and CORS. Secrets: `RENDER_DEPLOY_HOOK_URL`, `RENDER_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; non-sensitive variable: `RENDER_SERVICE_ID` (`srv-…`). Full details, failure handling, partial-release recovery, and rollback: [DEPLOYMENT.md](../DEPLOYMENT.md#gated-cicd-pipeline-github-actions).
+
 > **Version pins are deliberate:** `next` 16.3.8 + `@opennextjs/cloudflare` 1.20.9 in `frontend/package.json`. Newer Next/OpenNext combinations broke the adapter (`preview-props.json` manifest / vulnerable `@node-minify/core`). Do not bump blindly; test the worker locally first (`npx opennextjs-cloudflare build && npx wrangler dev --port 8790 --local`).
 
 ## Free-tier limits that bite
