@@ -126,7 +126,6 @@ jobs:
     env:
       NEXT_PUBLIC_API_URL: http://localhost:8001
       E2E_API_URL: http://localhost:8001
-      E2E_DATABASE_URL: sqlite:///${{ runner.temp }}/scentrix-e2e.db
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -149,6 +148,8 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
       - name: Playwright (chromium; local backend only, no production traffic)
+        env:
+          E2E_DATABASE_URL: sqlite:///${{ runner.temp }}/scentrix-e2e.db
         run: npx playwright test --project=chromium
 
   deploy-backend:
