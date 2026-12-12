@@ -1,0 +1,38 @@
+{
+  "pilotBrands": [
+    "hermes",
+    "yves-saint-laurent",
+    "giorgio-armani",
+    "zoologist-perfumes",
+    "juliette-has-a-gun",
+    "o-boticario",
+    "franck-boclet",
+    "ellis-brooklyn",
+    "tom-ford",
+    "dior",
+    "guerlain",
+    "avon",
+    "amouage",
+    "valentino",
+    "oriflame"
+  ],
+  "pilotCount": 842,
+  "exact": 832,
+  "nameOnly": 0,
+  "miss": 10,
+  "nameOnlyExamples": [],
+  "missExamples": [
+    "frag_tom-ford_vanilla-sex_2023 (cardsForName=0)",
+    "frag_tom-ford_fucking-fabulous_2017 (cardsForName=0)",
+    "frag_guerlain_musc-noble_2018 (cardsForName=0)",
+    "frag_guerlain_encens-mythique_2019 (cardsForName=0)",
+    "frag_guerlain_cuir-intense_2019 (cardsForName=2)",
+    "frag_guerlain_habit-rouge-eau-de-toilette_1965 (cardsForName=2)",
+    "frag_guerlain_patchouli-ardent_2020 (cardsForName=2)",
+    "frag_guerlain_bois-mysterieux_2019 (cardsForName=0)",
+    "frag_dior_dioressence_1979 (cardsForName=2)",
+    "frag_guerlain_habit-rouge-eau-de-parfum_1965 (cardsForName=2)"
+  ],
+  "webpOk": 30,
+  "webpAvgBytes": 11194
+}

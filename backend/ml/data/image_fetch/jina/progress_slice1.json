@@ -1,0 +1,10 @@
+{
+ "slice": "1",
+ "ok": 52,
+ "empty": 12,
+ "fail": 2,
+ "fails": [
+  "lolita-lempicka:HTTP 429",
+  "philosophy:HTTP 429"
+ ]
+}

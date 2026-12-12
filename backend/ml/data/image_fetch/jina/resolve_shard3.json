@@ -1,0 +1,1356 @@
+{
+ "shard": 3,
+ "ok": 193,
+ "notfound": 27,
+ "unmatched": [
+  {
+   "id": "frag_xerjoff_gran-ballo_2013",
+   "brand": "xerjoff",
+   "name": "gran-ballo",
+   "year": 2013,
+   "cands": ""
+  },
+  {
+   "id": "frag_ariana-grande_god-is-a-woman_2021",
+   "brand": "ariana-grande",
+   "name": "god-is-a-woman",
+   "year": 2021,
+   "cands": ""
+  },
+  {
+   "id": "frag_paco-rabanne_ultraviolet_1999",
+   "brand": "paco-rabanne",
+   "name": "ultraviolet",
+   "year": 1999,
+   "cands": ""
+  },
+  {
+   "id": "frag_natura_frescor-de-maracuja_2003",
+   "brand": "natura",
+   "name": "frescor-de-maracuja",
+   "year": 2003,
+   "cands": "Natura/Frescor-de-Maracuja-25975;Natura/Frescor-de-Maracuja-Rosa-34406;Natura/Frescor-de-Maracuja-Roxo-36496"
+  },
+  {
+   "id": "frag_la-rive_in-woman_2014",
+   "brand": "la-rive",
+   "name": "in-woman",
+   "year": 2014,
+   "cands": "La-Rive/Woman-33249;La-Rive/In-Woman-36081;La-Rive/Summer-Joy-88851"
+  },
+  {
+   "id": "frag_lattafa-perfumes_yara-tous_2023",
+   "brand": "lattafa-perfumes",
+   "name": "yara-tous",
+   "year": 2023,
+   "cands": ""
+  },
+  {
+   "id": "frag_natura_kriska-shock_2018",
+   "brand": "natura",
+   "name": "kriska-shock",
+   "year": 2018,
+   "cands": ""
+  },
+  {
+   "id": "frag_xerjoff_fiore-d-ulivo_2009",
+   "brand": "xerjoff",
+   "name": "fiore-d-ulivo",
+   "year": 2009,
+   "cands": ""
+  },
+  {
+   "id": "frag_chanel_chanel-no-5-eau-de-toilette_1924",
+   "brand": "chanel",
+   "name": "chanel-no-5-eau-de-toilette",
+   "year": 1924,
+   "cands": "Chanel/Chanel-No-5-Eau-de-Toilette-126361;Chanel/Chanel-No-5-Eau-de-Toilette-10856;Chanel/Chanel-No-5-Eau-de-Cologne-11638"
+  },
+  {
+   "id": "frag_guerlain_la-petite-robe-noire-legere_2018",
+   "brand": "guerlain",
+   "name": "la-petite-robe-noire-legere",
+   "year": 2018,
+   "cands": ""
+  },
+  {
+   "id": "frag_bath-body-works_beautiful-day_2013",
+   "brand": "bath-body-works",
+   "name": "beautiful-day",
+   "year": 2013,
+   "cands": ""
+  },
+  {
+   "id": "frag_o-boticario_malbec-gold_2016",
+   "brand": "o-boticario",
+   "name": "malbec-gold",
+   "year": 2016,
+   "cands": ""
+  },
+  {
+   "id": "frag_vince-camuto_vince-camuto_2011",
+   "brand": "vince-camuto",
+   "name": "vince-camuto",
+   "year": 2011,
+   "cands": ""
+  },
+  {
+   "id": "frag_mancera_instant-crush_2019",
+   "brand": "mancera",
+   "name": "instant-crush",
+   "year": 2019,
+   "cands": ""
+  },
+  {
+   "id": "frag_frederic-malle_french-lover_2007",
+   "brand": "frederic-malle",
+   "name": "french-lover",
+   "year": 2007,
+   "cands": ""
+  },
+  {
+   "id": "frag_pierre-balmain_ivoire-de-balmain_1979",
+   "brand": "pierre-balmain",
+   "name": "ivoire-de-balmain",
+   "year": 1979,
+   "cands": ""
+  },
+  {
+   "id": "frag_xerjoff_dolce-amalfi_2017",
+   "brand": "xerjoff",
+   "name": "dolce-amalfi",
+   "year": 2017,
+   "cands": ""
+  },
+  {
+   "id": "frag_natura_essencial-supreme_2019_1",
+   "brand": "natura",
+   "name": "essencial-supreme",
+   "year": 2019,
+   "cands": ""
+  },
+  {
+   "id": "frag_yohji-yamamoto_yohji-1996_1996",
+   "brand": "yohji-yamamoto",
+   "name": "yohji-1996",
+   "year": 1996,
+   "cands": ""
+  },
+  {
+   "id": "frag_xerjoff_bouquet-ideale_2010",
+   "brand": "xerjoff",
+   "name": "bouquet-ideale",
+   "year": 2010,
+   "cands": ""
+  },
+  {
+   "id": "frag_xerjoff_1888_2013",
+   "brand": "xerjoff",
+   "name": "1888",
+   "year": 2013,
+   "cands": ""
+  },
+  {
+   "id": "frag_guerlain_shalimar-souffle-intense_2017",
+   "brand": "guerlain",
+   "name": "shalimar-souffle-intense",
+   "year": 2017,
+   "cands": "Guerlain/Shalimar-Souffle-Intense-46110;Guerlain/Shalimar-Souffle-de-Parfum-26132;Guerlain/Shalimar-Souffle-de-Parfum-2017-44881"
+  },
+  {
+   "id": "frag_lattafa-perfumes_fakhar-black_2022",
+   "brand": "lattafa-perfumes",
+   "name": "fakhar-black",
+   "year": 2022,
+   "cands": ""
+  },
+  {
+   "id": "frag_natura_una-artisan_2017",
+   "brand": "natura",
+   "name": "una-artisan",
+   "year": 2017,
+   "cands": ""
+  },
+  {
+   "id": "frag_natura_mamae-e-bebe_1993",
+   "brand": "natura",
+   "name": "mamae-e-bebe",
+   "year": 1993,
+   "cands": ""
+  },
+  {
+   "id": "frag_guerlain_shalimar-ode-a-la-vanille-sur-la-route-de-madagascar_2012",
+   "brand": "guerlain",
+   "name": "shalimar-ode-a-la-vanille-sur-la-route-de-madagascar",
+   "year": 2012,
+   "cands": ""
+  },
+  {
+   "id": "frag_natura_una-senses_2018",
+   "brand": "natura",
+   "name": "una-senses",
+   "year": 2018,
+   "cands": ""
+  }
+ ],
+ "results": [
+  {
+   "id": "frag_juliette-has-a-gun_lili-fantasy_2021",
+   "fid": 68663,
+   "slug": "Juliette-Has-A-Gun/Lili-Fantasy-68663",
+   "title": "Lili Fantasy Juliette Has A Gun perfume - a fragrance for women 2021"
+  },
+  {
+   "id": "frag_floral-street_ylang-ylang-espresso_2017",
+   "fid": 47210,
+   "slug": "Floral-Street/Ylang-Ylang-Espresso-47210",
+   "title": "Ylang-Ylang Espresso Floral Street perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_ivanka-trump_ivanka-trump_2012",
+   "fid": 17215,
+   "slug": "Ivanka-Trump/Ivanka-Trump-17215",
+   "title": "Ivanka Trump Ivanka Trump perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_juliette-has-a-gun_gentlewoman_2015",
+   "fid": 29686,
+   "slug": "Juliette-Has-A-Gun/Gentlewoman-29686",
+   "title": "Gentlewoman Juliette Has A Gun perfume - a fragrance for women 2015"
+  },
+  {
+   "id": "frag_frederic-malle_uncut-gem_2022",
+   "fid": 74926,
+   "slug": "Frederic-Malle-Editions-de-parfums/Uncut-Gem-74926",
+   "title": "Uncut Gem Frederic Malle Editions de Parfums cologne - a fragrance for men 2022"
+  },
+  {
+   "id": "frag_juliette-has-a-gun_lipstick-fever_2020",
+   "fid": 60868,
+   "slug": "Juliette-Has-A-Gun/Lipstick-Fever-60868",
+   "title": "Lipstick Fever Juliette Has A Gun perfume - a fragrance for women 2020"
+  },
+  {
+   "id": "frag_davidoff_cool-water-wave_2007",
+   "fid": 1318,
+   "slug": "Davidoff/Cool-Water-Wave-1318",
+   "title": "Cool Water Wave Davidoff perfume - a fragrance for women 2007"
+  },
+  {
+   "id": "frag_avon_slip-into_2011",
+   "fid": 11397,
+   "slug": "Avon/Slip-Into-11397",
+   "title": "Slip Into Avon perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_avon_outspoken-intense-by-fergie_2011",
+   "fid": 11923,
+   "slug": "Avon/Outspoken-Intense-by-Fergie-11923",
+   "title": "Outspoken Intense by Fergie Avon perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_beyonce_rise_2014",
+   "fid": 22838,
+   "slug": "Beyonce/Rise-22838",
+   "title": "Rise Beyoncé perfume - a fragrance for women 2014"
+  },
+  {
+   "id": "frag_oriflame_miss-o_2007",
+   "fid": 2320,
+   "slug": "Oriflame/Miss-O-2320",
+   "title": "Miss O Oriflame perfume - a fragrance for women 2007"
+  },
+  {
+   "id": "frag_avon_pur-blanca_2003",
+   "fid": 2378,
+   "slug": "Avon/Pur-Blanca-2378",
+   "title": "Pur Blanca Avon perfume - a fragrance for women 2003"
+  },
+  {
+   "id": "frag_avon_crystal-aura_2006",
+   "fid": 807,
+   "slug": "Avon/Crystal-Aura-807",
+   "title": "Crystal Aura Avon perfume - a fragrance for women 2006"
+  },
+  {
+   "id": "frag_davidoff_cool-water_1996",
+   "fid": 508,
+   "slug": "Davidoff/Cool-Water-508",
+   "title": "Cool Water Davidoff perfume - a fragrance for women 1996"
+  },
+  {
+   "id": "frag_paco-rabanne_lady-million-lucky_2018",
+   "fid": 48904,
+   "slug": "Rabanne/Lady-Million-Lucky-48904",
+   "title": "Lady Million Lucky Rabanne perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_oriflame_lucia_2006",
+   "fid": 9552,
+   "slug": "Oriflame/Lucia-9552",
+   "title": "Lucia Oriflame perfume - a fragrance for women 2006"
+  },
+  {
+   "id": "frag_zara_black-amber_2016",
+   "fid": 43462,
+   "slug": "Zara/Black-Amber-43462",
+   "title": "Black Amber Zara perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_zadig-voltaire_girls-can-do-anything_2018",
+   "fid": 51198,
+   "slug": "Zadig-Voltaire/Girls-Can-Do-Anything-51198",
+   "title": "Girls Can Do Anything Zadig & Voltaire perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_avon_femme_2014",
+   "fid": 22534,
+   "slug": "Avon/Femme-22534",
+   "title": "Femme Avon perfume - a fragrance for women 2014"
+  },
+  {
+   "id": "frag_avon_today-tomorrow-always-forever_2012",
+   "fid": 14694,
+   "slug": "Avon/Today-Tomorrow-Always-Forever-14694",
+   "title": "Today Tomorrow Always Forever Avon perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_avon_tahitian-holiday_2008",
+   "fid": 3105,
+   "slug": "Avon/Tahitian-Holiday-3105",
+   "title": "Tahitian Holiday Avon perfume - a fragrance for women 2008"
+  },
+  {
+   "id": "frag_mancera_wild-cherry_2016",
+   "fid": 35226,
+   "slug": "Mancera/Wild-Cherry-35226",
+   "title": "Wild Cherry Mancera perfume - a fragrance for women and men 2016"
+  },
+  {
+   "id": "frag_escentric-molecules_escentric-03_2010",
+   "fid": 10555,
+   "slug": "Escentric-Molecules/Escentric-03-10555",
+   "title": "Escentric 03 Escentric Molecules perfume - a fragrance for women and men 2010"
+  },
+  {
+   "id": "frag_floral-street_wild-vanilla-orchid_2017",
+   "fid": 47212,
+   "slug": "Floral-Street/Wild-Vanilla-Orchid-47212",
+   "title": "Wild Vanilla Orchid Floral Street perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_tesori-d-oriente_japanese-rituals_2015",
+   "fid": 34894,
+   "slug": "Tesori-d-Oriente/Japanese-Rituals-34894",
+   "title": "Japanese Rituals Tesori d'Oriente perfume - a fragrance for women 2015"
+  },
+  {
+   "id": "frag_juliette-has-a-gun_mmmm_2016",
+   "fid": 40461,
+   "slug": "Juliette-Has-A-Gun/Mmmm-40461",
+   "title": "Mmmm... Juliette Has A Gun perfume - a fragrance for women and men 2016"
+  },
+  {
+   "id": "frag_oriflame_miss-giordani_2014",
+   "fid": 28132,
+   "slug": "Oriflame/Miss-Giordani-28132",
+   "title": "Miss Giordani Oriflame perfume - a fragrance for women 2014"
+  },
+  {
+   "id": "frag_juliette-has-a-gun_anyway_2013",
+   "fid": 19894,
+   "slug": "Juliette-Has-A-Gun/Anyway-19894",
+   "title": "Anyway Juliette Has A Gun perfume - a fragrance for women and men 2013"
+  },
+  {
+   "id": "frag_avon_avon-sensuelle_2013",
+   "fid": 17477,
+   "slug": "Avon/Avon-Sensuelle-17477",
+   "title": "Avon Sensuelle Avon perfume - a fragrance for women 2013"
+  },
+  {
+   "id": "frag_narciso-rodriguez_for-her-musc-nude_2024",
+   "fid": 88936,
+   "slug": "Narciso-Rodriguez/Narciso-Rodriguez-For-Her-Musc-Nude-88936",
+   "title": "Narciso Rodriguez For Her Musc Nude Narciso Rodriguez perfume - a fragrance for women 2024"
+  },
+  {
+   "id": "frag_akro_haze_2018",
+   "fid": 51702,
+   "slug": "Akro/Haze-51702",
+   "title": "Haze Akro perfume - a fragrance for women and men 2018"
+  },
+  {
+   "id": "frag_davidoff_hot-water_2009",
+   "fid": 6282,
+   "slug": "Davidoff/Hot-Water-6282",
+   "title": "Hot Water Davidoff cologne - a fragrance for men 2009"
+  },
+  {
+   "id": "frag_paco-rabanne_lady-million-prive_2016",
+   "fid": 37699,
+   "slug": "Rabanne/Lady-Million-Prive-37699",
+   "title": "Lady Million Prive Rabanne perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_oriflame_lovely-garden_2012",
+   "fid": 14944,
+   "slug": "Oriflame/Lovely-Garden-14944",
+   "title": "Lovely Garden Oriflame perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_avon_prima-dreams_2015",
+   "fid": 34587,
+   "slug": "Avon/Prima-Dreams-34587",
+   "title": "Prima (Dreams) Avon perfume - a fragrance for women 2015"
+  },
+  {
+   "id": "frag_guerlain_insolence_2006",
+   "fid": 667,
+   "slug": "Guerlain/Insolence-667",
+   "title": "Insolence Guerlain perfume - a fragrance for women 2006"
+  },
+  {
+   "id": "frag_oriflame_eclat_1999",
+   "fid": 2321,
+   "slug": "Oriflame/Eclat-2321",
+   "title": "Eclat Oriflame perfume - a fragrance for women 1999"
+  },
+  {
+   "id": "frag_avon_treselle_2003",
+   "fid": 2314,
+   "slug": "Avon/Treselle-2314",
+   "title": "Treselle Avon perfume - a fragrance for women 2003"
+  },
+  {
+   "id": "frag_guerlain_meteorites-le-parfum_2018",
+   "fid": 49587,
+   "slug": "Guerlain/Meteorites-Le-Parfum-49587",
+   "title": "Météorites Le Parfum Guerlain perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_lolita-lempicka_si-lolita_2009",
+   "fid": 6433,
+   "slug": "Lolita-Lempicka/Si-Lolita-6433",
+   "title": "Si Lolita Lolita Lempicka perfume - a fragrance for women 2009"
+  },
+  {
+   "id": "frag_montale_starry-night_2015",
+   "fid": 31771,
+   "slug": "Montale/Starry-Nights-31771",
+   "title": "Starry Nights Montale perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_oriflame_amber-elixir_2009",
+   "fid": 6843,
+   "slug": "Oriflame/Amber-Elixir-6843",
+   "title": "Amber Elixir Oriflame perfume - a fragrance for women 2009"
+  },
+  {
+   "id": "frag_juliette-has-a-gun_romantina_2011",
+   "fid": 13288,
+   "slug": "Juliette-Has-A-Gun/Romantina-13288",
+   "title": "Romantina Juliette Has A Gun perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_oriflame_mirage_2010",
+   "fid": 10105,
+   "slug": "Oriflame/Mirage-10105",
+   "title": "Mirage Oriflame perfume - a fragrance for women 2010"
+  },
+  {
+   "id": "frag_frederic-malle_rose-cuir_2019",
+   "fid": 56516,
+   "slug": "Frederic-Malle-Editions-de-Parfums/Rose-Cuir-56516",
+   "title": "Rose & Cuir Frederic Malle Editions de Parfums perfume - a fragrance for women and men 2019"
+  },
+  {
+   "id": "frag_nishane_vain-naive_2018",
+   "fid": 49215,
+   "slug": "Nishane/Vain-Naive-49215",
+   "title": "Vain & Naïve Nishane perfume - a fragrance for women and men 2018"
+  },
+  {
+   "id": "frag_oriflame_precious-moments_2010",
+   "fid": 9551,
+   "slug": "Oriflame/Precious-Moments-9551",
+   "title": "Precious Moments Oriflame perfume - a fragrance for women 2010"
+  },
+  {
+   "id": "frag_eon-productions_james-bond-007-for-women_2015",
+   "fid": 29401,
+   "slug": "Eon-Productions/James-Bond-007-for-Women-29401",
+   "title": "James Bond 007 for Women Eon Productions perfume - a fragrance for women 2015"
+  },
+  {
+   "id": "frag_frederic-malle_synthetic-jungle_2021",
+   "fid": 68794,
+   "slug": "Frederic-Malle-Editions-de-parfums/Synthetic-Jungle-68794",
+   "title": "Synthetic Jungle Frederic Malle Editions de Parfums perfume - a fragrance for women and men 2021"
+  },
+  {
+   "id": "frag_o-boticario_egeo-choc_2011",
+   "fid": 12616,
+   "slug": "O-Boticario/Egeo-Choc-12616",
+   "title": "Egeo Choc O Boticário perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_davidoff_echo-woman_2004",
+   "fid": 588,
+   "slug": "Davidoff/Echo-Woman-588",
+   "title": "Echo Woman Davidoff perfume - a fragrance for women 2004"
+  },
+  {
+   "id": "frag_o-boticario_cecita_1983",
+   "fid": 19236,
+   "slug": "O-Boticario/Cecita-19236",
+   "title": "Cecita O Boticário perfume - a fragrance for women 1983"
+  },
+  {
+   "id": "frag_avon_bond-girl-007_2008",
+   "fid": 3593,
+   "slug": "Avon/Bond-Girl-007-3593",
+   "title": "Bond Girl 007 Avon perfume - a fragrance for women 2008"
+  },
+  {
+   "id": "frag_guerlain_aqua-allegoria-passiflora_2018",
+   "fid": 48678,
+   "slug": "Guerlain/Aqua-Allegoria-Passiflora-48678",
+   "title": "Aqua Allegoria Passiflora Guerlain perfume - a fragrance for women and men 2018"
+  },
+  {
+   "id": "frag_nishane_unutamam_2019",
+   "fid": 54787,
+   "slug": "Nishane/Unutamam-54787",
+   "title": "Unutamam Nishane perfume - a fragrance for women and men 2019"
+  },
+  {
+   "id": "frag_la-rive_touch-of-woman_2015",
+   "fid": 36083,
+   "slug": "La-Rive/Touch-of-Woman-36083",
+   "title": "Touch of Woman La Rive perfume - a fragrance for women 2015"
+  },
+  {
+   "id": "frag_davidoff_horizon_2016",
+   "fid": 35819,
+   "slug": "Davidoff/Horizon-35819",
+   "title": "Horizon Davidoff cologne - a fragrance for men 2016"
+  },
+  {
+   "id": "frag_paco-rabanne_olympea_2015",
+   "fid": 31666,
+   "slug": "Rabanne/Olympea-31666",
+   "title": "Olympéa Rabanne perfume - a fragrance for women 2015"
+  },
+  {
+   "id": "frag_jovan_jovan-musk-for-men_1973",
+   "fid": 7469,
+   "slug": "Jovan/Jovan-Musk-for-Men-7469",
+   "title": "Jovan Musk for Men Jovan cologne - a fragrance for men 1973"
+  },
+  {
+   "id": "frag_o-boticario_accordes_1998",
+   "fid": 7273,
+   "slug": "O-Boticario/Accordes-7273",
+   "title": "Accordes O Boticário perfume - a fragrance for women 1998"
+  },
+  {
+   "id": "frag_avon_christian-lacroix-absynthe_2009",
+   "fid": 5412,
+   "slug": "Avon/Christian-Lacroix-Absynthe-5412",
+   "title": "Christian Lacroix Absynthe Avon perfume - a fragrance for women 2009"
+  },
+  {
+   "id": "frag_eisenberg_love-affair_2010",
+   "fid": 12559,
+   "slug": "Eisenberg/Love-Affair-12559",
+   "title": "Love Affair Eisenberg perfume - a fragrance for women 2010"
+  },
+  {
+   "id": "frag_guerlain_aqua-allegoria-rosa-pop_2016",
+   "fid": 35553,
+   "slug": "Guerlain/Aqua-Allegoria-Rosa-Pop-35553",
+   "title": "Aqua Allegoria Rosa Pop Guerlain perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_oriflame_paradise_2011",
+   "fid": 14281,
+   "slug": "Oriflame/Paradise-14281",
+   "title": "Paradise Oriflame perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_nishane_ege-aigaio_2020",
+   "fid": 64092,
+   "slug": "Nishane/EGE-AIGAIO-64092",
+   "title": "EGE / ΑΙΓΑΙΟ Nishane perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_zara_cherry-smoothie_2022",
+   "fid": 72492,
+   "slug": "Zara/Cherry-Smoothie-2022-72492",
+   "title": "Cherry Smoothie 2022 Zara perfume - a fragrance for women 2022"
+  },
+  {
+   "id": "frag_avon_sweet-honesty_1973",
+   "fid": 2313,
+   "slug": "Avon/Sweet-Honesty-2313",
+   "title": "Sweet Honesty Avon perfume - a fragrance for women 1973"
+  },
+  {
+   "id": "frag_guerlain_la-petite-robe-noire-intense_2016",
+   "fid": 39157,
+   "slug": "Guerlain/La-Petite-Robe-Noire-Intense-39157",
+   "title": "La Petite Robe Noire Intense Guerlain perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_oriflame_love-potion_2011",
+   "fid": 13192,
+   "slug": "Oriflame/Love-Potion-13192",
+   "title": "Love Potion Oriflame perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_avon_today-tomorrow-always-amour_2013",
+   "fid": 18255,
+   "slug": "Avon/Today-Tomorrow-Always-Amour-18255",
+   "title": "Today Tomorrow Always Amour Avon perfume - a fragrance for women 2013"
+  },
+  {
+   "id": "frag_o-boticario_coffee-woman-seduction_2011",
+   "fid": 12799,
+   "slug": "O-Boticario/Coffee-Woman-Seduction-12799",
+   "title": "Coffee Woman Seduction O Boticário perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_dana_tabu_1932",
+   "fid": 1104,
+   "slug": "Dana/Tabu-1104",
+   "title": "Tabu Dana perfume - a fragrance for women 1932"
+  },
+  {
+   "id": "frag_gritti_duchessa_2020",
+   "fid": 63729,
+   "slug": "Gritti/Duchessa-63729",
+   "title": "Duchessa Gritti perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_zara_applejuice_2012",
+   "fid": 17189,
+   "slug": "Zara/Applejuice-17189",
+   "title": "Applejuice Zara perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_mancera_hindu-kush_2018",
+   "fid": 49030,
+   "slug": "Mancera/Hindu-Kush-49030",
+   "title": "Hindu Kush Mancera perfume - a fragrance for women and men 2018"
+  },
+  {
+   "id": "frag_zara_boldly-seoul_2021",
+   "fid": 70526,
+   "slug": "Zara/Boldly-Seoul-70526",
+   "title": "Boldly Seoul Zara perfume - a fragrance for women and men 2021"
+  },
+  {
+   "id": "frag_avon_far-away-infinity_2016",
+   "fid": 35562,
+   "slug": "Avon/Far-Away-Infinity-35562",
+   "title": "Far Away Infinity Avon perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_giardini-di-toscana_borabora_2023",
+   "fid": 88108,
+   "slug": "Giardini-Di-Toscana/Borabora-Limited-Edition-88108",
+   "title": "Borabora Limited Edition Giardini Di Toscana perfume - a fragrance for women and men 2023"
+  },
+  {
+   "id": "frag_lolita-lempicka_fleur-de-corail_2008",
+   "fid": 3005,
+   "slug": "Lolita-Lempicka/Fleur-de-Corail-3005",
+   "title": "Fleur de Corail Lolita Lempicka perfume - a fragrance for women 2008"
+  },
+  {
+   "id": "frag_narciso-rodriguez_for-her-narciso-rodriguez-fleur-musc-eau-de-toilette-florale_2020",
+   "fid": 59237,
+   "slug": "Narciso-Rodriguez/Narciso-Rodriguez-For-Her-Fleur-Musc-Eau-De-Toilette-Florale-59237",
+   "title": "Narciso Rodriguez For Her Fleur Musc Eau De Toilette Florale Narciso Rodriguez perfume - a fragrance for women 2020"
+  },
+  {
+   "id": "frag_chabaud-maison-de-parfum_lait-et-chocolat_2017",
+   "fid": 44231,
+   "slug": "Chabaud-Maison-de-Parfum/Lait-et-Chocolat-44231",
+   "title": "Lait et Chocolat Chabaud Maison de Parfum perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_avon_far-away-beyond_2021",
+   "fid": 68182,
+   "slug": "Avon/Far-Away-Beyond-68182",
+   "title": "Far Away Beyond Avon perfume - a fragrance for women 2021"
+  },
+  {
+   "id": "frag_guerlain_champs-elysees-eau-de-toilette_1996",
+   "fid": 66,
+   "slug": "Guerlain/Champs-Elysees-Eau-de-Toilette-66",
+   "title": "Champs Elysees Eau de Toilette Guerlain perfume - a fragrance for women 1996"
+  },
+  {
+   "id": "frag_zara_magnificently-dubai_2021",
+   "fid": 70522,
+   "slug": "Zara/Magnificently-Dubai-70522",
+   "title": "Magnificently Dubai Zara perfume - a fragrance for women and men 2021"
+  },
+  {
+   "id": "frag_lolita-lempicka_lolitaland_2018",
+   "fid": 51385,
+   "slug": "Lolita-Lempicka/LolitaLand-51385",
+   "title": "LolitaLand Lolita Lempicka perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_natura_kaiak-urbe_2012",
+   "fid": 26136,
+   "slug": "Natura/Kaiak-Urbe-26136",
+   "title": "Kaiak Urbe Natura cologne - a fragrance for men 2012"
+  },
+  {
+   "id": "frag_mizensir_for-your-love_2019",
+   "fid": 60505,
+   "slug": "Mizensir/For-Your-Love-60505",
+   "title": "For Your Love Mizensir perfume - a fragrance for women and men 2019"
+  },
+  {
+   "id": "frag_avon_tomorrow_2005",
+   "fid": 809,
+   "slug": "Avon/Tomorrow-809",
+   "title": "Tomorrow Avon perfume - a fragrance for women 2005"
+  },
+  {
+   "id": "frag_guerlain_mon-guerlain-eau-de-toilette_2018",
+   "fid": 50747,
+   "slug": "Guerlain/Mon-Guerlain-Eau-de-Toilette-50747",
+   "title": "Mon Guerlain Eau de Toilette Guerlain perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_paco-rabanne_black-xs-l-exces-for-her_2012",
+   "fid": 13804,
+   "slug": "Rabanne/Black-XS-L-Exces-for-Her-13804",
+   "title": "Black XS L'Exces for Her Rabanne perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_guerlain_aqua-allegoria-jasminora_2011",
+   "fid": 11429,
+   "slug": "Guerlain/Aqua-Allegoria-Jasminora-11429",
+   "title": "Aqua Allegoria Jasminora Guerlain perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_atelier-des-ors_iris-fauve_2017",
+   "fid": 41089,
+   "slug": "Atelier-des-Ors/Iris-Fauve-41089",
+   "title": "Iris Fauve Atelier des Ors perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_frederic-malle_geranium-pour-monsieur_2009",
+   "fid": 5911,
+   "slug": "Frederic-Malle-Editions-de-Parfums/Geranium-Pour-Monsieur-5911",
+   "title": "Geranium Pour Monsieur Frederic Malle Editions de Parfums cologne - a fragrance for men 2009"
+  },
+  {
+   "id": "frag_lolita-lempicka_lempicka-homme_2018",
+   "fid": 50183,
+   "slug": "Lolita-Lempicka/Lempicka-Homme-50183",
+   "title": "Lempicka Homme Lolita Lempicka cologne - a fragrance for men 2018"
+  },
+  {
+   "id": "frag_natura_frescor-de-acai_2009",
+   "fid": 25958,
+   "slug": "Natura/Frescor-de-Acai-25958",
+   "title": "Frescor de Açaí Natura perfume - a fragrance for women and men 2009"
+  },
+  {
+   "id": "frag_zadig-voltaire_this-is-her_2016",
+   "fid": 39358,
+   "slug": "Zadig-Voltaire/This-is-Her-39358",
+   "title": "This is Her Zadig & Voltaire perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_o-boticario_cuide-se-bem-deleite-delight_2019",
+   "fid": 54326,
+   "slug": "O-Boticario/Cuide-se-Bem-Deleite-Delight-54326",
+   "title": "Cuide-se Bem Deleite Delight O Boticário perfume - a fragrance for women and men 2019"
+  },
+  {
+   "id": "frag_oriflame_innocent-white-lilac_2016",
+   "fid": 35524,
+   "slug": "Oriflame/Innocent-White-Lilac-35524",
+   "title": "Innocent White Lilac Oriflame perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_lattafa-perfumes_sheikh-al-shuyukh-luxe-edition_2015",
+   "fid": 31327,
+   "slug": "Lattafa-Perfumes/Sheikh-Al-Shuyukh-Luxe-Edition-31327",
+   "title": "Sheikh Al Shuyukh Luxe Edition Lattafa Perfumes perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_victorinox-swiss-army_swiss-army_1997",
+   "fid": 6672,
+   "slug": "Victorinox-Swiss-Army/Swiss-Army-6672",
+   "title": "Swiss Army Victorinox Swiss Army cologne - a fragrance for men 1997"
+  },
+  {
+   "id": "frag_guerlain_aqua-allegoria-orange-soleia_2020",
+   "fid": 58967,
+   "slug": "Guerlain/Aqua-Allegoria-Orange-Soleia-58967",
+   "title": "Aqua Allegoria Orange Soleia Guerlain perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_natura_kaiak-aero_2018_1",
+   "fid": 48944,
+   "slug": "Natura/Kaiak-Aero-48944",
+   "title": "Kaiak Aero Natura cologne - a fragrance for men 2018"
+  },
+  {
+   "id": "frag_paco-rabanne_olympea-aqua-eau-de-parfum-legere_2018",
+   "fid": 48759,
+   "slug": "Rabanne/Olympea-Aqua-Eau-de-Parfum-Legere-48759",
+   "title": "Olympéa Aqua Eau de Parfum Légère Rabanne perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_eight-bob_eight-bob_2012",
+   "fid": 16295,
+   "slug": "EIGHT-BOB/EIGHT-BOB-16295",
+   "title": "EIGHT & BOB EIGHT & BOB cologne - a fragrance for men 2012"
+  },
+  {
+   "id": "frag_ariana-grande_cloud-pink_2023",
+   "fid": 83995,
+   "slug": "Ariana-Grande/Cloud-Pink-83995",
+   "title": "Cloud Pink Ariana Grande perfume - a fragrance for women 2023"
+  },
+  {
+   "id": "frag_guerlain_shalimar-souffle-de-parfum_2014",
+   "fid": 26132,
+   "slug": "Guerlain/Shalimar-Souffle-de-Parfum-26132",
+   "title": "Shalimar Souffle de Parfum Guerlain perfume - a fragrance for women 2014"
+  },
+  {
+   "id": "frag_mancera_black-to-black_2015",
+   "fid": 36533,
+   "slug": "Mancera/Black-to-Black-36533",
+   "title": "Black to Black Mancera perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_zara_violet-blossom_2019",
+   "fid": 56281,
+   "slug": "Zara/Violet-Blossom-56281",
+   "title": "Violet Blossom Zara perfume - a fragrance for women 2019"
+  },
+  {
+   "id": "frag_philosophy_amazing-grace-ballet-rose_2017",
+   "fid": 45711,
+   "slug": "Philosophy/Amazing-Grace-Ballet-Rose-45711",
+   "title": "Amazing Grace Ballet Rose Philosophy perfume - a fragrance for women 2017"
+  },
+  {
+   "id": "frag_lolita-lempicka_lolita-lempicka-eau-de-toilette_1997",
+   "fid": 456,
+   "slug": "Lolita-Lempicka/Lolita-Lempicka-456",
+   "title": "Lolita Lempicka Lolita Lempicka perfume - a fragrance for women 1997"
+  },
+  {
+   "id": "frag_victoria-s-secret_bombshell-intense_2019",
+   "fid": 56355,
+   "slug": "Victoria-s-Secret/Bombshell-Intense-56355",
+   "title": "Bombshell Intense Victoria's Secret perfume - a fragrance for women 2019"
+  },
+  {
+   "id": "frag_bath-body-works_be-enchanted_2011",
+   "fid": 13695,
+   "slug": "Bath-Body-Works/Be-Enchanted-13695",
+   "title": "Be Enchanted Bath & Body Works perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_guerlain_mon-guerlain-florale_2018",
+   "fid": 48099,
+   "slug": "Guerlain/Mon-Guerlain-Florale-48099",
+   "title": "Mon Guerlain Florale Guerlain perfume - a fragrance for women 2018"
+  },
+  {
+   "id": "frag_kate-spade_kate-spade-new-york_2020",
+   "fid": 64401,
+   "slug": "Kate-Spade/Kate-Spade-New-York-64401",
+   "title": "Kate Spade New York Kate Spade perfume - a fragrance for women 2020"
+  },
+  {
+   "id": "frag_victoria-s-secret_amber-romance_2020",
+   "fid": 67704,
+   "slug": "Victoria-s-Secret/Amber-Romance-67704",
+   "title": "Amber Romance Victoria's Secret perfume - a fragrance for women 2020"
+  },
+  {
+   "id": "frag_etro_etra-etro_1999",
+   "fid": 3144,
+   "slug": "Etro/Etra-3144",
+   "title": "Etra Etro perfume - a fragrance for women and men 1999"
+  },
+  {
+   "id": "frag_guerlain_terracotta-le-parfum_2014",
+   "fid": 24785,
+   "slug": "Guerlain/Terracotta-Le-Parfum-24785",
+   "title": "Terracotta Le Parfum Guerlain perfume - a fragrance for women 2014"
+  },
+  {
+   "id": "frag_montale_aoud-collection-red-aoud_2008",
+   "fid": 3237,
+   "slug": "Montale/Red-Aoud-3237",
+   "title": "Red Aoud Montale perfume - a fragrance for women and men 2008"
+  },
+  {
+   "id": "frag_guerlain_guerlain-idylle-duet-jasmin-lilas_2012",
+   "fid": 14179,
+   "slug": "Guerlain/Guerlain-Idylle-Duet-Jasmin-Lilas-14179",
+   "title": "Guerlain Idylle Duet Jasmin-Lilas Guerlain perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_nishane_zenne_2017",
+   "fid": 44175,
+   "slug": "Nishane/Zenne-44175",
+   "title": "Zenne Nishane perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_hiram-green_slowdive_2017",
+   "fid": 47892,
+   "slug": "Hiram-Green/Slowdive-47892",
+   "title": "Slowdive Hiram Green perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_guerlain_aqua-allegoria-herba-fresca_1999",
+   "fid": 60,
+   "slug": "Guerlain/Aqua-Allegoria-Herba-Fresca-60",
+   "title": "Aqua Allegoria Herba Fresca Guerlain perfume - a fragrance for women and men 1999"
+  },
+  {
+   "id": "frag_natura_homem_1997",
+   "fid": 26088,
+   "slug": "Natura/Homem-26088",
+   "title": "Homem Natura cologne - a fragrance for men 1997"
+  },
+  {
+   "id": "frag_zara_zara-gardenia-2017_2017",
+   "fid": 43680,
+   "slug": "Zara/Zara-Gardenia-2017-43680",
+   "title": "Zara Gardenia 2017 Zara perfume - a fragrance for women 2017"
+  },
+  {
+   "id": "frag_la-rive_fleur-de-femme_2016",
+   "fid": 42671,
+   "slug": "La-Rive/Fleur-de-Femme-42671",
+   "title": "Fleur de Femme La Rive perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_natura_una_2012",
+   "fid": 26151,
+   "slug": "Natura/Una-26151",
+   "title": "Una Natura perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_atelier-des-ors_rose-omeyyade_2015",
+   "fid": 29717,
+   "slug": "Atelier-des-Ors/Rose-Omeyyade-29717",
+   "title": "Rose Omeyyade Atelier des Ors perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_frederic-malle_rose-tonnerre_2003",
+   "fid": 2851,
+   "slug": "Frederic-Malle-Editions-de-parfums/Rose-Tonnerre-2851",
+   "title": "Rose Tonnerre Frederic Malle Editions de Parfums perfume - a fragrance for women 2003"
+  },
+  {
+   "id": "frag_guerlain_guerlain-shalimar-parfum-initial-l-eau_2012",
+   "fid": 14178,
+   "slug": "Guerlain/Guerlain-Shalimar-Parfum-Initial-L-Eau-14178",
+   "title": "Guerlain Shalimar Parfum Initial L'Eau Guerlain perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_o-boticario_zaad_2006",
+   "fid": 3990,
+   "slug": "O-Boticario/Zaad-3990",
+   "title": "Zaad O Boticário cologne - a fragrance for men 2006"
+  },
+  {
+   "id": "frag_terry-de-gunzburg_flagrant-delice_2012",
+   "fid": 16054,
+   "slug": "Terry-de-Gunzburg/Flagrant-Delice-16054",
+   "title": "Flagrant Delice Terry de Gunzburg perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_lolita-lempicka_l-de-lolita-lempicka_2006",
+   "fid": 455,
+   "slug": "Lolita-Lempicka/L-de-Lolita-Lempicka-455",
+   "title": "L de Lolita Lempicka Lolita Lempicka perfume - a fragrance for women 2006"
+  },
+  {
+   "id": "frag_victoria-s-secret_tease-creme-cloud_2021",
+   "fid": 68550,
+   "slug": "Victoria-s-Secret/Tease-Creme-Cloud-68550",
+   "title": "Tease Crème Cloud Victoria's Secret perfume - a fragrance for women 2021"
+  },
+  {
+   "id": "frag_atelier-des-ors_lune-feline_2015",
+   "fid": 29716,
+   "slug": "Atelier-des-Ors/Lune-Feline-29716",
+   "title": "Lune Feline Atelier des Ors perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_nishane_pachuli-kozha_2015",
+   "fid": 30587,
+   "slug": "Nishane/Pachuli-Kozha-30587",
+   "title": "Pachuli Kozha Nishane perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_atelier-des-ors_rouge-saray_2020",
+   "fid": 60821,
+   "slug": "Atelier-des-Ors/Rouge-Saray-60821",
+   "title": "Rouge Sarây Atelier des Ors perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_guerlain_cruel-gardenia_2008",
+   "fid": 2283,
+   "slug": "Guerlain/Cruel-Gardenia-2283",
+   "title": "Cruel Gardénia Guerlain perfume - a fragrance for women 2008"
+  },
+  {
+   "id": "frag_eight-bob_nuit-de-megeve_2017",
+   "fid": 44017,
+   "slug": "EIGHT-BOB/Nuit-de-Megeve-44017",
+   "title": "Nuit de Megeve EIGHT & BOB perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_lorenzo-pazzaglia_summer-hammer_2023",
+   "fid": 81476,
+   "slug": "Lorenzo-Pazzaglia/Summer-Hammer-81476",
+   "title": "Summer Hammer Lorenzo Pazzaglia perfume - a fragrance for women and men 2023"
+  },
+  {
+   "id": "frag_victoria-s-secret_tease_2017",
+   "fid": 47870,
+   "slug": "Victoria-s-Secret/Tease-47870",
+   "title": "Tease Victoria's Secret perfume - a fragrance for women 2017"
+  },
+  {
+   "id": "frag_bath-body-works_champagne-toast_2016",
+   "fid": 52657,
+   "slug": "Bath-Body-Works/Champagne-Toast-52657",
+   "title": "Champagne Toast Bath & Body Works perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_guerlain_jicky_1889",
+   "fid": 103,
+   "slug": "Guerlain/Jicky-103",
+   "title": "Jicky Guerlain perfume - a fragrance for women 1889"
+  },
+  {
+   "id": "frag_ariana-grande_cloud-intense_2021",
+   "fid": 69296,
+   "slug": "Ariana-Grande/Cloud-Intense-69296",
+   "title": "Cloud Intense Ariana Grande perfume - a fragrance for women 2021"
+  },
+  {
+   "id": "frag_lattafa-perfumes_qaa-ed_2018",
+   "fid": 64949,
+   "slug": "Lattafa-Perfumes/Qaa-ed-64949",
+   "title": "Qaa'ed Lattafa Perfumes perfume - a fragrance for women and men 2018"
+  },
+  {
+   "id": "frag_pierre-guillaume-paris_indochine-25_2011",
+   "fid": 13183,
+   "slug": "Pierre-Guillaume-Paris/Indochine-25-13183",
+   "title": "Indochine 25 Pierre Guillaume Paris perfume - a fragrance for women and men 2011"
+  },
+  {
+   "id": "frag_guerlain_tobacco-honey_2023",
+   "fid": 84518,
+   "slug": "Guerlain/Tobacco-Honey-84518",
+   "title": "Tobacco Honey Guerlain perfume - a fragrance for women and men 2023"
+  },
+  {
+   "id": "frag_mancera_aoud-vanille_2015",
+   "fid": 32907,
+   "slug": "Mancera/Aoud-Vanille-32907",
+   "title": "Aoud Vanille Mancera perfume - a fragrance for women and men 2015"
+  },
+  {
+   "id": "frag_nest_indigo_2014",
+   "fid": 26845,
+   "slug": "Nest/Indigo-26845",
+   "title": "Indigo Nest perfume - a fragrance for women and men 2014"
+  },
+  {
+   "id": "frag_frederic-malle_promise_2017",
+   "fid": 47332,
+   "slug": "Frederic-Malle-Editions-de-parfums/Promise-47332",
+   "title": "Promise Frederic Malle Editions de Parfums perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_lattafa-perfumes_bade-e-al-oud-oud-for-glory_2020",
+   "fid": 64948,
+   "slug": "Lattafa-Perfumes/Bade-e-Al-Oud-Oud-for-Glory-64948",
+   "title": "Bade'e Al Oud Oud for Glory Lattafa Perfumes perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_zara_sublime-epoque_2021",
+   "fid": 69405,
+   "slug": "Zara/Sublime-Epoque-69405",
+   "title": "Sublime Epoque Zara perfume - a fragrance for women 2021"
+  },
+  {
+   "id": "frag_lattafa-perfumes_hayaati_2020",
+   "fid": 75902,
+   "slug": "Lattafa-Perfumes/Hayaati-75902",
+   "title": "Hayaati Lattafa Perfumes perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_o-boticario_malbec-black_2019",
+   "fid": 55804,
+   "slug": "O-Boticario/Malbec-Black-55804",
+   "title": "Malbec Black O Boticário cologne - a fragrance for men 2019"
+  },
+  {
+   "id": "frag_paloma-picasso_paloma-picasso-eau-de-toilette_1984",
+   "fid": 29033,
+   "slug": "Paloma-Picasso/Paloma-Picasso-Eau-de-Toilette-29033",
+   "title": "Paloma Picasso Eau de Toilette Paloma Picasso perfume - a fragrance for women 1984"
+  },
+  {
+   "id": "frag_paco-rabanne_invictus-victory_2021",
+   "fid": 65177,
+   "slug": "Rabanne/Invictus-Victory-65177",
+   "title": "Invictus Victory Rabanne cologne - a fragrance for men 2021"
+  },
+  {
+   "id": "frag_guerlain_aqua-allegoria-forte-mandarine-basilic_2022",
+   "fid": 76316,
+   "slug": "Guerlain/Aqua-Allegoria-Forte-Mandarine-Basilic-76316",
+   "title": "Aqua Allegoria Forte Mandarine Basilic Guerlain perfume - a fragrance for women 2022"
+  },
+  {
+   "id": "frag_mancera_vetiver-sensuel_2020",
+   "fid": 61046,
+   "slug": "Mancera/Vetiver-Sensuel-61046",
+   "title": "Vetiver Sensuel Mancera perfume - a fragrance for women and men 2020"
+  },
+  {
+   "id": "frag_aesop_marrakech-intense_2014",
+   "fid": 26229,
+   "slug": "Aesop/Marrakech-Intense-Eau-de-Toilette-26229",
+   "title": "Marrakech Intense Eau de Toilette Aesop perfume - a fragrance for women and men 2014"
+  },
+  {
+   "id": "frag_paco-rabanne_black-xs-l-exces-for-him_2012",
+   "fid": 13805,
+   "slug": "Rabanne/Black-XS-L-Exces-for-Him-13805",
+   "title": "Black XS L'Exces for Him Rabanne cologne - a fragrance for men 2012"
+  },
+  {
+   "id": "frag_davidoff_silver-shadow-altitude_2007",
+   "fid": 1315,
+   "slug": "Davidoff/Silver-Shadow-Altitude-1315",
+   "title": "Silver Shadow Altitude Davidoff cologne - a fragrance for men 2007"
+  },
+  {
+   "id": "frag_o-boticario_egeo-bomb-black_2019",
+   "fid": 53323,
+   "slug": "O-Boticario/Egeo-Bomb-Black-53323",
+   "title": "Egeo Bomb Black O Boticário cologne - a fragrance for men 2019"
+  },
+  {
+   "id": "frag_zara_tobacco-collection-rich-warm-addictive-2018_2018",
+   "fid": 52183,
+   "slug": "Zara/Tobacco-Collection-Rich-Warm-Addictive-2018-52183",
+   "title": "Tobacco Collection Rich Warm Addictive 2018 Zara cologne - a fragrance for men 2018"
+  },
+  {
+   "id": "frag_guerlain_bois-mysterieux_2019",
+   "fid": 53241,
+   "slug": "Guerlain/Les-Absolus-d-Orient-Bois-Mysterieux-53241",
+   "title": "Les Absolus d'Orient Bois Mystérieux Guerlain perfume - a fragrance for women and men 2019"
+  },
+  {
+   "id": "frag_paco-rabanne_1-million-royal_2023",
+   "fid": 79159,
+   "slug": "Rabanne/1-Million-Royal-79159",
+   "title": "1 Million Royal Rabanne cologne - a fragrance for men 2023"
+  },
+  {
+   "id": "frag_parfum-d-empire_ambre-russe_2003",
+   "fid": 5258,
+   "slug": "Parfum-d-Empire/Ambre-Russe-5258",
+   "title": "Ambre Russe Parfum d'Empire perfume - a fragrance for women and men 2003"
+  },
+  {
+   "id": "frag_mancera_aoud-exclusif_2018",
+   "fid": 51493,
+   "slug": "Mancera/Aoud-Exclusif-51493",
+   "title": "Aoud Exclusif Mancera perfume - a fragrance for women and men 2018"
+  },
+  {
+   "id": "frag_avon_surrender_2004",
+   "fid": 1863,
+   "slug": "Avon/Surrender-1863",
+   "title": "Surrender Avon perfume - a fragrance for women 2004"
+  },
+  {
+   "id": "frag_nasomatto_pardon_2011",
+   "fid": 12130,
+   "slug": "Nasomatto/Pardon-12130",
+   "title": "Pardon Nasomatto cologne - a fragrance for men 2011"
+  },
+  {
+   "id": "frag_guerlain_habit-rouge-rouge-prive_2023",
+   "fid": 80690,
+   "slug": "Guerlain/Habit-Rouge-Rouge-Prive-80690",
+   "title": "Habit Rouge Rouge Privé Guerlain cologne - a fragrance for men 2023"
+  },
+  {
+   "id": "frag_rogue-perfumery_chypre-siam_2017",
+   "fid": 53816,
+   "slug": "Rogue-Perfumery/Chypre-Siam-53816",
+   "title": "Chypre-Siam Rogue Perfumery perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_guerlain_l-homme-ideal-l-intense_2018",
+   "fid": 49416,
+   "slug": "Guerlain/L-Homme-Ideal-L-Intense-49416",
+   "title": "L'Homme Idéal L'Intense Guerlain cologne - a fragrance for men 2018"
+  },
+  {
+   "id": "frag_guerlain_apres-l-ondee_1906",
+   "fid": 13,
+   "slug": "Guerlain/Apres-l-Ondee-13",
+   "title": "Apres l'Ondee Guerlain perfume - a fragrance for women 1906"
+  },
+  {
+   "id": "frag_prada_luna-rossa-carbon_2017",
+   "fid": 43402,
+   "slug": "Prada/Luna-Rossa-Carbon-Eau-de-Toilette-43402",
+   "title": "Luna Rossa Carbon Eau de Toilette Prada cologne - a fragrance for men 2017"
+  },
+  {
+   "id": "frag_guerlain_l-instant-de-guerlain-pour-homme_2004",
+   "fid": 52,
+   "slug": "Guerlain/L-Instant-de-Guerlain-pour-Homme-52",
+   "title": "L'Instant de Guerlain pour Homme Guerlain cologne - a fragrance for men 2004"
+  },
+  {
+   "id": "frag_natura_homem-dom_2019",
+   "fid": 56083,
+   "slug": "Natura/Homem-Dom-56083",
+   "title": "Homem Dom Natura cologne - a fragrance for men 2019"
+  },
+  {
+   "id": "frag_caudalie_the-des-vignes_2011",
+   "fid": 12696,
+   "slug": "Caudalie/The-Des-Vignes-12696",
+   "title": "Thé Des Vignes Caudalie perfume - a fragrance for women 2011"
+  },
+  {
+   "id": "frag_guerlain_liu_1929",
+   "fid": 6323,
+   "slug": "Guerlain/Liu-6323",
+   "title": "Liu Guerlain perfume - a fragrance for women 1929"
+  },
+  {
+   "id": "frag_guerlain_joyeuse-tubereuse_2017",
+   "fid": 43477,
+   "slug": "Guerlain/Joyeuse-Tubereuse-43477",
+   "title": "Joyeuse Tubéreuse Guerlain perfume - a fragrance for women and men 2017"
+  },
+  {
+   "id": "frag_guerlain_coriolan_1998",
+   "fid": 2288,
+   "slug": "Guerlain/Coriolan-2288",
+   "title": "Coriolan Guerlain cologne - a fragrance for men 1998"
+  },
+  {
+   "id": "frag_guerlain_l-homme-ideal-extreme_2020",
+   "fid": 60284,
+   "slug": "Guerlain/L-Homme-Ideal-Extreme-60284",
+   "title": "L'Homme Idéal Extrême Guerlain cologne - a fragrance for men 2020"
+  },
+  {
+   "id": "frag_guerlain_parure_1975",
+   "fid": 47,
+   "slug": "Guerlain/Parure-47",
+   "title": "Parure Guerlain perfume - a fragrance for women 1975"
+  },
+  {
+   "id": "frag_natura_ekos-alma_2019",
+   "fid": 57255,
+   "slug": "Natura/Ekos-Alma-57255",
+   "title": "Ekos Alma Natura perfume - a fragrance for women 2019"
+  },
+  {
+   "id": "frag_rania-j_ambre-loup_2012",
+   "fid": 14926,
+   "slug": "Rania-J/Ambre-Loup-14926",
+   "title": "Ambre Loup Rania J perfume - a fragrance for women and men 2012"
+  },
+  {
+   "id": "frag_bath-body-works_snowflakes-cashmere_2016",
+   "fid": 58338,
+   "slug": "Bath-Body-Works/Snowflakes-Cashmere-58338",
+   "title": "Snowflakes & Cashmere Bath & Body Works perfume - a fragrance for women 2016"
+  },
+  {
+   "id": "frag_guerlain_vol-de-nuit_1933",
+   "fid": 49,
+   "slug": "Guerlain/Vol-de-Nuit-49",
+   "title": "Vol de Nuit Guerlain perfume - a fragrance for women 1933"
+  },
+  {
+   "id": "frag_guerlain_guerlain-homme-intense_2009",
+   "fid": 6679,
+   "slug": "Guerlain/Guerlain-Homme-Intense-6679",
+   "title": "Guerlain Homme Intense Guerlain cologne - a fragrance for men 2009"
+  },
+  {
+   "id": "frag_nishane_nefs_2019",
+   "fid": 54786,
+   "slug": "Nishane/Nefs-54786",
+   "title": "Nefs Nishane perfume - a fragrance for women and men 2019"
+  },
+  {
+   "id": "frag_guerlain_shalimar-millesime-tonka_2022",
+   "fid": 76063,
+   "slug": "Guerlain/Shalimar-Millesime-Tonka-76063",
+   "title": "Shalimar Millésime Tonka Guerlain perfume - a fragrance for women 2022"
+  },
+  {
+   "id": "frag_mdci-parfums_chypre-palatin_2012",
+   "fid": 15130,
+   "slug": "MDCI-Parfums/Chypre-Palatin-15130",
+   "title": "Chypre Palatin MDCI Parfums perfume - a fragrance for women and men 2012"
+  },
+  {
+   "id": "frag_guerlain_mon-precieux-nectar_2012",
+   "fid": 16035,
+   "slug": "Guerlain/Mon-Precieux-Nectar-16035",
+   "title": "Mon Precieux Nectar Guerlain perfume - a fragrance for women 2012"
+  },
+  {
+   "id": "frag_guerlain_shalimar-millesime-iris_2023",
+   "fid": 84844,
+   "slug": "Guerlain/Shalimar-Millesime-Iris-84844",
+   "title": "Shalimar Millésime Iris Guerlain perfume - a fragrance for women and men 2023"
+  },
+  {
+   "id": "frag_natura_essencial-unico_2022_1",
+   "fid": 72416,
+   "slug": "Natura/Essencial-Unico-72416",
+   "title": "Essencial Único Natura perfume - a fragrance for women 2022"
+  },
+  {
+   "id": "frag_guerlain_shalimar-parfum_1925",
+   "fid": 33557,
+   "slug": "Guerlain/Shalimar-Parfum-33557",
+   "title": "Shalimar Parfum Guerlain perfume - a fragrance for women 1925"
+  }
+ ]
+}

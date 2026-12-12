@@ -1,0 +1,487 @@
+{
+ "exact": 3642,
+ "nameOnly": 33,
+ "misses": 884,
+ "missSample": [
+  {
+   "id": "frag_tom-ford_vanilla-sex_2023",
+   "brand": "tom-ford",
+   "name": "vanilla-sex",
+   "year": 2023,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_oriflame_giordani-gold_2002",
+   "brand": "oriflame",
+   "name": "giordani-gold",
+   "year": 2002,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_summer-white_2011",
+   "brand": "avon",
+   "name": "summer-white",
+   "year": 2011,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_juliette-has-a-gun_lili-fantasy_2021",
+   "brand": "juliette-has-a-gun",
+   "name": "lili-fantasy",
+   "year": 2021,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_o-boticario_floratta-in-gold_2001",
+   "brand": "o-boticario",
+   "name": "floratta-in-gold",
+   "year": 2001,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_viva-by-fergie_2012",
+   "brand": "avon",
+   "name": "viva-by-fergie",
+   "year": 2012,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_natura_kriska_1995",
+   "brand": "natura",
+   "name": "kriska",
+   "year": 1995,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_floral-street_ylang-ylang-espresso_2017",
+   "brand": "floral-street",
+   "name": "ylang-ylang-espresso",
+   "year": 2017,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_instinct-for-her_2013",
+   "brand": "avon",
+   "name": "instinct-for-her",
+   "year": 2013,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_perceive_2000",
+   "brand": "avon",
+   "name": "perceive",
+   "year": 2000,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_passion-dance_2003",
+   "brand": "avon",
+   "name": "passion-dance",
+   "year": 2003,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_ivanka-trump_ivanka-trump_2012",
+   "brand": "ivanka-trump",
+   "name": "ivanka-trump",
+   "year": 2012,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_viva-la-vita_2016",
+   "brand": "avon",
+   "name": "viva-la-vita",
+   "year": 2016,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_o-boticario_egeo-dolce_2007",
+   "brand": "o-boticario",
+   "name": "egeo-dolce",
+   "year": 2007,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_oriflame_volare_2010",
+   "brand": "oriflame",
+   "name": "volare",
+   "year": 2010,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_juliette-has-a-gun_gentlewoman_2015",
+   "brand": "juliette-has-a-gun",
+   "name": "gentlewoman",
+   "year": 2015,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_infinite-moment-for-her_2012",
+   "brand": "avon",
+   "name": "infinite-moment-for-her",
+   "year": 2012,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_juliette-has-a-gun_magnolia-bliss_2022",
+   "brand": "juliette-has-a-gun",
+   "name": "magnolia-bliss",
+   "year": 2022,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_mancera_roses-chocolate_2013",
+   "brand": "mancera",
+   "name": "roses-chocolate",
+   "year": 2013,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_frederic-malle_uncut-gem_2022",
+   "brand": "frederic-malle",
+   "name": "uncut-gem",
+   "year": 2022,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_oriflame_dancing-lady_2008",
+   "brand": "oriflame",
+   "name": "dancing-lady",
+   "year": 2008,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_cherish_2015",
+   "brand": "avon",
+   "name": "cherish",
+   "year": 2015,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_davidoff_champion_2010",
+   "brand": "davidoff",
+   "name": "champion",
+   "year": 2010,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_juliette-has-a-gun_lipstick-fever_2020",
+   "brand": "juliette-has-a-gun",
+   "name": "lipstick-fever",
+   "year": 2020,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_guerlain_la-petite-robe-noire_2009",
+   "brand": "guerlain",
+   "name": "la-petite-robe-noire",
+   "year": 2009,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_paco-rabanne_phantom_2021",
+   "brand": "paco-rabanne",
+   "name": "phantom",
+   "year": 2021,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_avon_pur-blanca-blush_2008",
+   "brand": "avon",
+   "name": "pur-blanca-blush",
+   "year": 2008,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_davidoff_cool-water-wave_2007",
+   "brand": "davidoff",
+   "name": "cool-water-wave",
+   "year": 2007,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_o-boticario_malbec_2004",
+   "brand": "o-boticario",
+   "name": "malbec",
+   "year": 2004,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_secret-fantasy_2010",
+   "brand": "avon",
+   "name": "secret-fantasy",
+   "year": 2010,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_juliette-has-a-gun_moscow-mule_2017",
+   "brand": "juliette-has-a-gun",
+   "name": "moscow-mule",
+   "year": 2017,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_slip-into_2011",
+   "brand": "avon",
+   "name": "slip-into",
+   "year": 2011,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_paco-rabanne_lady-million-empire_2019",
+   "brand": "paco-rabanne",
+   "name": "lady-million-empire",
+   "year": 2019,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_avon_eternal-magic_2010",
+   "brand": "avon",
+   "name": "eternal-magic",
+   "year": 2010,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_paco-rabanne_lady-million-eau-de-toilette_2012",
+   "brand": "paco-rabanne",
+   "name": "lady-million-eau-de-toilette",
+   "year": 2012,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_avon_outspoken-intense-by-fergie_2011",
+   "brand": "avon",
+   "name": "outspoken-intense-by-fergie",
+   "year": 2011,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_lolita-lempicka_l-eau-jolie_2013",
+   "brand": "lolita-lempicka",
+   "name": "l-eau-jolie",
+   "year": 2013,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_oriflame_giordani-white-gold_2008",
+   "brand": "oriflame",
+   "name": "giordani-white-gold",
+   "year": 2008,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_beyonce_heat_2010",
+   "brand": "beyonce",
+   "name": "heat",
+   "year": 2010,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_beyonce_rise_2014",
+   "brand": "beyonce",
+   "name": "rise",
+   "year": 2014,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_far-away_1994",
+   "brand": "avon",
+   "name": "far-away",
+   "year": 1994,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_frederic-malle_heaven-can-wait_2023",
+   "brand": "frederic-malle",
+   "name": "heaven-can-wait",
+   "year": 2023,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_paco-rabanne_lady-million-eau-my-gold_2014",
+   "brand": "paco-rabanne",
+   "name": "lady-million-eau-my-gold",
+   "year": 2014,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_oriflame_miss-o_2007",
+   "brand": "oriflame",
+   "name": "miss-o",
+   "year": 2007,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_tory-burch_tory-burch_2013",
+   "brand": "tory-burch",
+   "name": "tory-burch",
+   "year": 2013,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_aromadisiac-for-her_2010",
+   "brand": "avon",
+   "name": "aromadisiac-for-her",
+   "year": 2010,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_luminata_2016",
+   "brand": "avon",
+   "name": "luminata",
+   "year": 2016,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_avon_pur-blanca_2003",
+   "brand": "avon",
+   "name": "pur-blanca",
+   "year": 2003,
+   "cands": 0,
+   "emptyBrand": true
+  },
+  {
+   "id": "frag_clinique_clinique-happy_1998",
+   "brand": "clinique",
+   "name": "clinique-happy",
+   "year": 1998,
+   "cands": 0,
+   "emptyBrand": false
+  },
+  {
+   "id": "frag_beyonce_midnight-heat_2012",
+   "brand": "beyonce",
+   "name": "midnight-heat",
+   "year": 2012,
+   "cands": 0,
+   "emptyBrand": true
+  }
+ ],
+ "byEmptyBrand": {
+  "oriflame": 30,
+  "avon": 73,
+  "juliette-has-a-gun": 22,
+  "o-boticario": 41,
+  "natura": 46,
+  "floral-street": 4,
+  "ivanka-trump": 1,
+  "mancera": 50,
+  "guerlain": 138,
+  "beyonce": 7,
+  "tory-burch": 1,
+  "eon-productions": 2,
+  "lattafa-perfumes": 37,
+  "marc-antoine-barrois": 2,
+  "zara": 43,
+  "yohji-yamamoto": 9,
+  "zadig-voltaire": 5,
+  "tesori-d-oriente": 4,
+  "thomas-kosmala": 1,
+  "ariana-grande": 12,
+  "escentric-molecules": 2,
+  "gritti": 3,
+  "james-heeley": 3,
+  "franck-olivier": 4,
+  "akro": 2,
+  "eisenberg": 5,
+  "atelier-des-ors": 7,
+  "nishane": 23,
+  "cafe-parfums": 2,
+  "alyssa-ashley": 1,
+  "kate-spade": 2,
+  "pierre-guillaume-paris": 3,
+  "bath-body-works": 20,
+  "nest": 4,
+  "dana": 2,
+  "bill-blass": 1,
+  "victoria-s-secret": 13,
+  "nicki-minaj": 3,
+  "la-rive": 7,
+  "jovan": 1,
+  "hiram-green": 2,
+  "chabaud-maison-de-parfum": 2,
+  "nasomatto": 2,
+  "laurent-mazzone-parfums": 3,
+  "alexander-mcqueen": 3,
+  "vince-camuto": 2,
+  "armaf": 10,
+  "faberge": 1,
+  "mizensir": 2,
+  "bohoboco": 1,
+  "paloma-picasso": 4,
+  "aedes-de-venustas": 4,
+  "le-monde-gourmand": 1,
+  "mdci-parfums": 4,
+  "victorinox-swiss-army": 1,
+  "parfum-d-empire": 6,
+  "nikos": 2,
+  "eight-bob": 3,
+  "brut-parfums-prestige": 1,
+  "jul-et-mad-paris": 2,
+  "arquiste": 1,
+  "selena-gomez": 1,
+  "terry-de-gunzburg": 2,
+  "benefit": 1,
+  "santa-maria-novella": 2,
+  "rasasi": 7,
+  "v-canto": 2,
+  "lorenzo-pazzaglia": 2,
+  "asdaaf": 1,
+  "aesop": 3,
+  "reyane-tradition": 1,
+  "simone-andreoli": 1,
+  "gisada": 2,
+  "rogue-perfumery": 1,
+  "caudalie": 1,
+  "maria-candida-gentile": 1,
+  "rania-j": 1,
+  "cremo": 1
+ }
+}

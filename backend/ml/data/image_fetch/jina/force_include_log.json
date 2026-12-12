@@ -1,0 +1,66 @@
+{
+  "policy": "keep_all_4",
+  "decided": "2026-12-12 user selected Keep all 4 (Recommended)",
+  "azzaro": [
+    [
+      "frag_azzaro_the-most-wanted_2021",
+      "66826"
+    ],
+    [
+      "frag_azzaro_the-most-wanted-parfum_2022",
+      "73664"
+    ]
+  ],
+  "accentVerified": [
+    [
+      "frag_natura_frescor-de-maracuja_2003",
+      "25975"
+    ],
+    [
+      "frag_zara_pink-flambe_2018",
+      "49324"
+    ],
+    [
+      "frag_guerlain_l-homme-ideal-cologne_2015",
+      "30620"
+    ],
+    [
+      "frag_guerlain_cuir-beluga_2005",
+      "1019"
+    ]
+  ],
+  "legere": [
+    [
+      "frag_guerlain_la-petite-robe-noire-legere_2018",
+      "48113"
+    ]
+  ],
+  "mamae": [
+    [
+      "frag_natura_mamae-e-bebe_1993",
+      "26182"
+    ]
+  ],
+  "forcedBestEffortKept": [
+    [
+      "frag_dolce-gabbana_by_1999",
+      "489",
+      "By women; Fragrantica title year 1997 vs catalog 1999"
+    ],
+    [
+      "frag_guerlain_habit-rouge-eau-de-parfum_1965",
+      "25313",
+      "Habit Rouge EdP; Fragrantica title year 2003 vs catalog 1965"
+    ],
+    [
+      "frag_natura_luna_2014",
+      "31811",
+      "Natura/Luna exact slug; title page captcha-blocked, year unverified"
+    ],
+    [
+      "frag_maurer-wirtz_tabac-original_2014",
+      "104763",
+      "Tabac Original EdT; title has no year"
+    ]
+  ]
+}

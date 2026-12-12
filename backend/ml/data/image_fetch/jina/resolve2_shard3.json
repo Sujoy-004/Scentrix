@@ -1,0 +1,280 @@
+{
+  "results": [
+    {
+      "id": "frag_guerlain_la-petite-robe-noire_2009",
+      "fid": "5454",
+      "brandSlug": "Guerlain",
+      "nameSlug": "La-Petite-Robe-Noire",
+      "how": "ddg2:\"la petite robe noire\" fragrantica perfume",
+      "title": "La Petite Robe Noire Guerlain perfume - a fragrance for women 2009",
+      "downloaded": true
+    },
+    {
+      "id": "frag_pierre-balmain_extatic_2014",
+      "fid": "22817",
+      "brandSlug": "balmain-beauty",
+      "nameSlug": "extatic",
+      "how": "tsv-alias",
+      "title": "Extatic Balmain Beauty perfume - a fragrance for women 2014",
+      "downloaded": true
+    },
+    {
+      "id": "frag_zara_energetically-new-york_2021",
+      "fid": "70524",
+      "brandSlug": "Zara",
+      "nameSlug": "Energetically-New-York",
+      "how": "ddg2:\"energetically new york\" fragrantica perfume",
+      "title": "Energetically New York Zara perfume - a fragrance for women and men 2021",
+      "downloaded": true
+    },
+    {
+      "id": "frag_kate-spade_live-colorfully_2013",
+      "fid": "17492",
+      "brandSlug": "Kate-Spade",
+      "nameSlug": "Live-Colorfully",
+      "how": "ddg2:\"live colorfully\" fragrantica perfume",
+      "title": "Live Colorfully Kate Spade perfume - a fragrance for women 2013",
+      "downloaded": true
+    },
+    {
+      "id": "frag_zadig-voltaire_girls-can-say-anything_2018",
+      "fid": "55298",
+      "brandSlug": "Zadig-Voltaire",
+      "nameSlug": "Girls-Can-Say-Anything",
+      "how": "ddg2:\"girls can say anything\" fragrantica perfume",
+      "title": "Girls Can Say Anything Zadig & Voltaire perfume - a fragrance for women 2018",
+      "downloaded": true
+    },
+    {
+      "id": "frag_frederic-malle_outrageous_2007",
+      "fid": "2720",
+      "brandSlug": "frederic-malle-editions-de-parfums",
+      "nameSlug": "outrageous",
+      "how": "tsv-alias",
+      "title": "Outrageous! Frederic Malle Editions de Parfums perfume - a fragrance for women and men 2007",
+      "downloaded": true
+    },
+    {
+      "id": "frag_zara_cherry-smoothie-eau-de-parfum_2023",
+      "fid": "81568",
+      "brandSlug": "Zara",
+      "nameSlug": "Cherry-Smoothie-Eau-de-Parfum",
+      "how": "ddg2:zara cherry smoothie eau parfum perfume fragrantica",
+      "title": "Cherry Smoothie Eau de Parfum Zara perfume - a fragrance for women 2023",
+      "downloaded": true
+    },
+    {
+      "id": "frag_o-boticario_egeo_2002",
+      "fid": "7352",
+      "brandSlug": "O-Boticario",
+      "nameSlug": "Egeo",
+      "how": "ddg2:\"egeo\" fragrantica perfume",
+      "title": "Egeo O Boticário cologne - a fragrance for men 2002",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paco-rabanne_ultraviolet_1999",
+      "fid": "519",
+      "brandSlug": "rabanne",
+      "nameSlug": "ultraviolet",
+      "how": "tsv-alias",
+      "title": "Ultraviolet Rabanne perfume - a fragrance for women 1999",
+      "downloaded": true
+    },
+    {
+      "id": "frag_eisenberg_tentation_2010",
+      "fid": "12566",
+      "brandSlug": "Eisenberg",
+      "nameSlug": "Tentation",
+      "how": "ddg2:eisenberg tentation perfume fragrantica",
+      "title": "Tentation Eisenberg perfume - a fragrance for women 2010",
+      "downloaded": true
+    },
+    {
+      "id": "frag_avon_in-bloom-by-reese-witherspoon_2009",
+      "fid": "6387",
+      "brandSlug": "Avon",
+      "nameSlug": "In-Bloom-by-Reese-Witherspoon",
+      "how": "ddg2:\"bloom by reese witherspoon\" fragrantica perfume",
+      "title": "In Bloom by Reese Witherspoon Avon perfume - a fragrance for women 2009",
+      "downloaded": true
+    },
+    {
+      "id": "frag_lattafa-perfumes_yara-tous_2023",
+      "fid": "83320",
+      "brandSlug": "Lattafa-Perfumes",
+      "nameSlug": "Yara-Tous",
+      "how": "ddg2:\"yara tous\" fragrantica perfume",
+      "title": "Yara Tous Lattafa Perfumes perfume - a fragrance for women 2023",
+      "downloaded": true
+    },
+    {
+      "id": "frag_o-boticario_arbo_2002",
+      "fid": "7347",
+      "brandSlug": "O-Boticario",
+      "nameSlug": "Arbo",
+      "how": "ddg2:\"arbo\" fragrantica perfume",
+      "title": "Arbo O Boticário cologne - a fragrance for men 2002",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paco-rabanne_invictus-intense_2016",
+      "fid": "42891",
+      "brandSlug": "rabanne",
+      "nameSlug": "invictus-intense",
+      "how": "tsv-alias",
+      "title": "Invictus Intense Rabanne cologne - a fragrance for men 2016",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paco-rabanne_xs_1994",
+      "fid": "515",
+      "brandSlug": "rabanne",
+      "nameSlug": "xs",
+      "how": "tsv-alias",
+      "title": "XS Rabanne cologne - a fragrance for men 1994",
+      "downloaded": true
+    },
+    {
+      "id": "frag_maurer-wirtz_tabac_1959",
+      "fid": "28000",
+      "brandSlug": "Tabac",
+      "nameSlug": "Tabac-Original",
+      "how": "ddg2:\"tabac\" fragrantica perfume",
+      "title": "Tabac Original Tabac cologne - a fragrance for men 1959",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_l-instant-de-guerlain_2003",
+      "fid": "51",
+      "brandSlug": "Guerlain",
+      "nameSlug": "L-Instant-de-Guerlain",
+      "how": "ddg2:guerlain l instant guerlain perfume fragrantica",
+      "title": "L'Instant de Guerlain Guerlain perfume - a fragrance for women 2003",
+      "downloaded": true
+    },
+    {
+      "id": "frag_mancera_instant-crush_2019",
+      "fid": "54885",
+      "brandSlug": "Mancera",
+      "nameSlug": "Instant-Crush",
+      "how": "ddg2:\"instant crush\" fragrantica perfume",
+      "title": "Instant Crush Mancera perfume - a fragrance for women and men 2019",
+      "downloaded": true
+    },
+    {
+      "id": "frag_frederic-malle_french-lover_2007",
+      "fid": "1022",
+      "brandSlug": "frederic-malle-editions-de-parfums",
+      "nameSlug": "french-lover",
+      "how": "tsv-alias",
+      "title": "French Lover Frederic Malle Editions de Parfums cologne - a fragrance for men 2007",
+      "downloaded": true
+    },
+    {
+      "id": "frag_laurent-mazzone-parfums_sensual-orchid_2012",
+      "fid": "16437",
+      "brandSlug": "Laurent-Mazzone-Parfums",
+      "nameSlug": "Sensual-Orchid",
+      "how": "ddg2:\"sensual orchid\" fragrantica perfume",
+      "title": "Sensual Orchid Laurent Mazzone Parfums perfume - a fragrance for women 2012",
+      "downloaded": true
+    },
+    {
+      "id": "frag_xerjoff_dama-bianca_2012",
+      "fid": "15555",
+      "brandSlug": "Casamorati-1888",
+      "nameSlug": "Dama-Bianca",
+      "how": "ddg2:\"dama bianca\" fragrantica perfume",
+      "title": "Dama Bianca Casamorati 1888 perfume - a fragrance for women 2012",
+      "downloaded": true
+    },
+    {
+      "id": "frag_natura_essencial-supreme_2019_1",
+      "fid": "57687",
+      "brandSlug": "Natura",
+      "nameSlug": "Essencial-Supreme",
+      "how": "ddg2:\"essencial supreme\" fragrantica perfume",
+      "title": "Essencial Supreme Natura perfume - a fragrance for women 2019",
+      "downloaded": true
+    },
+    {
+      "id": "frag_frederic-malle_lys-mediterranee_2000",
+      "fid": "4640",
+      "brandSlug": "frederic-malle-editions-de-parfums",
+      "nameSlug": "lys-mediterranee",
+      "how": "tsv-alias",
+      "title": "Lys Mediterranee Frederic Malle Editions de Parfums perfume - a fragrance for women and men 2000",
+      "downloaded": true
+    },
+    {
+      "id": "frag_xerjoff_1888_2013",
+      "fid": "21616",
+      "brandSlug": "Casamorati-1888",
+      "nameSlug": "1888",
+      "how": "ddg2:\"1888\" fragrantica perfume",
+      "title": "1888 Casamorati 1888 perfume - a fragrance for women and men 2013",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_shalimar-eau-de-toilette_1925",
+      "fid": "33934",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Shalimar-Eau-de-Toilette",
+      "how": "ddg2:shalimar eau toilette site:fragrantica.com perfume",
+      "title": "Shalimar Eau de Toilette Guerlain perfume - a fragrance for women 1925",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_shalimar-souffle-intense_2017",
+      "fid": "46110",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Shalimar-Souffle-Intense",
+      "how": "ddg2:\"shalimar souffle intense\" fragrantica perfume",
+      "title": "Shalimar Souffle Intense Guerlain perfume - a fragrance for women 2017",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_samsara-eau-de-toilette_1989",
+      "fid": "25315",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Samsara-Eau-de-Toilette",
+      "how": "ddg2:guerlain samsara eau toilette perfume fragrantica",
+      "title": "Samsara Eau de Toilette Guerlain perfume - a fragrance for women 1989",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_guerlain-homme-eau-de-parfum-2016_2016",
+      "fid": "47793",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Guerlain-Homme-Eau-de-Parfum-2016",
+      "how": "ddg2:guerlain homme eau parfum 2016 site:fragrantica.com perfume",
+      "title": "Guerlain Homme Eau de Parfum (2016) Guerlain cologne - a fragrance for men 2016",
+      "downloaded": true
+    },
+    {
+      "id": "frag_xerjoff_lira_2011",
+      "fid": "11801",
+      "brandSlug": "Casamorati-1888",
+      "nameSlug": "Lira",
+      "how": "ddg2:\"lira\" fragrantica perfume",
+      "title": "Lira Casamorati 1888 perfume - a fragrance for women 2011",
+      "downloaded": true
+    },
+    {
+      "id": "frag_natura_una-senses_2018",
+      "fid": "52569",
+      "brandSlug": "Natura",
+      "nameSlug": "Una-Senses",
+      "how": "ddg2:\"una senses\" fragrantica perfume",
+      "title": "Una Senses Natura perfume - a fragrance for women 2018",
+      "downloaded": true
+    }
+  ],
+  "unmatched": [
+    "frag_maurer-wirtz_tabac-original_2014",
+    "frag_guerlain_cuir-beluga_2005",
+    "frag_natura_mamae-e-bebe_1993",
+    "frag_azzaro_the-most-wanted-parfum_2022"
+  ]
+}

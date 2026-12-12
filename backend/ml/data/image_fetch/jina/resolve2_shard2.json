@@ -1,0 +1,288 @@
+{
+  "results": [
+    {
+      "id": "frag_mancera_roses-chocolate_2013",
+      "fid": "18043",
+      "brandSlug": "Mancera",
+      "nameSlug": "Roses-Chocolate",
+      "how": "ddg2:mancera roses chocolate perfume fragrantica",
+      "title": "Roses & Chocolate Mancera perfume - a fragrance for women and men 2013",
+      "downloaded": true
+    },
+    {
+      "id": "frag_o-boticario_liz_2020",
+      "fid": "62270",
+      "brandSlug": "O-Boticario",
+      "nameSlug": "Liz",
+      "how": "ddg2:\"liz\" fragrantica perfume",
+      "title": "Liz O Boticário perfume - a fragrance for women 2020",
+      "downloaded": true
+    },
+    {
+      "id": "frag_juliette-has-a-gun_sunny-side-up_2017",
+      "fid": "46128",
+      "brandSlug": "Juliette-Has-A-Gun",
+      "nameSlug": "Sunny-Side-Up",
+      "how": "ddg2:\"sunny side up\" fragrantica perfume",
+      "title": "Sunny Side Up Juliette Has A Gun perfume - a fragrance for women 2017",
+      "downloaded": true
+    },
+    {
+      "id": "frag_natura_kaiak-aventura_2003",
+      "fid": "26137",
+      "brandSlug": "Natura",
+      "nameSlug": "Kaiak-Aventura",
+      "how": "ddg2:\"kaiak aventura\" fragrantica perfume",
+      "title": "Kaiak Aventura Natura cologne - a fragrance for men 2003",
+      "downloaded": true
+    },
+    {
+      "id": "frag_o-boticario_thaty_1980",
+      "fid": "7344",
+      "brandSlug": "O-Boticario",
+      "nameSlug": "Thaty",
+      "how": "ddg2:\"thaty\" fragrantica perfume",
+      "title": "Thaty O Boticário perfume - a fragrance for women 1980",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_aqua-allegoria-forte-bosca-vanilla_2023",
+      "fid": "83152",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Aqua-Allegoria-Forte-Bosca-Vanilla",
+      "how": "ddg2:\"aqua allegoria forte bosca vanilla\" fragrantica perfume",
+      "title": "Aqua Allegoria Forte Bosca Vanilla Guerlain perfume - a fragrance for women and men 2023",
+      "downloaded": true
+    },
+    {
+      "id": "frag_avon_attraction_2015_1",
+      "fid": "32307",
+      "brandSlug": "Avon",
+      "nameSlug": "Attraction",
+      "how": "ddg2:\"attraction\" fragrantica perfume",
+      "title": "Attraction Avon perfume - a fragrance for women 2015",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paco-rabanne_invictus-aqua-2018_2018",
+      "fid": "48760",
+      "brandSlug": "rabanne",
+      "nameSlug": "invictus-aqua-2018",
+      "how": "tsv-alias",
+      "title": "Invictus Aqua (2018) Rabanne cologne - a fragrance for men 2018",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paco-rabanne_1-million-intense_2013",
+      "fid": "17472",
+      "brandSlug": "rabanne",
+      "nameSlug": "1-million-intense",
+      "how": "tsv-alias",
+      "title": "1 Million Intense Rabanne cologne - a fragrance for men 2013",
+      "downloaded": true
+    },
+    {
+      "id": "frag_atelier-des-ors_pink-me-up_2022",
+      "fid": "76834",
+      "brandSlug": "Atelier-des-Ors",
+      "nameSlug": "Pink-Me-Up",
+      "how": "ddg2:\"pink me up\" fragrantica perfume",
+      "title": "Pink Me Up Atelier des Ors perfume - a fragrance for women and men 2022",
+      "downloaded": true
+    },
+    {
+      "id": "frag_lattafa-perfumes_ejaazi_2018",
+      "fid": "68228",
+      "brandSlug": "Lattafa-Perfumes",
+      "nameSlug": "Ejaazi",
+      "how": "ddg2:\"ejaazi\" fragrantica perfume",
+      "title": "Ejaazi Lattafa Perfumes perfume - a fragrance for women and men 2018",
+      "downloaded": true
+    },
+    {
+      "id": "frag_zara_wonder-rose-2019_2019",
+      "fid": "53998",
+      "brandSlug": "Zara",
+      "nameSlug": "Wonder-Rose-2019",
+      "how": "ddg2:\"wonder rose 2019\" fragrantica perfume",
+      "title": "Wonder Rose 2019 Zara perfume - a fragrance for women 2019",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paloma-picasso_paloma-picasso_1984",
+      "fid": "1009",
+      "brandSlug": "Paloma-Picasso",
+      "nameSlug": "Paloma-Picasso",
+      "how": "ddg2:\"paloma picasso\" fragrantica perfume",
+      "title": "Paloma Picasso Paloma Picasso perfume - a fragrance for women 1984",
+      "downloaded": true
+    },
+    {
+      "id": "frag_o-boticario_malbec-gold_2016",
+      "fid": "47644",
+      "brandSlug": "O-Boticario",
+      "nameSlug": "Malbec-Gold",
+      "how": "ddg2:\"malbec gold\" fragrantica perfume",
+      "title": "Malbec Gold O Boticário cologne - a fragrance for men 2016",
+      "downloaded": true
+    },
+    {
+      "id": "frag_zara_zara-femme-2018_2018",
+      "fid": "48596",
+      "brandSlug": "Zara",
+      "nameSlug": "Zara-Femme-2018",
+      "how": "ddg2:\"zara femme 2018\" fragrantica perfume",
+      "title": "Zara Femme 2018 Zara perfume - a fragrance for women 2018",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_samsara-eau-de-parfum_1989",
+      "fid": "55",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Samsara-Eau-de-Parfum",
+      "how": "ddg2:guerlain samsara eau parfum perfume fragrantica",
+      "title": "Samsara Eau de Parfum Guerlain perfume - a fragrance for women 1989",
+      "downloaded": true
+    },
+    {
+      "id": "frag_mancera_french-riviera_2022",
+      "fid": "74636",
+      "brandSlug": "Mancera",
+      "nameSlug": "French-Riviera",
+      "how": "ddg2:\"french riviera\" fragrantica perfume",
+      "title": "French Riviera Mancera perfume - a fragrance for women and men 2022",
+      "downloaded": true
+    },
+    {
+      "id": "frag_bath-body-works_midnight-pomegranate_2007",
+      "fid": "109843",
+      "brandSlug": "Bath-Body-Works",
+      "nameSlug": "Midnight-Pomegranate",
+      "how": "ddg2:\"midnight pomegranate\" fragrantica perfume",
+      "title": "Midnight Pomegranate Bath & Body Works perfume - a fragrance for women 2007",
+      "downloaded": true
+    },
+    {
+      "id": "frag_xerjoff_italica_2016",
+      "fid": "41149",
+      "brandSlug": "Casamorati-1888",
+      "nameSlug": "Italica",
+      "how": "ddg2:\"italica\" fragrantica perfume",
+      "title": "Italica Casamorati 1888 perfume - a fragrance for women and men 2016",
+      "downloaded": true
+    },
+    {
+      "id": "frag_pierre-balmain_vent-vert_1991",
+      "fid": "3820",
+      "brandSlug": "balmain-beauty",
+      "nameSlug": "vent-vert",
+      "how": "tsv-alias",
+      "title": "Vent Vert Balmain Beauty perfume - a fragrance for women 1991",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_rose-barbare_2005",
+      "fid": "1020",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Rose-Barbare",
+      "how": "ddg2:guerlain rose barbare perfume fragrantica",
+      "title": "Rose Barbare Guerlain perfume - a fragrance for women and men 2005",
+      "downloaded": true
+    },
+    {
+      "id": "frag_eisenberg_j-ose_2001",
+      "fid": "9171",
+      "brandSlug": "Eisenberg",
+      "nameSlug": "J-ose",
+      "how": "ddg2:eisenberg j ose perfume fragrantica",
+      "title": "J'ose Eisenberg cologne - a fragrance for men 2001",
+      "downloaded": true
+    },
+    {
+      "id": "frag_lattafa-perfumes_ansaam-gold_2022",
+      "fid": "82731",
+      "brandSlug": "Lattafa-Perfumes",
+      "nameSlug": "Ansaam-Gold",
+      "how": "ddg2:\"ansaam gold\" fragrantica perfume",
+      "title": "Ansaam Gold Lattafa Perfumes perfume - a fragrance for women 2022",
+      "downloaded": true
+    },
+    {
+      "id": "frag_mizensir_tres-chere_2017",
+      "fid": "45116",
+      "brandSlug": "Mizensir",
+      "nameSlug": "Tres-Chere",
+      "how": "ddg2:\"tres chere\" fragrantica perfume",
+      "title": "Tres Chere Mizensir perfume - a fragrance for women 2017",
+      "downloaded": true
+    },
+    {
+      "id": "frag_xerjoff_mefisto_2009",
+      "fid": "6310",
+      "brandSlug": "Casamorati-1888",
+      "nameSlug": "Mefisto",
+      "how": "ddg2:xerjoff mefisto perfume fragrantica",
+      "title": "Mefisto Casamorati 1888 cologne - a fragrance for men 2009",
+      "downloaded": true
+    },
+    {
+      "id": "frag_natura_homem-cor-agio_2018",
+      "fid": "53469",
+      "brandSlug": "Natura",
+      "nameSlug": "Homem-Cor-Agio",
+      "how": "ddg2:natura homem cor agio perfume fragrantica",
+      "title": "Homem Cor.Agio Natura cologne - a fragrance for men 2018",
+      "downloaded": true
+    },
+    {
+      "id": "frag_paco-rabanne_la-nuit_1985",
+      "fid": "6277",
+      "brandSlug": "rabanne",
+      "nameSlug": "la-nuit",
+      "how": "tsv-alias",
+      "title": "La Nuit Rabanne perfume - a fragrance for women 1985",
+      "downloaded": true
+    },
+    {
+      "id": "frag_natura_una-artisan_2017",
+      "fid": "46579",
+      "brandSlug": "Natura",
+      "nameSlug": "Una-Artisan",
+      "how": "ddg2:natura una artisan perfume fragrantica",
+      "title": "Una Artisan Natura perfume - a fragrance for women 2017",
+      "downloaded": true
+    },
+    {
+      "id": "frag_armaf_club-de-nuit-intense-man-parfum_2022",
+      "fid": "72842",
+      "brandSlug": "Armaf",
+      "nameSlug": "Club-de-Nuit-Intense-Man-Parfum",
+      "how": "ddg2:club nuit intense man parfum site:fragrantica.com perfume",
+      "title": "Club de Nuit Intense Man Parfum Armaf cologne - a fragrance for men 2022",
+      "downloaded": true
+    },
+    {
+      "id": "frag_lattafa-perfumes_khamrah-qahwa_2023",
+      "fid": "88175",
+      "brandSlug": "Lattafa-Perfumes",
+      "nameSlug": "Khamrah-Qahwa",
+      "how": "ddg2:lattafa perfumes khamrah qahwa perfume fragrantica",
+      "title": "Khamrah Qahwa Lattafa Perfumes perfume - a fragrance for women and men 2023",
+      "downloaded": true
+    },
+    {
+      "id": "frag_guerlain_samsara-extrait_1989",
+      "fid": "25318",
+      "brandSlug": "Guerlain",
+      "nameSlug": "Samsara-Extrait",
+      "how": "ddg2:\"samsara extrait\" fragrantica perfume",
+      "title": "Samsara Extrait Guerlain perfume - a fragrance for women 1989",
+      "downloaded": true
+    }
+  ],
+  "unmatched": [
+    "frag_alyssa-ashley_musk_1969",
+    "frag_guerlain_la-petite-robe-noire-legere_2018",
+    "frag_dolce-gabbana_by_1999"
+  ]
+}
