@@ -113,7 +113,7 @@ jobs:
     name: Frontend e2e (advisory, isolated local backend)
     if: github.event_name == 'pull_request'
     needs: [backend, frontend]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     continue-on-error: true
     defaults:
