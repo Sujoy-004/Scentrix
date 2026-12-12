@@ -129,6 +129,18 @@ export const api = {
 };
 
 
+/**
+ * Product photos ship as static WebP assets under /fragrances/<id>.webp,
+ * so the frontend can derive the URL locally whenever the backend has not
+ * populated image_url yet. Returns null when there is no usable id.
+ */
+export function fragranceImageUrl(frag: { id?: string; image_url?: string | null } | null | undefined): string | null {
+  if (!frag) return null;
+  if (frag.image_url) return frag.image_url;
+  if (frag.id) return `/fragrances/${encodeURIComponent(frag.id)}.webp`;
+  return null;
+}
+
 export interface FragranceCatalogItem {
   id: string;
   brand: string;

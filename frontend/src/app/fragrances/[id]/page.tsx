@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Sparkles } from 'lucide-react';
-import { api, type FragranceCatalogItem } from '@/lib/api';
+import { api, fragranceImageUrl, type FragranceCatalogItem } from '@/lib/api';
 import { getFamilyAsset } from '@/lib/family-mapping';
 import { RatingControls } from '@/components/RatingControls';
 import { FragranceDetailSkeleton } from '@/components/skeleton/FragranceDetailSkeleton';
@@ -140,7 +140,7 @@ export default function FragranceDetailPage() {
           >
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
               <img
-                src={frag.image_url || familyAsset?.src || '/assets/family/all.webp'}
+                src={fragranceImageUrl(frag) || familyAsset?.src || '/assets/family/all.webp'}
                 alt={frag.name}
                 className="w-full h-full object-cover"
               />
