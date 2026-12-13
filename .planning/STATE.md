@@ -22,8 +22,8 @@ See: .planning/PROJECT.md (updated 2026-12-13)
 
 Phase: 1 of 4 (Native Python deployment, Docker out of CI)
 Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-12-13 — Milestone defined by user directive; PROJECT/REQUIREMENTS/ROADMAP written, codebase mapped at 76d61dc
+Status: Phase 1 context gathered — ready for plan-phase
+Last activity: 2026-12-13 — Phase 1 discuss complete (01-CONTEXT.md, D-01..D-16); codebase mapped at 76d61dc; milestone planned at bad01f7
 
 Progress: [..........] 0%
 
@@ -55,6 +55,8 @@ Recent decisions affecting current work:
 
 - [Milestone] Phase order fixed by user: (1) native deploy + Docker out of CI, (2) verify production, (3) simplify CI/CD, (4) optimize on evidence
 - [Milestone] Dockerfile retained until Phase 2 verification passes; no merge/production deploy without explicit user authorization
+- [Phase 1] Convert existing scentrix-api in place; rootDir backend, pip install -r requirements.txt, python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT; Python 3.11.18 exact via PYTHON_VERSION + CI pins (D-01..D-08 in 01-CONTEXT.md)
+- [Phase 1] Proof bar: fresh-venv full smoke + separate DB-down test + one temporary Render test service (isolated SQLite, deleted after); initial changes only render.yaml + ci-cd.yml (D-09..D-16)
 
 ### Pending Todos
 
@@ -75,5 +77,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-13
-Stopped at: New-project planning complete — PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, config.json written; next step /gsd-plan-phase 1 (or /gsd-discuss-phase 1)
-Resume file: None
+Stopped at: Phase 1 context gathered — 01-CONTEXT.md + 01-DISCUSSION-LOG.md written (.planning/phases/01-native-python-deployment/); next step /gsd-plan-phase 1
+Resume file: .planning/phases/01-native-python-deployment/01-CONTEXT.md
