@@ -86,7 +86,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (local, unpushed) | 2026-12-13 |
-| 2. Verify actual production deployment | Plans: 2 (01-01, 01-02) | Not started | - |
-| 3. Simplify remaining CI/CD workflow | Plans: 2 (01-01, 01-02) | Not started | - |
-| 4. Evidence-driven backend/frontend optimization | Plans: 2 (01-01, 01-02) | Not started | - |
+| 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
+| 2. Verify actual production deployment | Plans: 0/2 (drafts 02-01, 02-02) | Not started | - |
+| 3. Simplify remaining CI/CD workflow | Plans: 0/2 (drafts 03-01, 03-02) | Not started | - |
+| 4. Evidence-driven backend/frontend optimization | Plans: 0/2 (drafts 04-01, 04-02) | Not started | - |

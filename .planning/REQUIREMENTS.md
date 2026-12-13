@@ -7,11 +7,11 @@
 
 ### Native Deployment (Phase 1)
 
-- [ ] **NDEP-01**: Render backend runs as a native Python web service (no Docker runtime) via explicit build and start commands that install backend/requirements.txt and launch uvicorn app.main:app bound to 0.0.0.0:$PORT
-- [ ] **NDEP-02**: Native runtime pins Python 3.11 to match the current python:3.11-slim image and the CI setup-python version, so local, CI, and production interpreters agree
-- [ ] **NDEP-03**: Serving artifacts (backend/app/data catalog JSON, node_embeddings_jaccard.npy, node_ids_jaccard.json, metadata.json) are present and loadable under the native working directory layout, proven by a boot smoke of the exact start command
-- [ ] **NDEP-04**: DATABASE_URL and ALLOWED_ORIGINS env contract is unchanged and validated at boot (Neon pooled URL driver pin still applies; app still boots DB-down in file-backed mode)
-- [ ] **NDEP-05**: Docker build smoke step is removed from CI backend job; the Dockerfile remains in the repo as rollback until Phase 2 verification passes
+- [x] **NDEP-01**: Render backend runs as a native Python web service (no Docker runtime) via explicit build and start commands that install backend/requirements.txt and launch uvicorn app.main:app bound to 0.0.0.0:$PORT
+- [x] **NDEP-02**: Native runtime pins Python 3.11 to match the current python:3.11-slim image and the CI setup-python version, so local, CI, and production interpreters agree
+- [x] **NDEP-03**: Serving artifacts (backend/app/data catalog JSON, node_embeddings_jaccard.npy, node_ids_jaccard.json, metadata.json) are present and loadable under the native working directory layout, proven by a boot smoke of the exact start command
+- [x] **NDEP-04**: DATABASE_URL and ALLOWED_ORIGINS env contract is unchanged and validated at boot (Neon pooled URL driver pin still applies; app still boots DB-down in file-backed mode)
+- [x] **NDEP-05**: Docker build smoke step is removed from CI backend job; the Dockerfile remains in the repo as rollback until Phase 2 verification passes
 
 ### Production Verification (Phase 2)
 
@@ -63,11 +63,11 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NDEP-01 | Phase 1 | Pending |
-| NDEP-02 | Phase 1 | Pending |
-| NDEP-03 | Phase 1 | Pending |
-| NDEP-04 | Phase 1 | Pending |
-| NDEP-05 | Phase 1 | Pending |
+| NDEP-01 | Phase 1 | Complete |
+| NDEP-02 | Phase 1 | Complete |
+| NDEP-03 | Phase 1 | Complete |
+| NDEP-04 | Phase 1 | Complete |
+| NDEP-05 | Phase 1 | Complete |
 | VERF-01 | Phase 2 | Pending |
 | VERF-02 | Phase 2 | Pending |
 | VERF-03 | Phase 2 | Pending |
@@ -89,4 +89,4 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 
 ---
 *Requirements defined: 2026-12-13*
-*Last updated: 2026-12-13 after milestone ordering directive*
+*Last updated: 2026-12-13 — Phase 1 complete (NDEP-01..05); pushed 4be371c, CI run 49079146252 green*
