@@ -7,14 +7,19 @@
 # after the Mistral AI acquisition (2026-02-17) - the free instance now
 # requires a paid plan and a card. Render's free tier needs no card and
 # allows commercial use.
+#
+# Native Python runtime (Phase 1): rootDir is backend/, so the build runs
+# pip install -r requirements.txt there and the start command resolves
+# app.main:app from backend/. Production conversion is gated: this file
+# declares the native shape, but switching the live service and retiring
+# the Dockerfile happen only after Phase 2 verification + authorization.
 services:
   - type: web
-    runtime: docker
+    runtime: python
     name: scentrix-api
-    # The build context is the repository root, so the Dockerfile can copy
-    # backend/app and backend/requirements.txt.
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
     plan: free          # 0.1 CPU / 512 MB
     region: frankfurt
     branch: main
@@ -34,3 +39,6 @@ services:
       # the deployed frontend origin or every browser request is blocked.
       - key: ALLOWED_ORIGINS
         value: http://localhost:3000,https://scentrix.iamsujoy004.workers.dev
+      # Python version pin. Must be a fully qualified version (patch required).
+      - key: PYTHON_VERSION
+        value: "3.11.18"
