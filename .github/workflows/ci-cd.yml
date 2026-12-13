@@ -330,7 +330,7 @@ jobs:
           deploy_id=""
           case "$http_code" in
             200)
-              deploy_id="$(python3 -c 'import json; print(json.load(open("/tmp/render-trigger.json")).get("id",""))' 2>/dev/null || true)"
+              deploy_id="$(python3 -c 'import json; d=json.load(open("/tmp/render-trigger.json")); v=((d.get("deploy") or {}).get("id") if isinstance(d.get("deploy"), dict) else None) or d.get("id") or ""; print(v if isinstance(v,str) else "")' 2>/dev/null || true)"
               if [ -z "$deploy_id" ]; then echo "::error::HTTP 200 but no deploy id in Deploy Hook response body"; cat /tmp/render-trigger.json; exit 1; fi
               echo "Deploy Hook returned deploy ID: $deploy_id"
               ;;
