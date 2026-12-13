@@ -3,6 +3,7 @@
 import React from 'react';
 import { useAppStore } from '@/stores/app-store';
 import { useToastStore } from '@/stores/toast-store';
+import './RatingControls.css';
 
 export interface RatingTarget {
   fragrance_id: string;

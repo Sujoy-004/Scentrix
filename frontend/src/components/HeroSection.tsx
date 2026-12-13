@@ -37,7 +37,7 @@ export function HeroSection() {
   const router = useRouter();
 
   return (
-    <section className="hero-section constellation-bg min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <section className="hero-section constellation-bg min-h-screen flex flex-col items-center justify-center pt-20 overflow-hidden">
       <div className="hero-gradient" aria-hidden="true" />
 
       <motion.div 
@@ -139,9 +139,9 @@ export function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="scroll-hint flex flex-col items-center gap-2 mb-8"
       >
-        <span className="text-[var(--fs-xs)] uppercase tracking-[0.3em] font-bold text-[var(--text-muted)]">Scroll to descend</span>
+        <span className="text-[var(--fs-xs)] uppercase tracking-[0.3em] font-bold text-[var(--text-muted)] whitespace-nowrap">Scroll to descend</span>
         <motion.div 
           animate={{ height: [40, 60, 40] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}

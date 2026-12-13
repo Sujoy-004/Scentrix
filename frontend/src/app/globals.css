@@ -780,6 +780,16 @@ body.is-scrolling .cloud-card {
   border: 0;
 }
 
+/* Shared semantic text + 12px floor utilities used across cards,
+   recommendations, and RatingControls. */
+.rec-text       { color: var(--text-primary); }
+.rec-text-muted { color: var(--text-secondary); }
+.rec-text-dim   { color: var(--text-muted); }
+.rec-accent     { color: var(--color-primary); }
+/* 12px floor. max() pins it: globals.css scales :root to 15px/14px on small
+   viewports, which would otherwise drag the token back under the floor. */
+.rec-fs-xs      { font-size: max(var(--fs-xs), 12px); }
+
 /* =====================================================
    ANIMATIONS
    ===================================================== */

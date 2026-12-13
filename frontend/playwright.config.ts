@@ -1,32 +1,40 @@
 import { defineConfig, devices } from '@playwright/test';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 /**
  * Playwright configuration.
  *
- * E2E isolation: when E2E_API_URL is set (the CI e2e job sets it to
- * http://localhost:8001 with a throwaway SQLite DATABASE_URL), an isolated
- * local FastAPI backend is started alongside the Next dev server and the
- * app under test points at it via NEXT_PUBLIC_API_URL. route.fetch() in
- * specs then resolves against that local backend, never production.
- * When E2E_API_URL is unset, no backend is started and specs rely on
- * their MSW / page.route mocks plus whatever NEXT_PUBLIC_API_URL says --
- * local runs should set NEXT_PUBLIC_API_URL=http://localhost:8000 and run
- * the backend themselves (see docs/testing.md).
+ * E2E isolation: an isolated local FastAPI backend on :8001 (throwaway
+ * SQLite DATABASE_URL) is started alongside the Next dev server, and the
+ * app under test points at it via NEXT_PUBLIC_API_URL, so route.fetch()
+ * in specs resolves against that local backend, never production.
+ * E2E_API_URL overrides the backend origin; NEXT_PUBLIC_API_URL
+ * overrides the origin the app itself calls (see docs/testing.md).
  */
 
-const e2eApiUrl = process.env.E2E_API_URL;
-const e2eDatabaseUrl = process.env.E2E_DATABASE_URL || 'sqlite:///./scentrix-e2e.db';
+// Default to the isolated :8001 backend this config starts below (CI sets
+// E2E_API_URL explicitly to the same value). Without this the app falls
+// back to its own :8000 default while the specs' mocks listen on :8001,
+// so every API-backed test fails.
+const e2eApiUrl = process.env.E2E_API_URL || 'http://localhost:8001';
+const appApiUrl = process.env.NEXT_PUBLIC_API_URL || e2eApiUrl;
+const e2eDatabaseUrl = process.env.E2E_DATABASE_URL || 'sqlite:///' + join(tmpdir(), 'scentrix-e2e.db').split('\\').join('/');
 
 export default defineConfig({
   testDir: './tests',
-  fullyParallel: true,
+  // Serial everywhere — all specs share one temporary SQLite backend, so
+  // parallel workers would race quiz sessions and ratings against each
+  // other. Retries stay at 0: deterministic functional failures are not
+  // re-run; retain-on-failure diagnostics (trace/screenshot) aid triage.
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  retries: 0,
+  workers: 1,
   reporter: 'html',
   use: {
     baseURL: 'http://localhost:3000',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   projects: [
@@ -42,6 +50,9 @@ export default defineConfig({
       command: 'npm run dev',
       url: 'http://localhost:3000',
       reuseExistingServer: !process.env.CI,
+      env: {
+        NEXT_PUBLIC_API_URL: appApiUrl,
+      },
     },
     // Isolated local FastAPI backend (only when E2E_API_URL is set).
     ...(e2eApiUrl
