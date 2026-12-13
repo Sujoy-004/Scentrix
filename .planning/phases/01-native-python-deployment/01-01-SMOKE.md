@@ -47,3 +47,67 @@ Branch: release/gated-ci-cd @ 3ceb276. Date: 2026-12-13.
 - No render CLI, no RENDER_* env vars, no ~/.render config, no API key found on this host (Task 1 probe).
 - Per plan STOP rule: WAITING for user. Options: (a) provide Render API key in host env (RENDER_API_KEY) for agent-driven temp service, (b) create/delete temp service manually in dashboard and share build log + /health output, (c) explicitly defer Task 5 proof to Phase 2 verification (risk: rootDir cwd unproven).
 - Temp service NOT created; production untouched.
+
+## Task 5 — Temporary Render native proof (Option 2, manual creation by user)
+
+Status: PASS — user manually created the temporary service via the Render dashboard (Option 2) and reported successful native build + runtime verification. Previous WAITING checkpoint text preserved below as history; superseded by the Final Verdict section at the end of this file.
+
+### Expected configuration (user creates exactly this)
+- Service name: `scentrix-api-native-check`
+- Repository: `Sujoy-004/Scentrix`, Branch: `release/gated-ci-cd`
+- Runtime: Python; Root directory: `backend`
+- Build command: `pip install -r requirements.txt`
+- Start command: `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Python version: `3.11.18`; Instance: Free; Region: Frankfurt
+- Health check path: `/health`; Auto-deploy: Off
+
+### Isolation requirements (binding)
+1. Do NOT connect to production Neon. 2. Do NOT copy prod DATABASE_URL/secrets. 3. Leave DATABASE_URL unset so the local SQLite default is used. 4. Do NOT attach to the production Blueprint. 5. Do NOT modify the production service. 6. Do NOT trigger production deployments.
+
+### Evidence to supply (after first deploy goes live)
+- Temporary service URL (expected: https://scentrix-api-native-check.onrender.com)
+- Build log excerpts proving: native Python runtime, Python 3.11.18, dependency install success
+- Deploy/start log excerpts proving: uvicorn binds the injected $PORT, no errors
+- Output of: GET /health (status + body)
+- Output of: GET /fragrances/catalog?limit=3 (status + first item ids)
+
+### Agent verification checklist (on receipt)
+[x] Build log: native Python + 3.11.18 confirmed
+[x] Dependencies install successfully
+[x] Application starts without errors; uvicorn binds injected $PORT (10000)
+[x] GET /health 200; database_ready=true (temporary SQLite); gs_embeddings.initialized=true
+[x] GET /fragrances/catalog returns valid data (3 records)
+[x] Temp URL + deployment identity recorded (see Final Verdict); deletion instruction outstanding — user to delete temp service, agent to verify by probe (404 expected after delete)
+
+### Probes so far
+- 2026-12-13 before creation: GET https://scentrix-api-native-check.onrender.com/health -> 404 Not Found (service does not exist yet).
+- git status clean (no agent changes for this task).
+
+### Final Verdict — Task 5: PASS (2026-12-13)
+
+Verified native-runtime behavior (temporary service `scentrix-api-native-check`):
+- Render native Python 3.11.18 build succeeded.
+- All backend dependencies installed successfully.
+- Uvicorn started successfully on injected port 10000.
+- `/health` returned HTTP 200 with SQLite ready (`database_ready: true`) and embeddings initialized (`gs_embeddings.initialized: true`).
+- Catalog endpoint returned three records from the 4,559-item catalog.
+- Temporary service URL: https://scentrix-api-native-check.onrender.com
+- Render deployed source SHA: a579425.
+- Native deployment was configured manually through the dashboard, not through render.yaml.
+
+Still UNVERIFIED (explicitly not proven by this check):
+- Production Blueprint synchronization: whether applying the converted render.yaml to the production scentrix-api service reproduces this manually-configured shape exactly.
+- Production migration: the live production service was not modified, switched, or redeployed; no production Neon connection was used by the temporary service.
+
+Isolation held: temporary service used local SQLite default, no production DATABASE_URL/secrets copied, production service untouched, no production deployment triggered.
+
+Next action: user deletes the temporary service; agent verifies deletion by probe (404 expected). Plan 01-02 may now proceed per its Wave-2 dependency on this proof.
+
+## Task 6 — Scope + authorization audit (Plan 01-01): PASS
+
+- `git diff --exit-code backend/Dockerfile .dockerignore` = clean/empty (rollback artifacts byte-unchanged).
+- Plan 01-01 changes confined to `render.yaml` (commit 4b5e1c1) + planning artifacts; no backend/app code touched.
+- No merge, no push to main, no production deploy: production `scentrix-api` untouched, Deploy Hook never called by this plan, `autoDeployTrigger: "off"` preserved in render.yaml.
+- Production Blueprint synchronization + production migration remain explicitly UNVERIFIED (Phase 2 gate) — the Task 5 proof was a manually-configured dashboard service at source SHA a579425, not the converted render.yaml applied to prod.
+- Temp service `scentrix-api-native-check` still LIVE at audit time (probe 200, sqlite ready, embeddings initialized); deletion pending user dashboard action, then agent 404 verification.
+

@@ -12,7 +12,7 @@ Milestone: replace the Render Docker runtime with native Python deployment, prov
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Native Python deployment, Docker out of CI** - Render backend runs natively on Python 3.11; CI drops the Docker build smoke; Dockerfile retained as rollback
+- [x] **Phase 1: Native Python deployment, Docker out of CI** - Render backend runs natively on Python 3.11; CI drops the Docker build smoke; Dockerfile retained as rollback
 - [ ] **Phase 2: Verify actual production deployment** - Live API + frontend proven end-to-end on the native runtime; go/no-go on retiring the Dockerfile
 - [ ] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow cleaned up with gated exact-SHA deploy invariants intact and measured reduction
 - [ ] **Phase 4: Evidence-driven backend/frontend optimization** - Measured baselines first; optimizations only where profiles prove a problem, with before/after proof
@@ -28,11 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A local/CI boot smoke using the exact production start command serves /health ok and loads catalog + embeddings artifacts from the native working-directory layout
   3. CI backend job passes without any Docker/Buildx step; backend/Dockerfile still exists unmodified in the repo
   4. Env contract unchanged: DATABASE_URL (Neon pooled, driver-pinned) and ALLOWED_ORIGINS behave identically; DB-down boot still degrades to file-backed serving
-**Plans**: TBD
+**Plans**: 2/2 complete
 
 Plans:
-- [ ] 01-01: Native runtime conversion (render.yaml + any supporting config) and boot-smoke proof
-- [ ] 01-02: Remove Docker build smoke from CI; confirm Dockerfile retained and documented as rollback
+- [x] 01-01: Native runtime conversion (render.yaml + any supporting config) and boot-smoke proof
+- [x] 01-02: Remove Docker build smoke from CI; confirm Dockerfile retained and documented as rollback
 
 ### Phase 2: Verify actual production deployment
 **Goal**: The actual production deployment (Render API + Cloudflare frontend + Neon) is verified healthy and functionally equivalent under the native runtime, ending in an explicit recorded go/no-go on retiring the Dockerfile. The production switch itself requires explicit user authorization — verification against production runs only after that authorization.
@@ -86,7 +86,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Native Python deployment, Docker out of CI | Plans: 2 (01-01, 01-02) | Not started | - |
+| 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (local, unpushed) | 2026-12-13 |
 | 2. Verify actual production deployment | Plans: 2 (01-01, 01-02) | Not started | - |
 | 3. Simplify remaining CI/CD workflow | Plans: 2 (01-01, 01-02) | Not started | - |
 | 4. Evidence-driven backend/frontend optimization | Plans: 2 (01-01, 01-02) | Not started | - |
