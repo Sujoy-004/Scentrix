@@ -21,9 +21,9 @@ See: .planning/PROJECT.md (updated 2026-12-13)
 ## Current Position
 
 Phase: 1 of 4 (Native Python deployment, Docker out of CI)
-Plan: 0 of TBD in current phase
-Status: Phase 1 context gathered — ready for plan-phase
-Last activity: 2026-12-13 — Phase 1 discuss complete (01-CONTEXT.md, D-01..D-16); codebase mapped at 76d61dc; milestone planned at bad01f7
+Plan: 2 of 2 in current phase (01-01, 01-02)
+Status: Phase 1 planned — ready for execute-phase
+Last activity: 2026-12-13 — Phase 1 planned (01-RESEARCH.md, 01-01-PLAN.md, 01-02-PLAN.md; checker PASS); gsd-tools.cjs still broken, artifacts manual
 
 Progress: [..........] 0%
 
