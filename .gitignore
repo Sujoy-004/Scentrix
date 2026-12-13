@@ -31,7 +31,10 @@ htmlcov/
 # test artifacts
 frontend/test-results/
 frontend/playwright-report/
-frontend/tests/visual-regression.spec.ts-snapshots/
+# visual baselines under frontend/tests/visual-regression.spec.ts-snapshots/ are reviewed Linux PNGs and ARE committed;
+# local Windows/macOS smoke-test snapshots are ignored so non-CI baselines are never committed accidentally.
+frontend/tests/visual-regression.spec.ts-snapshots/*-win32.png
+frontend/tests/visual-regression.spec.ts-snapshots/*-darwin.png
 *.db
 
 # secrets / credentials

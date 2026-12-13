@@ -47,7 +47,7 @@ def get_current_user_id(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token: missing user ID",
             headers={"WWW-Authenticate": "Bearer"},
-        )
+        ) from None
 
 
 def get_optional_user_id(

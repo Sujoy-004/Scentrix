@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { Sparkles, AlertCircle, ChevronRight } from 'lucide-react';
@@ -25,6 +25,8 @@ export default function StandardQuiz() {
   const [rating, setRating] = useState<number>(5.0);
   const [isBootstrapping, setIsBootstrapping] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const isTransitioningRef = useRef(false);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
 
   const [quizPhase, setQuizPhase] = useState<QuizPhase>('rating');
@@ -67,7 +69,14 @@ export default function StandardQuiz() {
       }
     };
     bootstrapAdaptiveQuiz();
-    return () => { active = false; };
+    return () => {
+      active = false;
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
+      isTransitioningRef.current = false;
+    };
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -82,35 +91,50 @@ export default function StandardQuiz() {
   };
 
   const handleNext = async (val: number = rating) => {
-    if (isTransitioning || quizPhase !== 'rating') return;
+    if (isTransitioningRef.current || isTransitioning || quizPhase !== 'rating') return;
+    isTransitioningRef.current = true;
     setIsTransitioning(true);
 
-    const currentFragrance = fragrances[currentFragranceIndex];
-    if (currentFragrance) {
-      store.addQuizResponse({ ...currentFragrance, rating: val });
+    let awaitingTerminalPhase = false;
+    try {
+      const currentFragrance = fragrances[currentFragranceIndex];
+      if (currentFragrance) {
+        store.addQuizResponse({ ...currentFragrance, rating: val });
 
-      const isCore = store.adaptiveQuiz.phase === 'core';
-      store.markAdaptiveAnswer(isCore);
+        const isCore = store.adaptiveQuiz.phase === 'core';
+        store.markAdaptiveAnswer(isCore);
 
-      if (store.adaptiveQuiz.sessionId) {
-        api.submitQuizResponse(store.adaptiveQuiz.sessionId, {
-          fragrance_id: currentFragrance.fragrance_id,
-          rating_1_to_10: val,
-          source: 'standard_quiz'
-        }).catch((e) => {
-          setFinalError('Some responses could not be saved to server, but they are stored locally.');
-        });
+        if (store.adaptiveQuiz.sessionId) {
+          api.submitQuizResponse(store.adaptiveQuiz.sessionId, {
+            fragrance_id: currentFragrance.fragrance_id,
+            rating_1_to_10: val,
+            source: 'standard_quiz'
+          }).catch(() => {
+            setFinalError('Some responses could not be saved to server, but they are stored locally.');
+          });
+        }
+      }
+
+      if (currentFragranceIndex < fragrances.length - 1) {
+        setCurrentFragranceIndex(prev => prev + 1);
+        setRating(5.0);
+      } else {
+        awaitingTerminalPhase = true;
+        await checkExtension();
+      }
+    } finally {
+      if (awaitingTerminalPhase) {
+        isTransitioningRef.current = false;
+        setIsTransitioning(false);
+      } else {
+        if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = setTimeout(() => {
+          isTransitioningRef.current = false;
+          setIsTransitioning(false);
+          transitionTimerRef.current = null;
+        }, 600);
       }
     }
-
-    if (currentFragranceIndex < fragrances.length - 1) {
-      setCurrentFragranceIndex(prev => prev + 1);
-      setRating(5.0);
-    } else {
-      await checkExtension();
-    }
-
-    setTimeout(() => setIsTransitioning(false), 600);
   };
 
   const handleNeutral = () => handleNext(5.0);
@@ -148,6 +172,8 @@ export default function StandardQuiz() {
   };
 
   const handleExtensionAccept = async () => {
+    if (isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
     setQuizPhase('rating');
     setIsTransitioning(true);
 
@@ -167,9 +193,10 @@ export default function StandardQuiz() {
       }
     } catch (e) {
       await finalizeSession();
+    } finally {
+      isTransitioningRef.current = false;
+      setIsTransitioning(false);
     }
-
-    setIsTransitioning(false);
   };
 
   const handleExtensionDecline = async () => {
@@ -585,12 +612,21 @@ export default function StandardQuiz() {
             </section>
 
             <footer className="quiz-controls-nexus">
-              <button className="btn-quiz-meta" onClick={handleNeutral}>Neutral</button>
+              <button
+                type="button"
+                className="btn-quiz-meta"
+                onClick={handleNeutral}
+                disabled={isTransitioning}
+              >
+                Neutral
+              </button>
               <motion.button
                   key="confirm"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  type="button"
+                  whileHover={isTransitioning ? undefined : { scale: 1.05 }}
+                  whileTap={isTransitioning ? undefined : { scale: 0.95 }}
                   onClick={() => handleNext()}
+                  disabled={isTransitioning}
                   className="btn-quiz-primary"
                   style={{ 
                     background: `linear-gradient(135deg, ${palette.accent}, ${palette.accent}dd)`,

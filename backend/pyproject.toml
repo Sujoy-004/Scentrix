@@ -30,6 +30,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    # starlette.testclient (fastapi.testclient) requires httpx2; the plain
+    # httpx package is its deprecated predecessor. Declared here (not in
+    # serving deps) so `pip install -e ".[dev]"` alone runs the test suite.
+    "httpx2>=2.0,<3",
     "ruff>=0.1.8",
     "mypy>=1.7.0",
     "pytest>=7.4.3",

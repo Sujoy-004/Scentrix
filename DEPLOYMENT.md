@@ -175,6 +175,112 @@ removing it broke nothing.
 
 ---
 
+## Gated CI/CD pipeline (GitHub Actions)
+
+Every change reaches production through one path:
+
+1. **Pull request → `main`**: validation only, never a deploy. Backend job
+   (Python 3.11, `pip install -e ".[dev]"` — the dev extra declares
+   `httpx2`, which `starlette.testclient` requires — Ruff on `app/`, pytest
+   against an isolated SQLite file in the runner temp, Docker build smoke
+   with the repo-root context Render uses) and frontend job (Node 22,
+   `npm ci`, ESLint without `--fix`, `tsc --noEmit`, `next build`, OpenNext
+   build with artifact checks and a no-`localhost:8000` bundle grep).
+   Playwright e2e (Chromium only, advisory) runs against an **isolated
+   local backend** — Playwright starts FastAPI on `127.0.0.1:8001` with a
+   throwaway SQLite database (`E2E_API_URL` / `E2E_DATABASE_URL` in the
+   workflow; see `frontend/playwright.config.ts`) — so `route.fetch()` in
+   `phase-e-verification.spec.ts` can never mutate production data, and no
+   PR test traffic reaches the live API. Mypy runs advisory (19
+   pre-existing `StandardResponse` return-type errors, baseline debt).
+2. **Push to `main`**: the same validation re-runs. Only if every required
+   job succeeds: **backend first, completion-gated** — the workflow posts
+   to the Render Deploy Hook with `&ref=<full SHA>`, then polls the Render
+   API until that exact deployment is **`live`** and its **`commit.id`**
+   equals the validated SHA (a freshness check first aborts the run if
+   `main` already moved past this SHA). Only then **frontend** — OpenNext
+   build + deploy to the `scentrix` Worker — then a **post-deploy smoke**
+   check (bounded retries for cold start): `/health` must return 200 with
+   `database_ready: true`, the frontend must answer 200, and a CORS
+   preflight from the Workers origin must echo that origin. The frontend
+   job `needs` the backend completion gate: a queued, building, failed,
+   or SHA-unverified backend can never release the frontend.
+3. **Concurrency**: PR runs cancel superseded runs of the same PR only;
+   different PRs never cancel each other. Push/deploy runs share one
+   `production` group with `cancel-in-progress: false`, so an active
+   production deploy is never cancelled by a PR run and deploys serialize.
+
+Render auto-deploy is **off** (`autoDeployTrigger: "off"` in `render.yaml`);
+nothing deploys on commit. `checksPass` was considered and rejected: Render
+waits for **all** checks on the commit — including the keep-warm schedule
+check — and deploys nothing when zero checks exist. The Deploy Hook path
+gates on exactly this workflow's job graph and pins the exact SHA.
+
+### Render deployment polling: HTTP 200 vs 202
+
+- **HTTP 200** — the Deploy Hook succeeded and its body contains the new
+  deploy (`deploy.id`). The workflow captures that ID from the captured
+  HTTP status + response body (never from a bare `curl -f` success).
+- **HTTP 202** — Render queued the deployment but the body carries **no**
+  deploy ID. The workflow must **not** re-trigger (the request may already
+  have queued a deploy). Instead it discovers the queued deploy through
+  **List Deploys** (`GET /v1/services/{serviceId}/deploys?createdAfter=…`):
+  exact `commit.id`, `trigger: deploy_hook`, created at/after the trigger
+  instant (120 s clock-skew allowance). If the match is not exactly one
+  deployment, the job **fails closed** for manual inspection in the
+  Render dashboard. 202 can therefore never silently pass.
+- **Polling** (`GET /v1/services/{serviceId}/deploys/{deployId}`,
+  `Authorization: Bearer …`, 120 × 15 s ≈ 30 min within a 45-minute job
+  timeout): in-progress statuses `created`, `queued`, `build_in_progress`,
+  `update_in_progress`, `pre_deploy_in_progress` keep waiting; terminal
+  failures `build_failed`, `update_failed`, `canceled`,
+  `pre_deploy_failed`, `deactivated` fail immediately; `live` succeeds
+  **only** when `commit.id` equals the validated `github.sha` (the real
+  schema nests the source commit under `commit.id` — there is no flat
+  `commitId` field). Any unexpected status, mismatched SHA, or poll
+  timeout fails the release before the frontend is touched.
+
+Required GitHub Actions configuration (names only; values never in the repo):
+
+| Name | Kind | Used by | Source |
+|---|---|---|---|
+| `RENDER_DEPLOY_HOOK_URL` | secret | backend deploy trigger | Render dashboard → `scentrix-api` → Settings → Deploy Hook |
+| `RENDER_API_KEY` | secret | deployment-status queries (Bearer) | Render dashboard → Account Settings → API Keys |
+| `RENDER_SERVICE_ID` | **variable** (secret fallback) | `srv-…` service id in API URLs | service URL in the Render dashboard; non-sensitive, prefer a repo variable |
+| `CLOUDFLARE_API_TOKEN` | secret | frontend deploy | Cloudflare → My Profile → API Tokens, template "Edit Cloudflare Workers", scoped to this account |
+| `CLOUDFLARE_ACCOUNT_ID` | secret | frontend deploy | Cloudflare account ID from the dashboard |
+
+If a value is missing, the corresponding deploy job fails with an explicit
+error before any trigger; validation jobs are unaffected. Deploy jobs run
+in the existing `Production` GitHub Environment (no protection rules
+today, so no approval gate is silently introduced). `keep-warm.yml` (the
+16-minute `/health` ping) is unchanged and independent.
+
+**Partial release (backend live, frontend failed).** The new backend is
+live while production still serves the previous frontend build. This is
+safe-by-design (the API is backward-compatible with the previous frontend;
+no schema migrations exist — tables come from `metadata.create_all`), but
+treat it as an incident until reconciled: (1) check the failed
+`deploy-frontend` log (usually a missing/expired Cloudflare secret or a
+rejected token); (2) fix the cause, then re-run the workflow's
+`deploy-frontend` + `smoke` jobs (Actions → run → Re-run jobs) **or**
+deploy manually with `npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy`
+from `frontend/` with the production `NEXT_PUBLIC_API_URL`; (3) confirm
+the smoke checks pass. **Do not roll the backend back** for a frontend-only
+failure unless the smoke/frontend checks also fail — the last known-good
+backend stays live. There is no automatic rollback: Render and Cloudflare
+version history is the recovery mechanism.
+
+**Rollback.** Backend: Render dashboard → `scentrix-api` → Events/Deploys →
+redeploy the previous commit, or post the Deploy Hook with that commit's
+`ref=` (then watch it to `live` in the dashboard). Frontend:
+`npx wrangler versions list` in `frontend/`, then
+`npx wrangler versions deploy <version-id>` (or roll back in the dashboard).
+No schema changes are involved: the API creates tables with
+`Base.metadata.create_all` on boot; there are no migrations to roll back.
+
+---
+
 ## Environment variable reference
 
 ### Backend (Render)
@@ -230,8 +336,9 @@ instead of an error. Every request after that is fast.
 
 **Keep-warm (active).** `.github/workflows/keep-warm.yml` pings `/health`
 every 16 minutes (~675 of the 750 monthly instance-hours, leaving a 1-in-16
-chance of a cold start). This is the only GitHub Actions workflow in the repo —
-there is no CI test workflow. See [`docs/deployment.md`](docs/deployment.md).
+chance of a cold start). It is independent of the gated CI/CD pipeline above:
+its schedule checks never trigger (or block) a deploy. See
+[`docs/deployment.md`](docs/deployment.md).
 
 ### Known limits of this architecture
 

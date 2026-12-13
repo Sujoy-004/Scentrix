@@ -1,0 +1,32 @@
+/* Segmented rating control — one style for Dislike / Neutral / Love across
+   recommendations, family detail, and fragrance detail pages. */
+.rating-option {
+  flex: 1;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.rating-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.rating-option[aria-pressed='true'] {
+  background: rgba(244, 187, 146, 0.18);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.rating-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
