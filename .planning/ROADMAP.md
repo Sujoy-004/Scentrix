@@ -46,8 +46,8 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: Authorization-gated production runtime switch and live health/catalog verification
-- [ ] 02-02: Live quiz/recommendation/frontend verification and go/no-go record
+- [ ] 02-01: Authorization-gated production runtime switch and live health/catalog verification (wave 1, planned)
+- [ ] 02-02: Live quiz/recommendation/frontend verification and go/no-go record (wave 2, depends_on 02-01, planned)
 
 ### Phase 3: Simplify remaining CI/CD workflow
 **Goal**: The remaining .github/workflows/ci-cd.yml is simplified for the post-Docker world — one shared Python install path, dead steps/comments removed — while every gated-deploy invariant (PR validate-only, exact-SHA hook + commit poll, backend-before-frontend, never-cancel production group) is preserved and the reduction is measured.
@@ -87,6 +87,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
-| 2. Verify actual production deployment | Plans: 0/2 (drafts 02-01, 02-02) | Not started | - |
+| 2. Verify actual production deployment | Plans: 0/2 planned (02-01 wave 1, 02-02 wave 2) | Planned - awaiting authorization | - |
 | 3. Simplify remaining CI/CD workflow | Plans: 0/2 (drafts 03-01, 03-02) | Not started | - |
 | 4. Evidence-driven backend/frontend optimization | Plans: 0/2 (drafts 04-01, 04-02) | Not started | - |
