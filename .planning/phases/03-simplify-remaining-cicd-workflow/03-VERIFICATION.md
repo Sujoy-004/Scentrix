@@ -1,4 +1,4 @@
-﻿# Phase 3 verification — Simplify remaining CI/CD workflow
+# Phase 3 verification — Simplify remaining CI/CD workflow
 
 Date: 2026-12-14. Branch: feat/phase-3-cicd-simplification (validate-only; no merge, no production deploy without explicit owner authorization per .planning/config.json authorization gate).
 
@@ -26,4 +26,4 @@ Date: 2026-12-14. Branch: feat/phase-3-cicd-simplification (validate-only; no me
 2. Retirement: delete backend/Dockerfile and .dockerignore (separate commit per Phase 2 D-14).
 3. This verification + planning state updates.
 
-PR checks: recorded after the validate-only PR run completes.
+PR checks (https://github.com/Sujoy-004/Scentrix/pull/6, run 49257176736): PASS — Classify changed paths 23s, Backend (pytest + Ruff) 34s, Frontend (lint + type-check + OpenNext build) 1m6s, Frontend e2e (blocking, isolated local backend) 3m31s; Deploy backend / Deploy frontend / Post-deploy verification SKIPPED (validate-only confirmed). No merge or production deploy performed; awaiting explicit owner authorization.
