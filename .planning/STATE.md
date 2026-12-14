@@ -1,12 +1,19 @@
 ---
-gsd_state_version: '1.0'
-status: executing
+gsd_state_version: "1.0"
+current_phase: 3
+current_phase_name: Simplify remaining CI/CD workflow
+status: planning
+stopped_at: Phase 2 complete, ready to plan Phase 3
+last_updated: "2026-12-14T09:16:38.713Z"
+last_activity: 2026-12-14
+last_activity_desc: Phase 2 complete, transitioned to Phase 3
+state_head: e4201c7852ab8832f367d1c9f02b6e1a8bf4f6b1
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 8
-  completed_plans: 2
-  percent: 25
+  completed_plans: 4
+  percent: 50
 ---
 
 # Project State
@@ -16,21 +23,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-13)
 
 **Core value:** A first-time visitor can go from zero knowledge to credible, explained fragrance recommendations in under a minute â€” no account, no card, no blank screen.
-**Current focus:** Phase 2 - Verify actual production deployment (Phase 1 â€” Native Python deployment, Docker out of CI
+**Current focus:** Phase 3 - Simplify remaining CI/CD workflow (Phase 2 GO verified — native Python canonical, Dockerfile retirement routed to Phase 3)
 
 ## Current Position
 
-Phase: 2 of 4 (Verify actual production deployment)
-Plan: 0 of 2 planned (02-01 wave 1, 02-02 wave 2 depends_on 02-01; checker PASSED after sequencing revision)
-Status: Phase 2 planned - ready for execution authorization gate (D-07); Phase 1 executed locally â€” ready for Phase 2 authorization gate
-Last activity: 2026-12-13 â€” Phase 1 executed: 01-01 native conversion + local/DB-down/temp-Render proof PASS (Task 6 audit PASS), 01-02 CI pins 3.11.18 + Docker smoke removed; classifier/visual-gate repair (4be371c) with CI run 49079146252 all-green (real execution); pushed to release/gated-ci-cd, production untouched
+Phase: 3 of 4 (Simplify remaining CI/CD workflow)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-14 — Phase 2 complete, transitioned to Phase 3
 
-Progress: [##........] 25%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 4
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -39,6 +46,7 @@ Progress: [##........] 25%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 2 | - | - |
+| 2 | 2 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: []
@@ -57,6 +65,7 @@ Recent decisions affecting current work:
 - [Milestone] Dockerfile retained until Phase 2 verification passes; no merge/production deploy without explicit user authorization
 - [Phase 1] Convert existing scentrix-api in place; rootDir backend, pip install -r requirements.txt, python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT; Python 3.11.18 exact via PYTHON_VERSION + CI pins (D-01..D-08 in 01-CONTEXT.md)
 - [Phase 1] Proof bar: fresh-venv full smoke + separate DB-down test + one temporary Render test service (isolated SQLite, deleted after); initial changes only render.yaml + ci-cd.yml (D-09..D-16)
+- [Phase 2] Production scentrix-api (srv-dbc4149srm7s739jc660, dep-dcfpl5utlv9c73ed0qvg) & Cloudflare Worker scentrix (bca20d0c-ece2-4107-a05b-01af82c81cc4) live on e4201c7852ab8832f367d1c9f02b6e1a8bf4f6b1; VERF-01..05 PASS and owner GO confirmed 2026-12-14 (Dockerfile + .dockerignore retirement routed to separate Phase 3 commit)
 
 ### Pending Todos
 
@@ -68,7 +77,7 @@ None yet.
 - [Phase 1] Temp service scentrix-api-native-check deleted by user; verified 404 (Task 5 closed)
 - [Phase 1] setup-python 3.11.18 proven resolved in CI run 49079146252 (backend + e2e jobs executed)
 - [Phase 1] visual-snapshots.yml:62 still pins python 3.11 â€” out of 01-02 scope, Phase 3 item
-- [Phase 2] Production switch requires explicit user authorization before any live deploy action
+- [Phase 2] Production switch completed under explicit user authorization; manual revocation of temporary Render workspace API key via Render Dashboard -> Account Settings -> API Keys remains an owner account action
 
 ## Deferred Items
 
@@ -79,7 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-13
-Stopped at: Phase 2 context gathered; next step: read-only Render preflight (Blueprint/Auto Sync/service/rollback snapshot) then execution plan for user authorization. No merge or deploy yet.
-Resume file: .planning/phases/02-verify-actual-production-deployment/02-CONTEXT.md
-
+Last session: 2026-12-14
+Stopped at: Phase 2 complete, ready to plan Phase 3
+Resume file: .planning/phases/02-verify-actual-production-deployment/02-VERIFICATION.md

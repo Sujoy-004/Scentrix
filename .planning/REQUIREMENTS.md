@@ -15,11 +15,11 @@
 
 ### Production Verification (Phase 2)
 
-- [ ] **VERF-01**: Production /health returns success with database type, database_ready, and gs_embeddings initialized=true under the native runtime
-- [ ] **VERF-02**: Catalog list + detail endpoints return real 4,559-fragrance data in production (not empty/error fallback)
-- [ ] **VERF-03**: Guest quiz flow (start, answer, evaluate/next-questions, guest-finalize) and guest recommendations succeed against the production API
-- [ ] **VERF-04**: Frontend production bundle still calls the production API URL (no localhost fallback) and loads recommendations end-to-end after the backend runtime switch
-- [ ] **VERF-05**: Rollback decision recorded: either Dockerfile retired (go) or runtime reverted (no-go with reason) — no silent ambiguity about which runtime is canonical
+- [x] **VERF-01**: Production /health returns success with database type, database_ready, and gs_embeddings initialized=true under the native runtime
+- [x] **VERF-02**: Catalog list + detail endpoints return real 4,559-fragrance data in production (not empty/error fallback)
+- [x] **VERF-03**: Guest quiz flow (start, answer, evaluate/next-questions, guest-finalize) and guest recommendations succeed against the production API
+- [x] **VERF-04**: Frontend production bundle still calls the production API URL (no localhost fallback) and loads recommendations end-to-end after the backend runtime switch
+- [x] **VERF-05**: Rollback decision recorded: either Dockerfile retired (go) or runtime reverted (no-go with reason) — no silent ambiguity about which runtime is canonical
 
 ### CI/CD Simplification (Phase 3)
 
@@ -68,11 +68,11 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 | NDEP-03 | Phase 1 | Complete |
 | NDEP-04 | Phase 1 | Complete |
 | NDEP-05 | Phase 1 | Complete |
-| VERF-01 | Phase 2 | Pending |
-| VERF-02 | Phase 2 | Pending |
-| VERF-03 | Phase 2 | Pending |
-| VERF-04 | Phase 2 | Pending |
-| VERF-05 | Phase 2 | Pending |
+| VERF-01 | Phase 2 | Complete |
+| VERF-02 | Phase 2 | Complete |
+| VERF-03 | Phase 2 | Complete |
+| VERF-04 | Phase 2 | Complete |
+| VERF-05 | Phase 2 | Complete |
 | CICD-01 | Phase 3 | Pending |
 | CICD-02 | Phase 3 | Pending |
 | CICD-03 | Phase 3 | Pending |
@@ -89,4 +89,4 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 
 ---
 *Requirements defined: 2026-12-13*
-*Last updated: 2026-12-13 — Phase 1 complete (NDEP-01..05); pushed 4be371c, CI run 49079146252 green*
+*Last updated: 2026-12-14 — Phase 2 complete (VERF-01..05); owner GO confirmed, production live at e4201c7*
