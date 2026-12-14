@@ -13,7 +13,7 @@ Milestone: replace the Render Docker runtime with native Python deployment, prov
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Native Python deployment, Docker out of CI** - Render backend runs natively on Python 3.11; CI drops the Docker build smoke; Dockerfile retained as rollback
-- [ ] **Phase 2: Verify actual production deployment** - Live API + frontend proven end-to-end on the native runtime; go/no-go on retiring the Dockerfile
+- [x] **Phase 2: Verify actual production deployment** - Live API + frontend proven end-to-end on the native runtime; go/no-go on retiring the Dockerfile (completed 2026-12-14)
 - [ ] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow cleaned up with gated exact-SHA deploy invariants intact and measured reduction
 - [ ] **Phase 4: Evidence-driven backend/frontend optimization** - Measured baselines first; optimizations only where profiles prove a problem, with before/after proof
 
@@ -43,11 +43,11 @@ Plans:
   2. Production catalog endpoints return the real 4,559-fragrance dataset (list + detail), and guest quiz + guest recommendation flows complete successfully against the live API
   3. Production frontend loads recommendations end-to-end against the production API with no localhost fallback in the served bundle
   4. A written go/no-go decision exists: go retires the Dockerfile in Phase 3 cleanup scope; no-go keeps Docker as canonical and records the blocking failure
-**Plans**: TBD
+**Plans**: 2/2 complete
 
 Plans:
-- [ ] 02-01: Authorization-gated production runtime switch and live health/catalog verification (wave 1, planned)
-- [ ] 02-02: Live quiz/recommendation/frontend verification and go/no-go record (wave 2, depends_on 02-01, planned)
+- [x] 02-01: Authorization-gated production runtime switch and live health/catalog verification (wave 1, complete)
+- [x] 02-02: Live quiz/recommendation/frontend verification and go/no-go record (wave 2, depends_on 02-01, complete)
 
 ### Phase 3: Simplify remaining CI/CD workflow
 **Goal**: The remaining .github/workflows/ci-cd.yml is simplified for the post-Docker world — one shared Python install path, dead steps/comments removed — while every gated-deploy invariant (PR validate-only, exact-SHA hook + commit poll, backend-before-frontend, never-cancel production group) is preserved and the reduction is measured.
@@ -87,6 +87,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
-| 2. Verify actual production deployment | Plans: 0/2 planned (02-01 wave 1, 02-02 wave 2) | Planned - awaiting authorization | - |
+| 2. Verify actual production deployment | 2/2 | Complete    | 2026-12-14 |
 | 3. Simplify remaining CI/CD workflow | Plans: 0/2 (drafts 03-01, 03-02) | Not started | - |
 | 4. Evidence-driven backend/frontend optimization | Plans: 0/2 (drafts 04-01, 04-02) | Not started | - |
