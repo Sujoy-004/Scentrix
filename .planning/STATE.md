@@ -1,19 +1,19 @@
----
+﻿---
 gsd_state_version: "1.0"
 current_phase: 3
 current_phase_name: Simplify remaining CI/CD workflow
 status: planning
-stopped_at: Phase 2 complete, ready to plan Phase 3
-last_updated: "2026-12-14T09:16:38.713Z"
+stopped_at: Phase 3 complete on branch feat/phase-3-cicd-simplification, ready to plan Phase 4
+last_updated: "2026-12-14T15:12:07Z"
 last_activity: 2026-12-14
-last_activity_desc: Phase 2 complete, transitioned to Phase 3
+last_activity_desc: Phase 3 complete (branch, validate-only PR pending green check)
 state_head: e4201c7852ab8832f367d1c9f02b6e1a8bf4f6b1
 progress:
   total_phases: 4
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 8
-  completed_plans: 4
-  percent: 50
+  completed_plans: 6
+  percent: 75
 ---
 
 # Project State
@@ -23,21 +23,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-13)
 
 **Core value:** A first-time visitor can go from zero knowledge to credible, explained fragrance recommendations in under a minute â€” no account, no card, no blank screen.
-**Current focus:** Phase 3 - Simplify remaining CI/CD workflow (Phase 2 GO verified — native Python canonical, Dockerfile retirement routed to Phase 3)
+**Current focus:** Phase 4 - Evidence-driven backend/frontend optimization (Phase 3 complete on branch feat/phase-3-cicd-simplification; merge/production deploy await explicit owner authorization)
 
 ## Current Position
 
-Phase: 3 of 4 (Simplify remaining CI/CD workflow)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-14 — Phase 2 complete, transitioned to Phase 3
+Phase: 3 of 4 (Simplify remaining CI/CD workflow) — COMPLETE on branch
+Plan: 2/2 complete (03-01, 03-02)
+Status: Ready to plan Phase 4 (after merge authorization)
+Last activity: 2026-12-14 — Phase 3 executed: workflow comment/pin cleanup, docs native alignment, Dockerfile+.dockerignore retired (separate commit), classifier 29/29, YAML parse OK
 
-Progress: [█████░░░░░] 50%
+Progress: [███████░░░] 75%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 6
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -47,6 +47,7 @@ Progress: [█████░░░░░] 50%
 |-------|-------|-------|----------|
 | 1 | 2 | - | - |
 | 2 | 2 | - | - |
+| 3 | 2 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: []
@@ -76,7 +77,7 @@ None yet.
 - [Planning] gsd-tools.cjs is broken in this harness (missing scripts/fix-slash-commands.cjs); planning artifacts written manually to template shape
 - [Phase 1] Temp service scentrix-api-native-check deleted by user; verified 404 (Task 5 closed)
 - [Phase 1] setup-python 3.11.18 proven resolved in CI run 49079146252 (backend + e2e jobs executed)
-- [Phase 1] visual-snapshots.yml:62 still pins python 3.11 â€” out of 01-02 scope, Phase 3 item
+- [Phase 3] visual-snapshots.yml pin aligned to 3.11.18 (was 3.11 drift) — closed in Phase 3
 - [Phase 2] Production switch completed under explicit user authorization; manual revocation of temporary Render workspace API key via Render Dashboard -> Account Settings -> API Keys remains an owner account action
 
 ## Deferred Items
@@ -89,5 +90,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-14
-Stopped at: Phase 2 complete, ready to plan Phase 3
-Resume file: .planning/phases/02-verify-actual-production-deployment/02-VERIFICATION.md
+Stopped at: Phase 3 complete on branch feat/phase-3-cicd-simplification (validate-only; merge and production deploy await explicit owner authorization)
+Resume file: .planning/phases/03-simplify-remaining-cicd-workflow/03-VERIFICATION.md
+

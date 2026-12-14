@@ -5,7 +5,7 @@ The live stack costs **$0/month** on free tiers (no credit card):
 | Piece | Host | URL |
 |---|---|---|
 | Frontend | Cloudflare Workers (OpenNext) | <https://scentrix.iamsujoy004.workers.dev> |
-| API | Render Free (Docker, Frankfurt) | <https://scentrix-api.onrender.com> (`/health`, `/docs`) |
+| API | Render Free (Native Python, Frankfurt) | <https://scentrix-api.onrender.com> (`/health`, `/docs`) |
 | Database | Neon Postgres (pooled) | connection string lives in Render env vars only |
 
 ## Order matters
@@ -18,7 +18,7 @@ Create a project (region near Render, e.g. Frankfurt), enable **connection pooli
 
 ## 2. Render (API)
 
-Apply the Blueprint (`render.yaml` at the repo root, branch `main`): Docker runtime, `dockerfilePath: ./backend/Dockerfile`, free plan, Frankfurt, health check `/health`. Render prompts for `DATABASE_URL`; `ALLOWED_ORIGINS` is preset to localhost + the Workers URL. First build takes a few minutes.
+Apply the Blueprint (`render.yaml` at the repo root, branch `main`): Native Python runtime (`rootDir: backend`, build `pip install -r requirements.txt`, start `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`, `PYTHON_VERSION` 3.11.18), free plan, Frankfurt, health check `/health`. Render prompts for `DATABASE_URL`; `ALLOWED_ORIGINS` is preset to localhost + the Workers URL. First build takes a few minutes.
 
 ## 3. Cloudflare Workers (frontend)
 
@@ -35,7 +35,7 @@ After the first deploy, add the worker origin (and any custom domain) to Render'
 
 ## Gated CI/CD pipeline
 
-`.github/workflows/ci-cd.yml` is the only path to production: PRs validate only and never deploy (Playwright e2e runs against an isolated local backend on `localhost:8001` with throwaway SQLite — never the production API); a push to `main` re-runs validation and, only if the backend job (pytest + Ruff on `app/` + Docker build) and frontend job (ESLint, `tsc`, `next build`, OpenNext build) succeed, deploys **backend first** (Render Deploy Hook, exact `ref=<SHA>`; Render auto-deploy is `off` in `render.yaml`) and **waits until that exact deploy is `live` with `commit.id` == the validated SHA** (HTTP 200 → `deploy.id`; HTTP 202 → discovered via List Deploys, never re-triggered; polling via `GET /v1/services/{id}/deploys/{id}`), and only then deploys the frontend (Cloudflare Worker `scentrix`) and smoke-checks `/health`, the frontend, and CORS. Secrets: `RENDER_DEPLOY_HOOK_URL`, `RENDER_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; non-sensitive variable: `RENDER_SERVICE_ID` (`srv-…`). Full details, failure handling, partial-release recovery, and rollback: [DEPLOYMENT.md](../DEPLOYMENT.md#gated-cicd-pipeline-github-actions).
+`.github/workflows/ci-cd.yml` is the only path to production: PRs validate only and never deploy (Playwright e2e runs against an isolated local backend on `localhost:8001` with throwaway SQLite — never the production API); a push to `main` re-runs validation and, only if the backend job (pytest + Ruff on `app/`) and frontend job (ESLint, `tsc`, `next build`, OpenNext build) succeed, deploys **backend first** (Render Deploy Hook, exact `ref=<SHA>`; Render auto-deploy is `off` in `render.yaml`) and **waits until that exact deploy is `live` with `commit.id` == the validated SHA** (HTTP 200 → `deploy.id`; HTTP 202 → discovered via List Deploys, never re-triggered; polling via `GET /v1/services/{id}/deploys/{id}`), and only then deploys the frontend (Cloudflare Worker `scentrix`) and smoke-checks `/health`, the frontend, and CORS. Secrets: `RENDER_DEPLOY_HOOK_URL`, `RENDER_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; non-sensitive variable: `RENDER_SERVICE_ID` (`srv-…`). Full details, failure handling, partial-release recovery, and rollback: [DEPLOYMENT.md](../DEPLOYMENT.md#gated-cicd-pipeline-github-actions).
 
 > **Version pins are deliberate:** `next` 16.3.8 + `@opennextjs/cloudflare` 1.20.9 in `frontend/package.json`. Newer Next/OpenNext combinations broke the adapter (`preview-props.json` manifest / vulnerable `@node-minify/core`). Do not bump blindly; test the worker locally first (`npx opennextjs-cloudflare build && npx wrangler dev --port 8790 --local`).
 

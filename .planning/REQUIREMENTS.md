@@ -23,10 +23,10 @@
 
 ### CI/CD Simplification (Phase 3)
 
-- [ ] **CICD-01**: ci-cd.yml is simplified post-Docker (single Python install path shared by validation and isolated e2e jobs; dead Docker/Buildx steps and stale comments removed) with no loss of required checks
-- [ ] **CICD-02**: Gated deploy invariants preserved verbatim: PR validate-only, exact-SHA Render deploy hook + commit.id poll, backend-before-frontend order, production concurrency group never cancelled
-- [ ] **CICD-03**: Workflow wall-clock and duplication measurably reduced versus the 577-line baseline, with before/after job/step counts recorded
-- [ ] **CICD-04**: DEPLOYMENT.md and render.yaml comments updated to describe the native runtime accurately (no Docker instructions presented as the live path while Docker is retained only as rollback note)
+- [x] **CICD-01**: ci-cd.yml is simplified post-Docker (single Python install path shared by validation and isolated e2e jobs; dead Docker/Buildx steps and stale comments removed) with no loss of required checks
+- [x] **CICD-02**: Gated deploy invariants preserved verbatim: PR validate-only, exact-SHA Render deploy hook + commit.id poll, backend-before-frontend order, production concurrency group never cancelled
+- [x] **CICD-03**: Workflow wall-clock and duplication measurably reduced versus the 577-line baseline, with before/after job/step counts recorded
+- [x] **CICD-04**: DEPLOYMENT.md and render.yaml comments updated to describe the native runtime accurately (no Docker instructions presented as the live path while Docker is retained only as rollback note)
 
 ### Evidence-Driven Optimization (Phase 4)
 
@@ -73,10 +73,10 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 | VERF-03 | Phase 2 | Complete |
 | VERF-04 | Phase 2 | Complete |
 | VERF-05 | Phase 2 | Complete |
-| CICD-01 | Phase 3 | Pending |
-| CICD-02 | Phase 3 | Pending |
-| CICD-03 | Phase 3 | Pending |
-| CICD-04 | Phase 3 | Pending |
+| CICD-01 | Phase 3 | Complete |
+| CICD-02 | Phase 3 | Complete |
+| CICD-03 | Phase 3 | Complete |
+| CICD-04 | Phase 3 | Complete |
 | OPT-01 | Phase 4 | Pending |
 | OPT-02 | Phase 4 | Pending |
 | OPT-03 | Phase 4 | Pending |
@@ -89,4 +89,4 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 
 ---
 *Requirements defined: 2026-12-13*
-*Last updated: 2026-12-14 — Phase 2 complete (VERF-01..05); owner GO confirmed, production live at e4201c7*
+*Last updated: 2026-12-14 — Phase 3 complete (CICD-01..04) on branch feat/phase-3-cicd-simplification, validate-only; Dockerfile+.dockerignore retired per Phase 2 GO*

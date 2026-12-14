@@ -50,7 +50,7 @@ classify_path() {
     frontend/*|frontend)
       frontend=true ;;
     .github/workflows/ci-cd.yml|.github/workflows/keep-warm.yml|\
-    .github/scripts/*|.gitignore|.dockerignore)
+    .github/scripts/*|.gitignore)
       # CI/deploy/build plumbing affects both layers' validation.
       backend=true
       frontend=true ;;
