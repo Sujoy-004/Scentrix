@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Native Python deployment, Docker out of CI** - Render backend runs natively on Python 3.11; CI drops the Docker build smoke; Dockerfile retained as rollback
 - [x] **Phase 2: Verify actual production deployment** - Live API + frontend proven end-to-end on the native runtime; go/no-go on retiring the Dockerfile (completed 2026-12-14)
-- [ ] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow cleaned up with gated exact-SHA deploy invariants intact and measured reduction
+- [ ] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow simplified with gated exact-SHA deploy invariants intact and measured reduction (PLANNED 2026-12-14: 03-01 four-output classifier + rewiring, 03-02 docs alignment + separate Docker retirement; NOT executed — the earlier "completed on branch" claim described a superseded comment-only draft that never reached main)
 - [ ] **Phase 4: Evidence-driven backend/frontend optimization** - Measured baselines first; optimizations only where profiles prove a problem, with before/after proof
 
 ## Phase Details
@@ -58,11 +58,11 @@ Plans:
   2. Deploy path unchanged in guarantees: exact-SHA trigger, commit.id live confirmation, backend deploys before frontend, production concurrency never cancelled
   3. Before/after counts recorded (workflow lines, jobs, steps, typical wall-clock) showing a real reduction versus the 577-line baseline
   4. DEPLOYMENT.md + render.yaml describe the native runtime as the live path (Docker mentioned only as retired/rollback per Phase 2 decision)
-**Plans**: TBD
+**Plans**: 2 planned, 1 executed (03-01 locally validated; awaiting Review Checkpoint before 03-02)
 
 Plans:
-- [ ] 03-01: Workflow simplification with invariant-preservation checks
-- [ ] 03-02: Docs alignment (DEPLOYMENT.md, render.yaml comments) and measured before/after record
+- [x] 03-01: Four-output classifier + workflow rewiring (wave 1; locally validated on feat/phase-3-03-01-classifier)
+- [ ] 03-02: Docs alignment (DEPLOYMENT.md, render.yaml) + separate Docker retirement commit (wave 2; gated on owner Review Checkpoint)
 
 ### Phase 4: Evidence-driven backend/frontend optimization
 **Goal**: Backend and frontend code are optimized only where measurements prove a problem: baselines captured first (latency, memory, CI duration, bundle size), each change justified by a profile and verified with before/after numbers plus the existing test suite.
@@ -88,5 +88,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
 | 2. Verify actual production deployment | 2/2 | Complete    | 2026-12-14 |
-| 3. Simplify remaining CI/CD workflow | Plans: 0/2 (drafts 03-01, 03-02) | Not started | - |
+| 3. Simplify remaining CI/CD workflow | 1/2 | In progress (03-01 validated on feat/phase-3-03-01-classifier; awaiting Review Checkpoint) | - |
 | 4. Evidence-driven backend/frontend optimization | Plans: 0/2 (drafts 04-01, 04-02) | Not started | - |
