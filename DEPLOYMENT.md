@@ -95,9 +95,11 @@ Nothing else to do. The API creates its own tables (`users`,
 *Auto-Deploy* **Off** → add env vars `DATABASE_URL` (Neon), `ALLOWED_ORIGINS`,
 and `PYTHON_VERSION=3.11.18`.
 
-*(Historical note: prior to Phase 2/3 native-Python conversion, Render built
+*(Historical note: prior to Phase 2 native-Python conversion, Render built
 `backend/Dockerfile` from the repo root with root `.dockerignore`. That Docker
-path is retired in Phase 3.)*
+runtime is no longer active and is scheduled for separate file retirement in
+Phase 3 once authorized; `backend/Dockerfile` and `.dockerignore` remain
+retained in the repository until then.)*
 </details>
 
 ## 3. Cloudflare Workers — the frontend
@@ -211,7 +213,7 @@ Every change reaches production through one path:
 2. **Push to `main`**: `.github/scripts/classify-changes.sh` emits four
    layer outputs (`backend_validate`, `frontend_validate`, `backend_deploy`,
    `frontend_deploy`) plus `blocked_unknown`. Docs-only, CI-only, and
-   Docker-retirement paths never deploy; unknown/malformed paths fail
+   `backend/Dockerfile`/`.dockerignore` paths never deploy; unknown/malformed paths fail
    `changes` before any deploy job starts. Validation runs only for affected
    layers, and deployments pause at the **`Production` GitHub Environment**
    human approval gate (`branch_policy` + `required_reviewers` — a required

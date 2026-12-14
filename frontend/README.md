@@ -50,7 +50,7 @@ npm run test:e2e     # Playwright E2E tests
 
 ## Production
 
-Build with `npm run build` then `npm start` for local production testing. The live frontend is hosted on Cloudflare Workers (deployed via the GitHub Actions OpenNext workflow), and the backend runs natively on Python 3.11.18 on Render (see [`../docs/deployment.md`](../docs/deployment.md) and [`../DEPLOYMENT.md`](../DEPLOYMENT.md); `backend/Dockerfile` is retired in Phase 3).
+Build with `npm run build` then `npm start` for local production testing. The live frontend is hosted on Cloudflare Workers (deployed via the GitHub Actions OpenNext workflow), and the backend runs natively on Python 3.11.18 on Render (see [`../docs/deployment.md`](../docs/deployment.md) and [`../DEPLOYMENT.md`](../DEPLOYMENT.md); `backend/Dockerfile` is no longer the live runtime and is pending separate retirement in Phase 3).
 
 ## Documentation
 
