@@ -142,6 +142,33 @@ M${TAB}README.md" "false" "false" "false" "false" "false"
 expect "docs-only (.mdx)" "pull_request" \
   "A${TAB}guide.mdx" "false" "false" "false" "false" "false"
 
+expect "docs-only (frontend/README.md)" "pull_request" \
+  "M${TAB}frontend/README.md" "false" "false" "false" "false" "false"
+
+expect "docs-only (backend/README.md)" "pull_request" \
+  "M${TAB}backend/README.md" "false" "false" "false" "false" "false"
+
+expect "docs-only (nested backend & frontend .md/.mdx)" "pull_request" \
+  "M${TAB}backend/docs/architecture.md
+A${TAB}frontend/src/components/README.mdx
+M${TAB}nested/deep/notes.md" "false" "false" "false" "false" "false"
+
+expect "mixed docs (frontend/README.md) + backend code" "pull_request" \
+  "M${TAB}frontend/README.md
+M${TAB}backend/app/main.py" "true" "false" "true" "false" "false"
+
+expect "mixed docs (backend/README.md) + frontend code" "pull_request" \
+  "M${TAB}backend/README.md
+M${TAB}frontend/app/page.tsx" "false" "true" "false" "true" "false"
+
+expect "mixed docs (root + nested + layer READMEs) + both layers" "pull_request" \
+  "M${TAB}README.md
+M${TAB}docs/deployment.md
+M${TAB}backend/README.md
+M${TAB}frontend/README.md
+M${TAB}backend/app/main.py
+M${TAB}frontend/app/page.tsx" "true" "true" "true" "true" "false"
+
 # --- Unknown paths fail closed ---
 expect "unknown path" "pull_request" \
   "A${TAB}new-area/file.txt" "true" "true" "false" "false" "true" "new-area/file.txt"
@@ -166,6 +193,19 @@ echo "=== Push-to-main D-05 matrix ==="
 expect "push docs-only" "push" \
   "M${TAB}docs/testing.md
 M${TAB}README.md" "false" "false" "false" "false" "false"
+
+expect "push docs-only (frontend/README.md + backend/README.md + nested .mdx)" "push" \
+  "M${TAB}frontend/README.md
+M${TAB}backend/README.md
+A${TAB}nested/guide.mdx" "false" "false" "false" "false" "false"
+
+expect "push mixed docs (frontend/README.md) + backend code" "push" \
+  "M${TAB}frontend/README.md
+M${TAB}backend/app/main.py" "true" "false" "true" "false" "false"
+
+expect "push mixed docs (backend/README.md) + frontend code" "push" \
+  "M${TAB}backend/README.md
+M${TAB}frontend/app/page.tsx" "false" "true" "false" "true" "false"
 
 expect "push empty diff" "push" \
   "" "false" "false" "false" "false" "false"

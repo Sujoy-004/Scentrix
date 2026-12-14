@@ -23,13 +23,15 @@
 #   - "A\t<path>", "M\t<path>", "D\t<path>"   (single-path status lines)
 #
 # Rules (D-05 matrix; applied uniformly regardless of event name):
+#   docs/**, *.md, *.mdx                -> neither validate nor deploy (precedes
+#                                          app-dir rules so backend/frontend
+#                                          Markdown docs stay docs-only)
 #   backend/Dockerfile                  -> backend_validate=true, deploy neither (D-08)
 #   .dockerignore                       -> validate both, deploy neither (D-08)
 #   backend/**, render.yaml             -> validate + deploy backend (D-06)
 #   frontend/** (incl. tests/)          -> validate + deploy frontend
 #   .github/workflows/*,
 #   .github/scripts/*, .gitignore       -> validate both, deploy neither
-#   docs/**, *.md, *.mdx                -> neither validate nor deploy
 #   empty change list                   -> all five flags false
 #   anything else (unknown/new area)    -> validate both, deploy neither,
 #                                          blocked_unknown=true (fail closed)
@@ -62,6 +64,10 @@ classify_path() {
       # Root .dockerignore is shared build context: validate both, deploy neither (D-08).
       backend_validate=true
       frontend_validate=true ;;
+    docs/*|*.md|*.mdx)
+      # Docs rule precedes backend/* and frontend/* so Markdown files inside
+      # backend/ or frontend/ (e.g. frontend/README.md) remain docs-only.
+      : ;; # docs-only: neither validate nor deploy
     backend/*|backend|render.yaml)
       backend_validate=true
       backend_deploy=true ;;
@@ -72,8 +78,6 @@ classify_path() {
       # CI/repo plumbing validates both layers without triggering deploys.
       backend_validate=true
       frontend_validate=true ;;
-    docs/*|*.md|*.mdx)
-      : ;; # docs-only: neither validate nor deploy
     *)
       # Unknown or newly-introduced areas fail closed and block deploys.
       backend_validate=true
