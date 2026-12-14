@@ -23,7 +23,7 @@ name: CI / CD
 # Path logic lives in .github/scripts/classify-changes.sh (locally testable,
 # no third-party action). The push-side OpenNext build is reused by
 # deploy-frontend via a run-scoped artifact (same SHA, same inlined
-# NEXT_PUBLIC_API_URL); Docker smoke uses Buildx GHA layer cache.
+# NEXT_PUBLIC_API_URL).
 
 on:
   pull_request:
@@ -281,7 +281,7 @@ jobs:
     environment: Production
     runs-on: ubuntu-latest
     # Trigger + up-to-12x10s 202 discovery + up-to-120x15s polling (~30 min)
-    # plus API latency: budget a full Docker build cycle.
+    # plus API latency: budget a full native pip-install build cycle.
     timeout-minutes: 45
     steps:
       - name: Freshness check (this SHA is still main HEAD)

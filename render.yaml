@@ -8,11 +8,11 @@
 # requires a paid plan and a card. Render's free tier needs no card and
 # allows commercial use.
 #
-# Native Python runtime (Phase 1): rootDir is backend/, so the build runs
+# Native Python runtime: rootDir is backend/, so the build runs
 # pip install -r requirements.txt there and the start command resolves
-# app.main:app from backend/. Production conversion is gated: this file
-# declares the native shape, but switching the live service and retiring
-# the Dockerfile happen only after Phase 2 verification + authorization.
+# app.main:app from backend/. Native Python has been live since the
+# Phase 2 VERF-05 GO (owner-confirmed 2026-12-14); the Dockerfile was
+# retired in Phase 3.
 services:
   - type: web
     runtime: python

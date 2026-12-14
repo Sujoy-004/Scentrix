@@ -65,9 +65,12 @@ Nothing else to do. The API creates its own tables (`users`,
    needed** for the free tier.
 2. **New → Blueprint** → connect GitHub → pick `Sujoy-004/Scentrix` → branch
    `main` (matches `render.yaml`).
-   Render reads [`render.yaml`](render.yaml) from the repo root, which sets:
-   runtime `docker`, `dockerfilePath: ./backend/Dockerfile`, build context
-   the repo root, `plan: free`, `region: frankfurt`, health check `/health`.
+   Render reads [`render.yaml`](render.yaml) from the repo root, which sets
+   the native Python runtime (`runtime: python`), `rootDir: backend`, build
+   command `pip install -r requirements.txt`, start command
+   `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`,
+   `PYTHON_VERSION` 3.11.18, `plan: free`, `region: frankfurt`,
+   health check `/health`.
 3. Render prompts for **`DATABASE_URL`** — paste the Neon string from step 1.
    It is stored encrypted and never enters the repository.
 4. Click **Apply**. The first build takes a few minutes (it compiles the
@@ -82,12 +85,15 @@ Nothing else to do. The API creates its own tables (`users`,
 <summary>Prefer the dashboard over a Blueprint?</summary>
 
 **New → Web Service** → pick the repo → branch `main` →
-*Language* **Docker** → *Dockerfile Path* `backend/Dockerfile` → *Region*
+*Language* **Python** → *Root Directory* `backend` → *Build Command*
+`pip install -r requirements.txt` → *Start Command*
+`python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` → *Region*
 **Frankfurt** → compute plan **Free** → *Health Check Path* `/health` →
-add env var `DATABASE_URL` (Neon) and `ALLOWED_ORIGINS`.
+add env vars `DATABASE_URL` (Neon), `ALLOWED_ORIGINS` and
+`PYTHON_VERSION` `3.11.18`.
 
-The build context is the repository root; the root `.dockerignore` keeps the
-venv, `node_modules` and the training artifacts out of the image.
+Render runs from `backend/` (`rootDir`), so `requirements.txt` and
+`app.main:app` resolve there; there is no build context to set.
 </details>
 
 ## 3. Cloudflare Workers — the frontend
@@ -182,8 +188,9 @@ Every change reaches production through one path:
 1. **Pull request → `main`**: validation only, never a deploy. Backend job
    (Python 3.11, `pip install -e ".[dev]"` — the dev extra declares
    `httpx2`, which `starlette.testclient` requires — Ruff on `app/`, pytest
-   against an isolated SQLite file in the runner temp, Docker build smoke
-   with the repo-root context Render uses) and frontend job (Node 22,
+   against an isolated SQLite file in the runner temp; the former Docker
+   build smoke was retired in Phase 3 when the Dockerfile was retired)
+   and frontend job (Node 22,
    `npm ci`, ESLint without `--fix`, `tsc --noEmit`, `next build`, OpenNext
    build with artifact checks and a no-`localhost:8000` bundle grep).
    Playwright e2e (Chromium only, advisory) runs against an **isolated
@@ -374,9 +381,10 @@ npx opennextjs-cloudflare build
 npx wrangler dev --port 8787 --local
 ```
 
-The container image can be checked without Docker by simulating it: a clean
-virtualenv with only `backend/requirements.txt` installed, only `backend/app/`
-present, and `PORT=10000` exported the way Render sets it.
+The native runtime can be checked locally the way Render runs it: a clean
+virtualenv with `backend/requirements.txt` installed, run from `backend/`
+with `python -m uvicorn app.main:app --port 10000` and `PORT=10000`
+exported the way Render sets it.
 
 ---
 
@@ -391,4 +399,5 @@ present, and `PORT=10000` exported the way Render sets it.
 | Quiz returns 404 "Quiz session not found" | session expired (30 min) or the database is down | start a new quiz; check `database_ready` |
 | Workers returns 404 on a dynamic route | the route was not prerendered | `/families/[family]` and `/fragrances/[id]` are server-rendered, not static |
 | Build fails with `Cannot find name 'used'` | a stale `.next/dev` directory | `npm run build` clears it automatically |
-| Render build fails on `COPY backend/...` | the build context is not the repo root | set *Dockerfile Path* to `backend/Dockerfile` and keep the context at the repo root |
+| Render build fails with `requirements.txt` not found | `rootDir` is not `backend`, so the build runs outside `backend/` | set *Root Directory* to `backend` so `pip install -r requirements.txt` resolves there |
+| Render app fails to import `app.main` at boot | the start command is not running from `backend/` | run `python -m uvicorn app.main:app ...` from `backend/` (the `render.yaml` `rootDir` working directory) |
