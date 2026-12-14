@@ -5,9 +5,10 @@
 # Run from the repo root:
 #   bash .github/scripts/test-classify-changes.sh
 #
-# Exit code 0 iff every case passes. Cases cover: diverging PR merge base,
-# renames in both directions + same-layer, deletions, missing merge base /
-# history (fail closed), unknown paths, docs-only, and push-to-main.
+# Exit code 0 iff every case passes. Covers the full D-05 matrix (PR + push),
+# Dockerfile/.dockerignore three-operation rows (D/M/A), renames, deletions,
+# empty diff, missing merge base / history (fail closed with blocked_unknown),
+# unknown/malformed lines naming offending paths, and static workflow checks.
 set -uo pipefail
 
 REPO_ROOT="${REPO_ROOT:-$(pwd)}"
@@ -23,103 +24,230 @@ declare -a FAILURES=()
 pass() { PASS=$((PASS+1)); echo "PASS: $1"; }
 fail() { FAIL=$((FAIL+1)); FAILURES+=("$1"); echo "FAIL: $1"; }
 
-# run_classifier <event> <list-content> ; echoes "backend=<b> frontend=<f>"
+# run_classifier <event> <list-content> ; captures stdout+stderr.
 run_classifier() {
-  local event="$1" content="$2" tmp
+  local event="$1" content="$2" tmp rc
   tmp="$(mktemp)"
   printf '%s' "$content" > "$tmp"
-  EVENT_NAME="$event" bash "$CLASSIFIER" "$tmp" 2>/dev/null
-  local rc=$?
+  EVENT_NAME="$event" bash "$CLASSIFIER" "$tmp" 2>&1
+  rc=$?
   rm -f "$tmp"
   return $rc
 }
 
-expect() {
-  # expect <name> <event> <list-content> <expected-backend> <expected-frontend>
-  local name="$1" event="$2" content="$3" eb="$4" ef="$5" out b f
-  out="$(run_classifier "$event" "$content")"
-  b="$(printf '%s\n' "$out" | sed -n 's/^backend=//p' | head -1)"
-  f="$(printf '%s\n' "$out" | sed -n 's/^frontend=//p' | head -1)"
-  if [ "$b" = "$eb" ] && [ "$f" = "$ef" ]; then
-    pass "$name (backend=$b frontend=$f)"
-  else
-    fail "$name: expected backend=$eb frontend=$ef, got backend=$b frontend=$f"
+parse_field() {
+  local out="$1" key="$2"
+  printf '%s\n' "$out" | sed -n "s/^${key}=//p" | head -1
+}
+
+assert_five_outputs() {
+  # assert_five_outputs <name> <out> <ebv> <efv> <ebd> <efd> <ebu> [substr...]
+  local name="$1" out="$2" ebv="$3" efv="$4" ebd="$5" efd="$6" ebu="$7"
+  shift 7
+  local bv fv bd fd bu missing_substr=""
+  bv="$(parse_field "$out" "backend_validate")"
+  fv="$(parse_field "$out" "frontend_validate")"
+  bd="$(parse_field "$out" "backend_deploy")"
+  fd="$(parse_field "$out" "frontend_deploy")"
+  bu="$(parse_field "$out" "blocked_unknown")"
+
+  if [ "$bv" != "$ebv" ] || [ "$fv" != "$efv" ] || \
+     [ "$bd" != "$ebd" ] || [ "$fd" != "$efd" ] || \
+     [ "$bu" != "$ebu" ]; then
+    fail "$name: expected bv=$ebv fv=$efv bd=$ebd fd=$efd bu=$ebu, got bv=$bv fv=$fv bd=$bd fd=$fd bu=$bu"
+    return
   fi
+
+  local sub
+  for sub in "$@"; do
+    if ! printf '%s\n' "$out" | grep -qF -- "$sub"; then
+      missing_substr+="$sub "
+    fi
+  done
+  if [ -n "$missing_substr" ]; then
+    fail "$name: offending output missing expected substring(s): ${missing_substr}(got: $out)"
+    return
+  fi
+
+  pass "$name (bv=$bv fv=$fv bd=$bd fd=$fd bu=$bu)"
+}
+
+expect() {
+  # expect <name> <event> <list-content> <ebv> <efv> <ebd> <efd> <ebu> [substr...]
+  local name="$1" event="$2" content="$3" ebv="$4" efv="$5" ebd="$6" efd="$7" ebu="$8"
+  shift 8
+  local out rc
+  out="$(run_classifier "$event" "$content")"
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    fail "$name: classifier exited $rc (output: $out)"
+    return
+  fi
+  assert_five_outputs "$name" "$out" "$ebv" "$efv" "$ebd" "$efd" "$ebu" "$@"
 }
 
 TAB="$(printf '\t')"
 
-echo "=== Classifier unit cases ==="
+echo "=== Classifier unit cases (pull_request) ==="
 
 # --- Renames via --no-renames status lines (D old + A new) ---
 expect "backend->frontend rename (D+A)" "pull_request" \
   "D${TAB}backend/app/x.py
-A${TAB}frontend/x.py" "true" "true"
+A${TAB}frontend/x.py" "true" "true" "true" "true" "false"
 
 expect "frontend->backend rename (D+A)" "pull_request" \
   "D${TAB}frontend/app/page.tsx
-A${TAB}backend/page.py" "true" "true"
+A${TAB}backend/page.py" "true" "true" "true" "true" "false"
 
 expect "same-layer backend rename" "pull_request" \
   "D${TAB}backend/app/x.py
-A${TAB}backend/app/y.py" "true" "false"
+A${TAB}backend/app/y.py" "true" "false" "true" "false" "false"
 
 expect "same-layer frontend rename" "pull_request" \
   "D${TAB}frontend/app/a.tsx
-A${TAB}frontend/app/b.tsx" "false" "true"
+A${TAB}frontend/app/b.tsx" "false" "true" "false" "true" "false"
 
-# --- Renames reported directly as R100 lines (defense in depth) ---
+# --- Renames/copies reported directly as R100/C100 lines (defense in depth) ---
 expect "R100 backend->frontend (both paths)" "pull_request" \
-  "R100${TAB}backend/app/x.py${TAB}frontend/x.py" "true" "true"
+  "R100${TAB}backend/app/x.py${TAB}frontend/x.py" "true" "true" "true" "true" "false"
 
 expect "R100 frontend->backend (both paths)" "pull_request" \
-  "R100${TAB}frontend/app/a.tsx${TAB}backend/a.py" "true" "true"
+  "R100${TAB}frontend/app/a.tsx${TAB}backend/a.py" "true" "true" "true" "true" "false"
 
 expect "R100 same-layer backend" "pull_request" \
-  "R100${TAB}backend/app/x.py${TAB}backend/app/y.py" "true" "false"
+  "R100${TAB}backend/app/x.py${TAB}backend/app/y.py" "true" "false" "true" "false" "false"
+
+expect "C100 backend->frontend copy (both paths)" "pull_request" \
+  "C100${TAB}backend/app/x.py${TAB}frontend/x.py" "true" "true" "true" "true" "false"
 
 # --- Deletions ---
 expect "deleted backend file" "pull_request" \
-  "D${TAB}backend/app/old.py" "true" "false"
+  "D${TAB}backend/app/old.py" "true" "false" "true" "false" "false"
 
 expect "deleted frontend file" "pull_request" \
-  "D${TAB}frontend/app/old.tsx" "false" "true"
+  "D${TAB}frontend/app/old.tsx" "false" "true" "false" "true" "false"
 
 # --- Plain modifies / adds ---
 expect "backend modify" "pull_request" \
-  "M${TAB}backend/app/main.py" "true" "false"
+  "M${TAB}backend/app/main.py" "true" "false" "true" "false" "false"
 
 expect "frontend modify (visual spec)" "pull_request" \
-  "M${TAB}frontend/tests/visual-regression.spec.ts" "false" "true"
+  "M${TAB}frontend/tests/visual-regression.spec.ts" "false" "true" "false" "true" "false"
 
 # --- Docs only ---
-expect "docs-only" "pull_request" \
+expect "docs-only (.md and docs/*)" "pull_request" \
   "M${TAB}docs/testing.md
-M${TAB}README.md" "false" "false"
+M${TAB}README.md" "false" "false" "false" "false" "false"
+
+expect "docs-only (.mdx)" "pull_request" \
+  "A${TAB}guide.mdx" "false" "false" "false" "false" "false"
 
 # --- Unknown paths fail closed ---
 expect "unknown path" "pull_request" \
-  "A${TAB}new-area/file.txt" "true" "true"
+  "A${TAB}new-area/file.txt" "true" "true" "false" "false" "true" "new-area/file.txt"
 
 expect "sentinel unknown (fail-closed marker)" "pull_request" \
-  "__layer1_unknown_path__" "true" "true"
+  "__layer1_unknown_path__" "true" "true" "false" "false" "true" "__layer1_unknown_path__"
 
 # --- Malformed input fails closed ---
 expect "malformed R line (missing new path)" "pull_request" \
-  "R100${TAB}backend/app/x.py" "true" "true"
+  "R100${TAB}backend/app/x.py" "true" "true" "false" "false" "true" "R100" "backend/app/x.py"
 
 expect "unknown status letter" "pull_request" \
-  "Z${TAB}backend/app/x.py" "true" "true"
+  "Z${TAB}backend/app/x.py" "true" "true" "false" "false" "true" "Z" "backend/app/x.py"
 
-# --- Push to main forces both ---
-expect "push with docs-only diff" "push" \
-  "M${TAB}docs/testing.md" "true" "true"
+expect "mixed backend + unknown path blocks deploys" "pull_request" \
+  "M${TAB}backend/app/main.py
+A${TAB}mystery/file.txt" "true" "true" "false" "false" "true" "mystery/file.txt"
 
-expect "push with empty diff" "push" \
-  "" "true" "true"
+echo
+echo "=== Push-to-main D-05 matrix ==="
 
-expect "push with backend-only diff" "push" \
-  "M${TAB}backend/app/main.py" "true" "true"
+expect "push docs-only" "push" \
+  "M${TAB}docs/testing.md
+M${TAB}README.md" "false" "false" "false" "false" "false"
+
+expect "push empty diff" "push" \
+  "" "false" "false" "false" "false" "false"
+
+expect "push backend-only" "push" \
+  "M${TAB}backend/app/main.py" "true" "false" "true" "false" "false"
+
+expect "push frontend-only" "push" \
+  "M${TAB}frontend/app/page.tsx" "false" "true" "false" "true" "false"
+
+expect "push both layers (backend + frontend)" "push" \
+  "M${TAB}backend/app/main.py
+M${TAB}frontend/app/page.tsx" "true" "true" "true" "true" "false"
+
+expect "push CI-only (ci-cd.yml)" "push" \
+  "M${TAB}.github/workflows/ci-cd.yml" "true" "true" "false" "false" "false"
+
+expect "push CI-only (visual-snapshots.yml)" "push" \
+  "M${TAB}.github/workflows/visual-snapshots.yml" "true" "true" "false" "false" "false"
+
+expect "push CI-only (classify-changes.sh)" "push" \
+  "M${TAB}.github/scripts/classify-changes.sh" "true" "true" "false" "false" "false"
+
+expect "push shared plumbing (.gitignore)" "push" \
+  "M${TAB}.gitignore" "true" "true" "false" "false" "false"
+
+expect "push shared plumbing (.github/scripts/* + .gitignore)" "push" \
+  "M${TAB}.github/scripts/check-deps-parity.sh
+M${TAB}.gitignore" "true" "true" "false" "false" "false"
+
+expect "push render.yaml-only" "push" \
+  "M${TAB}render.yaml" "true" "false" "true" "false" "false"
+
+expect "push unknown-path" "push" \
+  "A${TAB}unrecognized/thing.txt" "true" "true" "false" "false" "true" "unrecognized/thing.txt"
+
+expect "push malformed R line" "push" \
+  "R100${TAB}backend/app/x.py" "true" "true" "false" "false" "true" "R100" "backend/app/x.py"
+
+expect "push unknown status letter" "push" \
+  "Z${TAB}frontend/app/page.tsx" "true" "true" "false" "false" "true" "Z" "frontend/app/page.tsx"
+
+echo
+echo "=== Dockerfile & .dockerignore three-operation rows (D / M / A) ==="
+
+expect "D backend/Dockerfile alone (deletion)" "push" \
+  "D${TAB}backend/Dockerfile" "true" "false" "false" "false" "false"
+
+expect "D .dockerignore alone (deletion)" "push" \
+  "D${TAB}.dockerignore" "true" "true" "false" "false" "false"
+
+expect "D backend/Dockerfile + .dockerignore combined (deletion)" "push" \
+  "D${TAB}backend/Dockerfile
+D${TAB}.dockerignore" "true" "true" "false" "false" "false"
+
+expect "M backend/Dockerfile (modification)" "push" \
+  "M${TAB}backend/Dockerfile" "true" "false" "false" "false" "false"
+
+expect "M .dockerignore (modification)" "push" \
+  "M${TAB}.dockerignore" "true" "true" "false" "false" "false"
+
+expect "A backend/Dockerfile (restoration)" "push" \
+  "A${TAB}backend/Dockerfile" "true" "false" "false" "false" "false"
+
+expect "A .dockerignore (restoration)" "push" \
+  "A${TAB}.dockerignore" "true" "true" "false" "false" "false"
+
+expect "A backend/Dockerfile + .dockerignore combined (rollback restore)" "push" \
+  "A${TAB}backend/Dockerfile
+A${TAB}.dockerignore" "true" "true" "false" "false" "false"
+
+echo
+echo "=== GITHUB_OUTPUT contract check ==="
+
+GHOUT="$(mktemp)"
+GHLIST="$(mktemp)"
+printf 'A%sbad-dir/foo.txt\n' "$TAB" > "$GHLIST"
+EVENT_NAME=push GITHUB_OUTPUT="$GHOUT" bash "$CLASSIFIER" "$GHLIST" >/dev/null 2>&1
+GHOUT_CONTENT="$(cat "$GHOUT")"
+rm -f "$GHOUT" "$GHLIST"
+assert_five_outputs "GITHUB_OUTPUT writes all five keys + unknown_paths" "$GHOUT_CONTENT" \
+  "true" "true" "false" "false" "true" "unknown_paths=bad-dir/foo.txt"
 
 echo
 echo "=== Workflow diff-base cases (throwaway git repo) ==="
@@ -160,13 +288,9 @@ diff_list() {
 # Case: diverging PR — only the feature-side backend change counts.
 OUT="$(diff_list "$MERGE_BASE_EXPECTED" "$FEATURE_HEAD")"
 printf '%s\n' "$OUT" > "$TMPREPO/list.txt"
-B="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^backend=//p')"
-F="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^frontend=//p')"
-if [ "$B" = "true" ] && [ "$F" = "false" ]; then
-  pass "diverging PR: merge-base diff classifies backend-only (main-side frontend change excluded)"
-else
-  fail "diverging PR: expected backend=true frontend=false, got backend=$B frontend=$F"
-fi
+CL_OUT="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" 2>&1)"
+assert_five_outputs "diverging PR: merge-base diff classifies backend-only (main-side frontend change excluded)" \
+  "$CL_OUT" "true" "false" "true" "false" "false"
 
 # Case: real rename in git (backend -> frontend) on a branch off merge base.
 git -C "$TMPREPO" checkout -qb rename-branch "$MERGE_BASE_EXPECTED"
@@ -175,13 +299,9 @@ git -C "$TMPREPO" commit -qm "rename backend->frontend"
 RENAME_HEAD="$(git -C "$TMPREPO" rev-parse HEAD)"
 OUT="$(diff_list "$MERGE_BASE_EXPECTED" "$RENAME_HEAD")"
 printf '%s\n' "$OUT" > "$TMPREPO/list.txt"
-B="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^backend=//p')"
-F="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^frontend=//p')"
-if [ "$B" = "true" ] && [ "$F" = "true" ]; then
-  pass "git backend->frontend rename (no-renames D+A) triggers both layers"
-else
-  fail "git backend->frontend rename: expected both true, got backend=$B frontend=$F"
-fi
+CL_OUT="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" 2>&1)"
+assert_five_outputs "git backend->frontend rename (no-renames D+A) triggers both layers" \
+  "$CL_OUT" "true" "true" "true" "true" "false"
 
 # Case: deleted files on a branch.
 git -C "$TMPREPO" checkout -qb delete-branch "$MERGE_BASE_EXPECTED"
@@ -190,17 +310,13 @@ git -C "$TMPREPO" commit -qm "delete both"
 DELETE_HEAD="$(git -C "$TMPREPO" rev-parse HEAD)"
 OUT="$(diff_list "$MERGE_BASE_EXPECTED" "$DELETE_HEAD")"
 printf '%s\n' "$OUT" > "$TMPREPO/list.txt"
-B="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^backend=//p')"
-F="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^frontend=//p')"
-if [ "$B" = "true" ] && [ "$F" = "true" ]; then
-  pass "deleted backend+frontend files trigger both layers"
-else
-  fail "deleted files: expected both true, got backend=$B frontend=$F"
-fi
+CL_OUT="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" 2>&1)"
+assert_five_outputs "deleted backend+frontend files trigger both layers" \
+  "$CL_OUT" "true" "true" "true" "true" "false"
 
 # Case: missing merge base / unrelated histories => workflow must fail closed.
 # Verify the git commands the workflow relies on behave as expected, and
-# that the classifier treats the fail-closed sentinel as both-layers.
+# that the classifier treats the fail-closed sentinel as blocked_unknown=true.
 git -C "$TMPREPO" checkout -q --orphan orphan-branch
 git -C "$TMPREPO" rm -q -rf . >/dev/null 2>&1 || true
 printf 'orphan\n' > "$TMPREPO/orphan.txt"
@@ -213,13 +329,9 @@ else
   pass "unrelated histories: git merge-base fails (workflow fail-closed path taken)"
 fi
 printf '__layer1_unknown_path__\n' > "$TMPREPO/list.txt"
-B="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^backend=//p')"
-F="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" | sed -n 's/^frontend=//p')"
-if [ "$B" = "true" ] && [ "$F" = "true" ]; then
-  pass "missing merge-base sentinel classifies both layers (fail closed)"
-else
-  fail "missing merge-base sentinel: expected both true, got backend=$B frontend=$F"
-fi
+CL_OUT="$(EVENT_NAME=pull_request bash "$CLASSIFIER" "$TMPREPO/list.txt" 2>&1)"
+assert_five_outputs "missing merge-base sentinel classifies both validate, deploy neither, blocked_unknown=true" \
+  "$CL_OUT" "true" "true" "false" "false" "true" "__layer1_unknown_path__"
 
 # Missing commit check mirrors `git cat-file -e` used by the workflow.
 if git -C "$TMPREPO" cat-file -e "0000000000000000000000000000000000000000^{commit}" 2>/dev/null; then
