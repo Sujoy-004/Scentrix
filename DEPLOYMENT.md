@@ -66,12 +66,18 @@ Nothing else to do. The API creates its own tables (`users`,
 2. **New → Blueprint** → connect GitHub → pick `Sujoy-004/Scentrix` → branch
    `main` (matches `render.yaml`).
    Render reads [`render.yaml`](render.yaml) from the repo root, which sets:
-   runtime `docker`, `dockerfilePath: ./backend/Dockerfile`, build context
-   the repo root, `plan: free`, `region: frankfurt`, health check `/health`.
+   native `runtime: python`, `rootDir: backend`,
+   `buildCommand: pip install -r requirements.txt`,
+   `startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`,
+   `PYTHON_VERSION: "3.11.18"`, `autoDeployTrigger: "off"`, `plan: free`,
+   `region: frankfurt`, health check `/health`.
+   *(Blueprint Auto Sync is disabled in the Render dashboard; semantic
+   `render.yaml` edits require explicit service reconciliation rather than
+   relying on the Deploy Hook alone.)*
 3. Render prompts for **`DATABASE_URL`** — paste the Neon string from step 1.
    It is stored encrypted and never enters the repository.
-4. Click **Apply**. The first build takes a few minutes (it compiles the
-   wheels for numpy and psycopg2).
+4. Click **Apply**. The first build installs `backend/requirements.txt`
+   (runtime dependencies only; no ML training stack).
 5. Check `https://scentrix-api.onrender.com/health`:
    ```json
    {"status":"success","data":{"status":"ok","database":"postgresql",
@@ -79,45 +85,50 @@ Nothing else to do. The API creates its own tables (`users`,
    ```
 
 <details>
-<summary>Prefer the dashboard over a Blueprint?</summary>
+<summary>Prefer creating the Web Service manually in the dashboard?</summary>
 
 **New → Web Service** → pick the repo → branch `main` →
-*Language* **Docker** → *Dockerfile Path* `backend/Dockerfile` → *Region*
-**Frankfurt** → compute plan **Free** → *Health Check Path* `/health` →
-add env var `DATABASE_URL` (Neon) and `ALLOWED_ORIGINS`.
+*Language* **Python 3** → *Root Directory* `backend` →
+*Build Command* `pip install -r requirements.txt` →
+*Start Command* `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` →
+*Region* **Frankfurt** → compute plan **Free** → *Health Check Path* `/health` →
+*Auto-Deploy* **Off** → add env vars `DATABASE_URL` (Neon), `ALLOWED_ORIGINS`,
+and `PYTHON_VERSION=3.11.18`.
 
-The build context is the repository root; the root `.dockerignore` keeps the
-venv, `node_modules` and the training artifacts out of the image.
+*(Historical note: prior to Phase 2/3 native-Python conversion, Render built
+`backend/Dockerfile` from the repo root with root `.dockerignore`. That Docker
+path is retired in Phase 3.)*
 </details>
 
 ## 3. Cloudflare Workers — the frontend
 
-### Option A: deploy from the CLI (repeatable)
+Cloudflare Workers **hosts** the live frontend
+(`https://scentrix.iamsujoy004.workers.dev`), built with OpenNext (`@opennextjs/cloudflare`)
+and Wrangler. **GitHub Actions is the sole production deployment controller** —
+`.github/workflows/ci-cd.yml` (`deploy-frontend` job) deploys the exact
+validated Workers bundle built for `github.sha`. Repository-connected Cloudflare Git auto-deploy is **not**
+used and is unsupported; all production deploys route through the gated
+CI/CD workflow below.
+
+### Local Worker testing & emergency manual CLI deploy
+
+```bash
+cd frontend
+npm ci
+export NEXT_PUBLIC_API_URL="https://scentrix-api.onrender.com"
+npx opennextjs-cloudflare build
+npx wrangler dev --port 8790 --local   # local Worker verification
+```
+
+Only for emergency manual recovery (never as the normal release route):
 
 ```bash
 cd frontend
 npm ci
 export NEXT_PUBLIC_API_URL="https://scentrix-api.onrender.com"
 npx wrangler login
-npm run deploy
+npm run deploy   # opennextjs-cloudflare build && opennextjs-cloudflare deploy
 ```
-
-`npm run deploy` runs `opennextjs-cloudflare build && opennextjs-cloudflare deploy`.
-
-### Option B: connect the GitHub repo (auto-deploy)
-
-In the Cloudflare dashboard: **Workers & Pages → Create → Import from GitHub**.
-
-| Setting | Value |
-|---|---|
-| Root directory | `frontend` |
-| Build command | `npx opennextjs-cloudflare build` |
-| Deploy command | `npx opennextjs-cloudflare deploy` |
-| Build variable | `NEXT_PUBLIC_API_URL` = the Render URL |
-| Node version | `22` (Next.js 16 needs Node ≥ 20.9) |
-
-`NEXT_PUBLIC_API_URL` is a **build** variable, not a runtime one. Changing it
-requires a rebuild.
 
 #### The Next.js version is pinned on purpose
 
@@ -179,32 +190,45 @@ removing it broke nothing.
 
 Every change reaches production through one path:
 
-1. **Pull request → `main`**: validation only, never a deploy. Backend job
-   (Python 3.11, `pip install -e ".[dev]"` — the dev extra declares
-   `httpx2`, which `starlette.testclient` requires — Ruff on `app/`, pytest
-   against an isolated SQLite file in the runner temp, Docker build smoke
-   with the repo-root context Render uses) and frontend job (Node 22,
-   `npm ci`, ESLint without `--fix`, `tsc --noEmit`, `next build`, OpenNext
-   build with artifact checks and a no-`localhost:8000` bundle grep).
-   Playwright e2e (Chromium only, advisory) runs against an **isolated
-   local backend** — Playwright starts FastAPI on `127.0.0.1:8001` with a
-   throwaway SQLite database (`E2E_API_URL` / `E2E_DATABASE_URL` in the
-   workflow; see `frontend/playwright.config.ts`) — so `route.fetch()` in
+1. **Pull request → `main`**: validation only, never a deploy.
+   `.github/scripts/classify-changes.sh` runs first in `changes` and skips
+   untouched layers (docs-only skips both; unknown/malformed paths fail closed
+   in `changes` and block the run). Backend job runs Python `3.11.18`,
+   `pip install -e ".[dev]"` (the dev extra declares `httpx2`, which
+   `starlette.testclient` requires), `.github/scripts/check-deps-parity.sh`
+   (runtime dependency + Python-pin parity), Ruff on `app/`, and pytest
+   against an isolated SQLite file in the runner temp. Frontend job runs
+   Node 22, `npm ci`, ESLint without `--fix`, `tsc --noEmit`, `next build`,
+   OpenNext build with artifact checks, and a no-`localhost:8000` bundle grep.
+   Playwright functional e2e (Chromium only, blocking on PRs when backend or
+   frontend changed) runs against an **isolated local backend** — Playwright
+   starts FastAPI on `127.0.0.1:8001` with a throwaway SQLite database
+   (`E2E_API_URL` / `E2E_DATABASE_URL` in the workflow; see
+   `frontend/playwright.config.ts`) — so `route.fetch()` in
    `phase-e-verification.spec.ts` can never mutate production data, and no
-   PR test traffic reaches the live API. Mypy runs advisory (19
-   pre-existing `StandardResponse` return-type errors, baseline debt).
-2. **Push to `main`**: the same validation re-runs. Only if every required
-   job succeeds: **backend first, completion-gated** — the workflow posts
-   to the Render Deploy Hook with `&ref=<full SHA>`, then polls the Render
-   API until that exact deployment is **`live`** and its **`commit.id`**
-   equals the validated SHA (a freshness check first aborts the run if
-   `main` already moved past this SHA). Only then **frontend** — OpenNext
-   build + deploy to the `scentrix` Worker — then a **post-deploy smoke**
-   check (bounded retries for cold start): `/health` must return 200 with
-   `database_ready: true`, the frontend must answer 200, and a CORS
-   preflight from the Workers origin must echo that origin. The frontend
-   job `needs` the backend completion gate: a queued, building, failed,
-   or SHA-unverified backend can never release the frontend.
+   PR test traffic reaches the live API. Mypy runs advisory (pre-existing
+   `StandardResponse` return-type errors, baseline debt).
+2. **Push to `main`**: `.github/scripts/classify-changes.sh` emits four
+   layer outputs (`backend_validate`, `frontend_validate`, `backend_deploy`,
+   `frontend_deploy`) plus `blocked_unknown`. Docs-only, CI-only, and
+   Docker-retirement paths never deploy; unknown/malformed paths fail
+   `changes` before any deploy job starts. Validation runs only for affected
+   layers, and deployments pause at the **`Production` GitHub Environment**
+   human approval gate (`branch_policy` + `required_reviewers` — a required
+   reviewer must approve before deploy jobs execute; ruleset bypass for direct
+   pushes does not bypass Production approval). Once approved:
+   - **Backend-only**: `deploy-backend` triggers the Render Deploy Hook with
+     `&ref=<full SHA>`, polls the Render API until that exact deployment is
+     **`live`** and its **`commit.id`** equals the validated SHA (a freshness
+     check first aborts if `main` moved past this SHA), then `smoke` runs.
+   - **Frontend-only**: `deploy-backend` is skipped and `deploy-frontend`
+     deploys the validated exact-SHA OpenNext bundle to the `scentrix`
+     Cloudflare Worker, then `smoke` runs.
+   - **Both layers**: `deploy-backend` runs to exact-SHA `live` first, then
+     `deploy-frontend`, then `smoke` (`/health` returns 200 with
+     `database_ready: true`, frontend returns 200, and CORS preflight echoes
+     the Workers origin). A failed backend validation or backend deploy
+     always blocks `deploy-frontend`.
 3. **Concurrency**: PR runs cancel superseded runs of the same PR only;
    different PRs never cancel each other. Push/deploy runs share one
    `production` group with `cancel-in-progress: false`, so an active
@@ -251,10 +275,12 @@ Required GitHub Actions configuration (names only; values never in the repo):
 | `CLOUDFLARE_ACCOUNT_ID` | secret | frontend deploy | Cloudflare account ID from the dashboard |
 
 If a value is missing, the corresponding deploy job fails with an explicit
-error before any trigger; validation jobs are unaffected. Deploy jobs run
-in the existing `Production` GitHub Environment (no protection rules
-today, so no approval gate is silently introduced). `keep-warm.yml` (the
-16-minute `/health` ping) is unchanged and independent.
+error before any trigger; validation jobs are unaffected. Deploy jobs target
+the existing `Production` GitHub Environment, which enforces
+**`branch_policy` (protected branches only) and `required_reviewers`** — a
+human reviewer must approve pending `Production` deployments before Render or
+Cloudflare deploys run. `keep-warm.yml` (the 16-minute `/health` ping) is
+unchanged and independent.
 
 **Partial release (backend live, frontend failed).** The new backend is
 live while production still serves the previous frontend build. This is
@@ -374,9 +400,9 @@ npx opennextjs-cloudflare build
 npx wrangler dev --port 8787 --local
 ```
 
-The container image can be checked without Docker by simulating it: a clean
-virtualenv with only `backend/requirements.txt` installed, only `backend/app/`
-present, and `PORT=10000` exported the way Render sets it.
+The native Render runtime environment can be verified locally without Render
+using a clean Python `3.11.18` virtualenv with only `backend/requirements.txt`
+installed from `backend/` (`PORT=10000 python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
 
 ---
 
@@ -391,4 +417,4 @@ present, and `PORT=10000` exported the way Render sets it.
 | Quiz returns 404 "Quiz session not found" | session expired (30 min) or the database is down | start a new quiz; check `database_ready` |
 | Workers returns 404 on a dynamic route | the route was not prerendered | `/families/[family]` and `/fragrances/[id]` are server-rendered, not static |
 | Build fails with `Cannot find name 'used'` | a stale `.next/dev` directory | `npm run build` clears it automatically |
-| Render build fails on `COPY backend/...` | the build context is not the repo root | set *Dockerfile Path* to `backend/Dockerfile` and keep the context at the repo root |
+| Render build fails on dependency or Python version mismatch | `backend/requirements.txt` or `render.yaml` `PYTHON_VERSION` drifted | run `bash .github/scripts/check-deps-parity.sh` locally and keep `requirements.txt` + `pyproject.toml` runtime deps + `3.11.18` pins aligned |

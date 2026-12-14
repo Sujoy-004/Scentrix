@@ -5,7 +5,7 @@ The live stack costs **$0/month** on free tiers (no credit card):
 | Piece | Host | URL |
 |---|---|---|
 | Frontend | Cloudflare Workers (OpenNext) | <https://scentrix.iamsujoy004.workers.dev> |
-| API | Render Free (Docker, Frankfurt) | <https://scentrix-api.onrender.com> (`/health`, `/docs`) |
+| API | Render Free (Python 3.11.18, Frankfurt) | <https://scentrix-api.onrender.com> (`/health`, `/docs`) |
 | Database | Neon Postgres (pooled) | connection string lives in Render env vars only |
 
 ## Order matters
@@ -18,7 +18,7 @@ Create a project (region near Render, e.g. Frankfurt), enable **connection pooli
 
 ## 2. Render (API)
 
-Apply the Blueprint (`render.yaml` at the repo root, branch `main`): Docker runtime, `dockerfilePath: ./backend/Dockerfile`, free plan, Frankfurt, health check `/health`. Render prompts for `DATABASE_URL`; `ALLOWED_ORIGINS` is preset to localhost + the Workers URL. First build takes a few minutes.
+Apply the Blueprint (`render.yaml` at the repo root, branch `main`): native `python` runtime, `rootDir: backend`, build command `pip install -r requirements.txt`, `PYTHON_VERSION: "3.11.18"`, `autoDeployTrigger: "off"`, free plan, Frankfurt, health check `/health`. Render prompts for `DATABASE_URL`; `ALLOWED_ORIGINS` is preset to localhost + the Workers URL. First build takes a few minutes.
 
 ## 3. Cloudflare Workers (frontend)
 
@@ -29,13 +29,13 @@ export NEXT_PUBLIC_API_URL="https://scentrix-api.onrender.com"
 npm run deploy   # opennextjs-cloudflare build && deploy
 ```
 
-Or connect the GitHub repo in the dashboard (root directory `frontend`, build `npx opennextjs-cloudflare build`, deploy `npx opennextjs-cloudflare deploy`, build variable `NEXT_PUBLIC_API_URL`).
+Cloudflare Workers hosts the frontend (<https://scentrix.iamsujoy004.workers.dev>), and GitHub Actions (`.github/workflows/ci-cd.yml`) is the sole deployment authority; manual `npm run deploy` above is only for local or break-glass CLI builds.
 
 After the first deploy, add the worker origin (and any custom domain) to Render's `ALLOWED_ORIGINS` — **until then the API is unreachable from a browser**.
 
 ## Gated CI/CD pipeline
 
-`.github/workflows/ci-cd.yml` is the only path to production: PRs validate only and never deploy (Playwright e2e runs against an isolated local backend on `localhost:8001` with throwaway SQLite — never the production API); a push to `main` re-runs validation and, only if the backend job (pytest + Ruff on `app/` + Docker build) and frontend job (ESLint, `tsc`, `next build`, OpenNext build) succeed, deploys **backend first** (Render Deploy Hook, exact `ref=<SHA>`; Render auto-deploy is `off` in `render.yaml`) and **waits until that exact deploy is `live` with `commit.id` == the validated SHA** (HTTP 200 → `deploy.id`; HTTP 202 → discovered via List Deploys, never re-triggered; polling via `GET /v1/services/{id}/deploys/{id}`), and only then deploys the frontend (Cloudflare Worker `scentrix`) and smoke-checks `/health`, the frontend, and CORS. Secrets: `RENDER_DEPLOY_HOOK_URL`, `RENDER_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; non-sensitive variable: `RENDER_SERVICE_ID` (`srv-…`). Full details, failure handling, partial-release recovery, and rollback: [DEPLOYMENT.md](../DEPLOYMENT.md#gated-cicd-pipeline-github-actions).
+`.github/workflows/ci-cd.yml` is the only path to production: PRs validate only and never deploy (Playwright e2e runs against an isolated local backend on `localhost:8001` with throwaway SQLite — never the production API). A path classifier (`.github/scripts/classify-changes.sh`) emits four validate/deploy outputs plus `blocked_unknown` (`backend_validate`, `frontend_validate`, `backend_deploy`, `frontend_deploy`, `blocked_unknown`): docs-only, CI-only, and Docker-file changes never deploy, and frontend-only changes still deploy the frontend even when `deploy-backend` is skipped. On a push to `main`, the flagged validation jobs run — backend (pytest + Ruff on `app/` + dependency/Python-pin parity check) and/or frontend (ESLint, `tsc`, `next build`, OpenNext build) — and deployments are gated by `Production` environment protection rules (`branch_policy` + `required_reviewers`) for human approval. When both layers deploy, **backend deploys first** (Render Deploy Hook, exact `ref=<SHA>`; Render auto-deploy is `off` in `render.yaml`) and **waits until that exact deploy is `live` with `commit.id` == the validated SHA** (HTTP 200 → `deploy.id`; HTTP 202 → discovered via List Deploys, never re-triggered; polling via `GET /v1/services/{id}/deploys/{id}`), and only then deploys the frontend (Cloudflare Worker `scentrix`) and smoke-checks `/health`, the frontend, and CORS. Secrets: `RENDER_DEPLOY_HOOK_URL`, `RENDER_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; non-sensitive variable: `RENDER_SERVICE_ID` (`srv-…`). Full details, failure handling, partial-release recovery, and rollback: [DEPLOYMENT.md](../DEPLOYMENT.md#gated-cicd-pipeline-github-actions).
 
 > **Version pins are deliberate:** `next` 16.3.8 + `@opennextjs/cloudflare` 1.20.9 in `frontend/package.json`. Newer Next/OpenNext combinations broke the adapter (`preview-props.json` manifest / vulnerable `@node-minify/core`). Do not bump blindly; test the worker locally first (`npx opennextjs-cloudflare build && npx wrangler dev --port 8790 --local`).
 

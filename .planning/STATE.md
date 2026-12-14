@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 current_phase: 3
 current_phase_name: Simplify remaining CI/CD workflow
 status: paused_at_checkpoint
-stopped_at: Plan 03-01 implemented and locally validated on feat/phase-3-03-01-classifier; awaiting owner Review Checkpoint before integration and 03-02
-last_updated: "2026-12-14T17:25:00Z"
+stopped_at: 03-01 integrated to main (8a25a2b, CI run 49349361781 green, deploys skipped); 03-02 Tasks 1-4 complete; paused before Task 5 Docker deletion pending owner checkpoint
+last_updated: "2026-12-14T17:42:00Z"
 last_activity: 2026-12-14
-last_activity_desc: Plan 03-01 executed & locally verified (52 classifier tests, 14 parity tests, YAML OK, ci-cd.yml 485 lines); paused at Review Checkpoint before 03-02
+last_activity_desc: 03-01 pushed to main (8a25a2b, run 49349361781 PASS); 03-02 Tasks 1-4 executed (docs, audit, sweep, rollback); Task 5 Docker retirement held at owner checkpoint
 state_head: c688dcfabe7834925eed01df0fddd72a57e25fc7
 progress:
   total_phases: 4
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-13)
 
 **Core value:** A first-time visitor can go from zero knowledge to credible, explained fragrance recommendations in under a minute â€” no account, no card, no blank screen.
-**Current focus:** Phase 3 - Simplify remaining CI/CD workflow (`03-01` executed and locally verified on `feat/phase-3-03-01-classifier` off `origin/main` `c688dcf`; paused at Review Checkpoint before integration and `03-02` Docker retirement).
+**Current focus:** Phase 3 - Simplify remaining CI/CD workflow (`03-01` integrated to `main` at `8a25a2b`, run `49349361781` green with deploys skipped; `03-02` Tasks 1–4 complete locally; **mandatory stop before Task 5 Docker retirement** awaiting explicit owner checkpoint authorization).
 
 ## Current Position
 
-Phase: 3 of 4 (Simplify remaining CI/CD workflow) — 03-01 locally validated; Review Checkpoint open
-Plan: 1/2 executed (03-01 complete locally; 03-02 gated on owner integration authorization; Docker files untouched)
-Status: Awaiting owner Review Checkpoint (diff, test results, and deployment truth table) before authorizing integration or starting 03-02
-Last activity: 2026-12-14 — Plan 03-01 executed & locally validated (classifier 52/52, parity/pin 14/14 + live check OK, YAML parse OK, ci-cd.yml 508->485 lines)
+Phase: 3 of 4 (Simplify remaining CI/CD workflow) — 03-01 live on main; 03-02 Tasks 1–4 complete; Task 5 gated
+Plan: 1/2 integrated (`03-01` on `main` `8a25a2b`), `03-02` paused before Task 5 (`backend/Dockerfile` and `.dockerignore` NOT deleted)
+Status: Awaiting owner confirmation of Render dashboard state (Auto Sync disabled, runtime Python 3.11.18) and explicit GO for Task 5 Docker retirement commit
+Last activity: 2026-12-14 — Integrated `03-01` (`8a25a2b`, run `49349361781` PASS); executed `03-02` Tasks 1–4 (`DEPLOYMENT.md`, `docs/deployment.md`, `docs/testing.md`, `frontend/README.md`, audit, sweep, rollback runbook)
 
 Progress: [█████░░░░░] 50%
 

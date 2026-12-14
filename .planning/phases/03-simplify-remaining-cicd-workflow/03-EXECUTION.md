@@ -1,8 +1,16 @@
 # Phase 03 Execution Record — Simplify remaining CI/CD workflow
 
-**Base reconciled against:** `origin/main` `c688dcfabe7834925eed01df0fddd72a57e25fc7`  
+## Owner Integration Authorization (Plan 03-01 -> Plan 03-02 Gate)
+- **Authorized by:** Owner (`Sujoy-004`), 2026-12-14 — explicit written authorization: *"I am authorizing direct integration of Phase 03-01 into `main`. ... Once 03-01 is successfully integrated and verified, proceed with: DEPLOYMENT.md correction, Render dashboard configuration audit and reconciliation record, Repository-wide Docker reference sweep, Complete rollback documentation. ... Do NOT execute 03-02 Task 5. Do not delete `backend/Dockerfile` or `.dockerignore`, create a retirement commit, or push those deletions."*
+- **Direct integration verified on `main`:**
+  - Pushed commits `bf821b4` + `8a25a2b` (`c688dcf..8a25a2b`) directly to `origin/main` (via existing ruleset `29354257` admin bypass; no PR, no `--force`, no ruleset or Production environment edits).
+  - GitHub Actions run [`49349361781`](https://github.com/Sujoy-004/Scentrix/actions/runs/49349361781) (`head_sha=8a25a2b0f837fe47e0e0757f383c1188db1ddd75`): `Classify changed paths` (`151866021628`) **success** (`backend_validate=true`, `frontend_validate=true`, `backend_deploy=false`, `frontend_deploy=false`, `blocked_unknown=false`), `Backend (pytest + Ruff)` (`151866376104`) **success** (parity + pin check OK, Ruff OK, pytest OK), `Frontend (lint + type-check + OpenNext build)` (`151866376206`) **success**, `Frontend e2e` **skipped**, `Deploy backend` **skipped**, `Deploy frontend` **skipped**, `Post-deploy verification` **skipped**; `pending_deployments` = `[]` (no Render or Cloudflare deployment occurred).
+
+---
+
+**Base reconciled against:** `origin/main` `c688dcfabe7834925eed01df0fddd72a57e25fc7` (integrated to `8a25a2b0f837fe47e0e0757f383c1188db1ddd75`)  
 **Execution branch:** `feat/phase-3-03-01-classifier` (clean branch off `origin/main`; supersedes draft branch `feat/phase-3-cicd-simplification`)  
-**Merge / deploy authorization:** `merge_to_main=false`, `production_deploy=false` (`.planning/config.json`) — Plan `03-01` executes and validates locally on branch without merging or deploying; `03-02` remains gated on explicit owner integration authorization.  
+**Merge / deploy authorization:** `03-01` integrated to `main` (`8a25a2b`) under explicit owner authorization; `03-02` Tasks 1–4 executed; **Task 5 (Docker file deletion) PAUSED pending second explicit owner checkpoint**.  
 **D-20 operational record:** Run `49254048299` (push to `main` `2026-12-14T09:25:46Z`, `head_sha=c688dcfabe7834925eed01df0fddd72a57e25fc7`) verified live via `gh api`: `status=completed`, `conclusion=cancelled` (owner cancellation authorization granted 2026-12-14; closed, no pending action).
 
 ---
@@ -128,5 +136,89 @@
 - False `visual-regression job` comments / `--update-snapshots` / `docker` or `buildx` references in `ci-cd.yml`: **0 hits**
 - Docker files (`backend/Dockerfile`, root `.dockerignore`): **Untouched and present** (deferred to `03-02` after owner checkpoint)
 - Wall-clock post-change run: **None yet** (evidence-only per D-13; no push/merge/deploy performed in `03-01`).
+- **Live post-integration CI run (`49349361781` on `main` `8a25a2b`):** `Classify changed paths` 25s (`success`), `Backend (pytest + Ruff)` 35s (`success`), `Frontend (lint + type-check + OpenNext build)` 90s (`success`), `e2e` / `deploy-backend` / `deploy-frontend` / `smoke` all `skipped`; `pending_deployments` = `[]`.
+
+---
+
+## Plan 03-02 — Tasks 1–4 Execution Record (Paused Before Task 5 Docker Retirement)
+
+### Task 1: `DEPLOYMENT.md` Single-Authority Rewrite (D-17)
+- **Cloudflare Workers role preserved:** `DEPLOYMENT.md` states Cloudflare Workers **hosts** the live frontend (`https://scentrix.iamsujoy004.workers.dev`, OpenNext/Wrangler, `next` `16.3.8` + `@opennextjs/cloudflare` `1.20.9`, `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`).
+- **Git-integration route removed:** Deleted `Option B: connect the GitHub repo (auto-deploy)` (`Workers & Pages -> Import from GitHub`). Stated plainly that **GitHub Actions (`.github/workflows/ci-cd.yml`) is the sole production deployment controller** (manual `npm run deploy` retained only as emergency recovery).
+- **Render section aligned:** Rewritten to native Python `3.11.18` (`rootDir: backend`, `pip install -r requirements.txt`, `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`, `autoDeployTrigger: "off"`). Stale Docker instructions removed from live setup and troubleshooting (`COPY backend/...` row replaced by dependency/Python-pin parity guidance); historical Docker context marked retired in Phase 3.
+- **`Production` environment gate corrected:** Replaced the stale `"no protection rules today"` text with the live-verified `Production` environment protection rules (`branch_policy` + `required_reviewers` human approval gate), and documented the four-output classifier (`backend_validate`, `frontend_validate`, `backend_deploy`, `frontend_deploy`, `blocked_unknown`).
+- **Grep verification:** `Select-String -Path DEPLOYMENT.md -Pattern "option b|Import from GitHub|no protection rules"` -> **0 hits**.
+
+### Task 2: `render.yaml` vs. Render Dashboard Configuration Audit (D-06)
+*Note on live dashboard access: Local `RENDER_API_KEY` was intentionally removed across all Windows scopes at Phase 2 closeout (`02-EXECUTION.md:724`), and no Render API key is present in this session. The "Last Verified Dashboard/API Value" column cites the verified Phase 2 Addendum 11 read-back (`02-EXECUTION.md:494-528`, service `srv-dbc4149srm7s739jc660`, Blueprint `exs-dbc40pjbc2fs73b7eg4g`, live deploy `dep-dcfpl5utlv9c73ed0qvg`); **owner live confirmation of Blueprint Auto Sync = Disabled and Runtime = Python 3.11.18 is required at the Task 5 checkpoint before deleting Docker files.***
+
+| Setting | Repo `render.yaml` Value | Last Verified Render API / Dashboard Value (`02-EXECUTION.md:506-524`) | Verdict |
+|---|---|---|---|
+| Service ID / Name | `scentrix-api` | `srv-dbc4149srm7s739jc660` (`scentrix-api`) | Match |
+| Blueprint ID / Auto Sync | Blueprint `render.yaml` (comment notes Auto Sync off) | `exs-dbc40pjbc2fs73b7eg4g`, `branch=main`, `autoSync=False` | Match (owner re-confirm at checkpoint) |
+| Runtime | `runtime: python` | `runtime=python` | Match (owner re-confirm at checkpoint) |
+| Root Directory | `rootDir: backend` | `rootDir=backend` | Match |
+| Build Command | `pip install -r requirements.txt` | `buildCommand="pip install -r requirements.txt"` | Match |
+| Start Command | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` | `startCommand="python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT"` | Match |
+| Branch | `branch: main` | `branch=main` | Match |
+| Health Check Path | `healthCheckPath: /health` | `health=/health` | Match |
+| Auto-Deploy Trigger | `autoDeployTrigger: "off"` | `autoDeploy=no`, `autoDeployTrigger=off` | Match |
+| `PYTHON_VERSION` | `"3.11.18"` | Single-var PUT `"3.11.18"` (`02-EXECUTION.md:517`) | Match |
+| `render.yaml` repo diff | **Byte-unchanged** (`0` lines modified) | — | **Verified, no config drift** (comment at line 15 left untouched intentionally because `render.yaml` classifies as `backend_deploy=true` per D-06) |
+
+### Task 3: Repository-Wide Pre-Retirement Docker Reference Sweep
+Command: `git grep -n -i -E "Dockerfile|docker build|docker push|\.dockerignore|docker context|buildx" -- ':!.planning' ':!frontend/node_modules'`
+
+| File & Hit | Disposition | Action Taken |
+|---|---|---|
+| `DEPLOYMENT.md:69,85,89,185,394` | `(a)` Dead live-setup / CI / troubleshooting Docker references | Updated in Task 1 to native Python `3.11.18`; single remaining mention at line 99 is an explicit `(b)` historical note (`retired in Phase 3`). |
+| `docs/deployment.md:8,21,38` | `(a)` Dead Docker runtime & CI Docker-build references (+ line 32 Cloudflare Git route) | Updated in Task 3 docs commit to native Python `3.11.18`, four-output classifier, `Production` approval gate, and single-authority GitHub Actions. |
+| `docs/testing.md:44,48` | `(a)` Dead CI Docker Buildx smoke + false `visual-regression` job + push-forcing prose | Updated in Task 3 docs commit to truthful `03-01` CI behavior and 18-baseline D-01 gate. |
+| `frontend/README.md:53` | `(a)` Dead live reference (`the backend image is backend/Dockerfile`) | Updated in Task 3 docs commit to native Python `3.11.18` + `backend/Dockerfile` retired in Phase 3. |
+| `.github/scripts/classify-changes.sh:26-27,57-62` | `(b)` Intentional D-08 classifier rule | **Kept** — classifies `backend/Dockerfile` and `.dockerignore` (`D`/`M`/`A`) as validate-only, deploy-neither so retirement and rollback cannot deploy. |
+| `.github/scripts/test-classify-changes.sh:9,212-238` | `(b)` Intentional D-08 regression tests | **Kept** — tests deletion, modification, and rollback restoration (`52/52` pass). |
+| `render.yaml:15` | `(b)` Pre-closeout header prose (`retiring the Dockerfile happen only after Phase 2`) | **Kept byte-unchanged** per D-06 (`render.yaml` expected unchanged; editing it triggers `backend_deploy=true`). |
+| `backend/Dockerfile:4` & `.dockerignore` | Retirement targets (`46` + `55` lines) | **Untouched** — held for Task 5 pending explicit owner checkpoint authorization. |
+| **Open `(c)` LIVE Docker deploy paths** | — | **0 remaining** after Task 1 & Task 3 docs updates. |
+
+### Task 4: Complete Rollback Runbook & Phase 2 GO Citation (D-18)
+
+#### Quoted Phase 2 GO Evidence (for Task 5 Retirement Commit Message)
+- From `.planning/phases/02-verify-actual-production-deployment/02-VERIFICATION.md:108`:
+  > *"Production `scentrix-api` (`srv-dbc4149srm7s739jc660`, `dep-dcfpl5utlv9c73ed0qvg`) and Cloudflare Worker `scentrix` (`bca20d0c-ece2-4107-a05b-01af82c81cc4`) are verified healthy and functionally equivalent at `main` SHA `e4201c7852ab8832f367d1c9f02b6e1a8bf4f6b1` under native Python `3.11.18`, with a strict owner-confirmed **GO** routing `backend/Dockerfile` and `.dockerignore` retirement to Phase 3 separate-commit scope."*
+- From `.planning/phases/02-verify-actual-production-deployment/02-EXECUTION.md:720-722`:
+  > *"Decision: GO — Confirmed by owner (`2026-12-14T09:12:33Z`) ... Canonical Runtime: Native Python `3.11.18` on Render (`srv-dbc4149srm7s739jc660`, `dep-dcfpl5utlv9c73ed0qvg`) ... Retirement of `backend/Dockerfile` and root `.dockerignore` is authorized strictly as a separate Phase 3 commit."*
+
+#### Exact Rollback Procedure (If Docker Ever Needs to Be Restored)
+1. **Restore the two deleted files in Git** (either revert the retirement commit or restore from its parent `<retirement-parent-sha>`):
+   ```bash
+   # Option A: revert the single retirement commit
+   git revert <retirement-commit-sha>
+
+   # Option B: restore directly from the retirement commit's parent
+   git checkout <retirement-parent-sha> -- backend/Dockerfile .dockerignore
+   git commit -m "revert: restore backend/Dockerfile and .dockerignore"
+   ```
+2. **Deploy-safety proof for the restore commit (D-08):**
+   - In Git, the restored files arrive as `A\tbackend/Dockerfile` and `A\t.dockerignore`.
+   - `.github/scripts/classify-changes.sh` classifies `A\tbackend/Dockerfile` + `A\t.dockerignore` as `backend_validate=true`, `frontend_validate=true`, `backend_deploy=false`, `frontend_deploy=false`, `blocked_unknown=false` (verified in `test-classify-changes.sh` line 236: `PASS: A backend/Dockerfile + .dockerignore combined (rollback restore)`).
+   - Therefore, pushing the restore commit validates without triggering a premature production deploy. *(Stop rule: if a restore test ever showed `backend_deploy=true` or `frontend_deploy=true`, treat it as a classifier bug and halt before pushing.)*
+3. **Flip Render service runtime back to Docker (only if reverting production runtime):**
+   - Render Dashboard -> `scentrix-api` (`srv-dbc4149srm7s739jc660`) -> **Settings**:
+     - *Language / Runtime*: `Docker`
+     - *Root Directory*: `` (repo root, not `backend`)
+     - *Dockerfile Path*: `./backend/Dockerfile`
+     - *Docker Build Context Directory*: `./`
+     - *Health Check Path*: `/health`
+     - *Auto-Deploy*: `Off`
+   - Also update `render.yaml` (`runtime: docker`, `dockerfilePath: ./backend/Dockerfile`, `dockerContext: .`) if reverting permanently, and trigger a verified deploy.
+
+#### Exact Two-File Deletion Preview (NOT Executed — Pending Owner Checkpoint)
+- Files targeted for Task 5's separate retirement commit:
+  1. `D\tbackend/Dockerfile` (`46` lines deleted)
+  2. `D\t.dockerignore` (`55` lines deleted)
+- Total: `2` files, `101` deletions, `0` insertions (`backend/.dockerignore` does not exist).
+- Both files remain present and unmodified on disk (`Test-Path backend/Dockerfile == True`, `Test-Path .dockerignore == True`).
+
 
 
