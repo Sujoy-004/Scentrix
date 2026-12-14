@@ -112,7 +112,7 @@ validated Workers bundle built for `github.sha`. Repository-connected Cloudflare
 used and is unsupported; all production deploys route through the gated
 CI/CD workflow below.
 
-### Local Worker testing & emergency manual CLI deploy
+### Local Worker testing (Wrangler)
 
 ```bash
 cd frontend
@@ -122,15 +122,9 @@ npx opennextjs-cloudflare build
 npx wrangler dev --port 8790 --local   # local Worker verification
 ```
 
-Only for emergency manual recovery (never as the normal release route):
-
-```bash
-cd frontend
-npm ci
-export NEXT_PUBLIC_API_URL="https://scentrix-api.onrender.com"
-npx wrangler login
-npm run deploy   # opennextjs-cloudflare build && opennextjs-cloudflare deploy
-```
+Production deployments to the `scentrix` Worker are performed **exclusively** by
+`.github/workflows/ci-cd.yml` (`deploy-frontend` job) after `Production`
+environment approval. Do not deploy directly from a local CLI.
 
 #### The Next.js version is pinned on purpose
 
@@ -288,13 +282,10 @@ unchanged and independent.
 live while production still serves the previous frontend build. This is
 safe-by-design (the API is backward-compatible with the previous frontend;
 no schema migrations exist — tables come from `metadata.create_all`), but
-treat it as an incident until reconciled: (1) check the failed
-`deploy-frontend` log (usually a missing/expired Cloudflare secret or a
-rejected token); (2) fix the cause, then re-run the workflow's
-`deploy-frontend` + `smoke` jobs (Actions → run → Re-run jobs) **or**
-deploy manually with `npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy`
-from `frontend/` with the production `NEXT_PUBLIC_API_URL`; (3) confirm
-the smoke checks pass. **Do not roll the backend back** for a frontend-only
+treat it as an incident until reconciled: (1) check the failed `deploy-frontend` log (usually a missing/expired
+Cloudflare secret or a rejected token); (2) fix the cause, then re-run the
+workflow's `deploy-frontend` + `smoke` jobs (`Actions` → run → `Re-run jobs`,
+subject to `Production` environment approval); (3) confirm the smoke checks pass. **Do not roll the backend back** for a frontend-only
 failure unless the smoke/frontend checks also fail — the last known-good
 backend stays live. There is no automatic rollback: Render and Cloudflare
 version history is the recovery mechanism.

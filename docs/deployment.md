@@ -22,14 +22,15 @@ Apply the Blueprint (`render.yaml` at the repo root, branch `main`): native `pyt
 
 ## 3. Cloudflare Workers (frontend)
 
+Cloudflare Workers hosts the frontend (<https://scentrix.iamsujoy004.workers.dev>), and GitHub Actions (`.github/workflows/ci-cd.yml`) is the sole production deployment authority; do not deploy directly from the Cloudflare dashboard or local CLI. For local Worker testing:
+
 ```bash
 cd frontend
 npm ci
 export NEXT_PUBLIC_API_URL="https://scentrix-api.onrender.com"
-npm run deploy   # opennextjs-cloudflare build && deploy
+npx opennextjs-cloudflare build
+npx wrangler dev --port 8790 --local
 ```
-
-Cloudflare Workers hosts the frontend (<https://scentrix.iamsujoy004.workers.dev>), and GitHub Actions (`.github/workflows/ci-cd.yml`) is the sole deployment authority; manual `npm run deploy` above is only for local or break-glass CLI builds.
 
 After the first deploy, add the worker origin (and any custom domain) to Render's `ALLOWED_ORIGINS` — **until then the API is unreachable from a browser**.
 

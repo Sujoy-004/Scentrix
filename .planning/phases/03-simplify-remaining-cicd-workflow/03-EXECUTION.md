@@ -144,27 +144,27 @@
 
 ### Task 1: `DEPLOYMENT.md` Single-Authority Rewrite (D-17)
 - **Cloudflare Workers role preserved:** `DEPLOYMENT.md` states Cloudflare Workers **hosts** the live frontend (`https://scentrix.iamsujoy004.workers.dev`, OpenNext/Wrangler, `next` `16.3.8` + `@opennextjs/cloudflare` `1.20.9`, `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`).
-- **Git-integration route removed:** Deleted `Option B: connect the GitHub repo (auto-deploy)` (`Workers & Pages -> Import from GitHub`). Stated plainly that **GitHub Actions (`.github/workflows/ci-cd.yml`) is the sole production deployment controller** (manual `npm run deploy` retained only as emergency recovery).
+- **Git-integration & manual-CLI routes removed:** Deleted `Option B: connect the GitHub repo (auto-deploy)` and removed manual `npm run deploy` / `npx wrangler login` production escape routes from `DEPLOYMENT.md` and `docs/deployment.md`. Stated plainly that **GitHub Actions (`.github/workflows/ci-cd.yml`) is the sole production deployment authority** (local `npx opennextjs-cloudflare build` + `npx wrangler dev --local` testing retained).
 - **Render section aligned:** Rewritten to native Python `3.11.18` (`rootDir: backend`, `pip install -r requirements.txt`, `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`, `autoDeployTrigger: "off"`). Stale Docker instructions removed from live setup and troubleshooting (`COPY backend/...` row replaced by dependency/Python-pin parity guidance); historical Docker context explicitly distinguishes that the Docker runtime is inactive while `backend/Dockerfile` and `.dockerignore` remain retained pending separate Task 5 retirement.
 - **`Production` environment gate corrected:** Replaced the stale `"no protection rules today"` text with the live-verified `Production` environment protection rules (`branch_policy` + `required_reviewers` human approval gate), and documented the four-output classifier (`backend_validate`, `frontend_validate`, `backend_deploy`, `frontend_deploy`, `blocked_unknown`).
 - **Grep verification:** `Select-String -Path DEPLOYMENT.md -Pattern "option b|Import from GitHub|no protection rules"` -> **0 hits**.
 
 ### Task 2: `render.yaml` vs. Render Dashboard Configuration Audit (D-06)
-*Note on live dashboard access: Local `RENDER_API_KEY` was intentionally removed across all Windows scopes at Phase 2 closeout (`02-EXECUTION.md:724`), and no Render API key is present in this session. The "Last Verified Dashboard/API Value" column cites the verified Phase 2 Addendum 11 read-back (`02-EXECUTION.md:494-528`, service `srv-dbc4149srm7s739jc660`, Blueprint `exs-dbc40pjbc2fs73b7eg4g`, live deploy `dep-dcfpl5utlv9c73ed0qvg`); **owner live confirmation of Blueprint Auto Sync = Disabled and Runtime = Python 3.11.18 is required at the Task 5 checkpoint before deleting Docker files.***
+*Note on live dashboard access: Local `RENDER_API_KEY` was intentionally removed across all Windows scopes at Phase 2 closeout (`02-EXECUTION.md:724`), and no Render API key is present in this session. Every Render API/Dashboard entry below is **historical evidence from Phase 2 Addendum 11 (`02-EXECUTION.md:494-528`, 2026-12-13)** and is **NOT live-verified in this session**; owner personal confirmation of current Render dashboard settings (Blueprint Auto Sync = Disabled, Runtime = Python `3.11.18`, Auto-Deploy = Off) is required before any documentation integration or Docker retirement.*
 
-| Setting | Repo `render.yaml` Value | Last Verified Render API / Dashboard Value (`02-EXECUTION.md:506-524`) | Verdict |
+| Setting | Repo `render.yaml` Value | Historical Render API Read-Back (`02-EXECUTION.md:506-524`, 2026-12-13) | Live Audit Status |
 |---|---|---|---|
-| Service ID / Name | `scentrix-api` | `srv-dbc4149srm7s739jc660` (`scentrix-api`) | Match |
-| Blueprint ID / Auto Sync | Blueprint `render.yaml` (comment notes Auto Sync off) | `exs-dbc40pjbc2fs73b7eg4g`, `branch=main`, `autoSync=False` | Match (owner re-confirm at checkpoint) |
-| Runtime | `runtime: python` | `runtime=python` | Match (owner re-confirm at checkpoint) |
-| Root Directory | `rootDir: backend` | `rootDir=backend` | Match |
-| Build Command | `pip install -r requirements.txt` | `buildCommand="pip install -r requirements.txt"` | Match |
-| Start Command | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` | `startCommand="python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT"` | Match |
-| Branch | `branch: main` | `branch=main` | Match |
-| Health Check Path | `healthCheckPath: /health` | `health=/health` | Match |
-| Auto-Deploy Trigger | `autoDeployTrigger: "off"` | `autoDeploy=no`, `autoDeployTrigger=off` | Match |
-| `PYTHON_VERSION` | `"3.11.18"` | Single-var PUT `"3.11.18"` (`02-EXECUTION.md:517`) | Match |
-| `render.yaml` repo diff | **Byte-unchanged** (`0` lines modified) | — | **Verified, no config drift** (comment at line 15 left untouched intentionally because `render.yaml` classifies as `backend_deploy=true` per D-06) |
+| Service ID / Name | `scentrix-api` | Historical: `srv-dbc4149srm7s739jc660` (`scentrix-api`) | **Pending owner live dashboard confirmation** |
+| Blueprint ID / Auto Sync | Blueprint `render.yaml` (comment notes Auto Sync off) | Historical: `exs-dbc40pjbc2fs73b7eg4g`, `branch=main`, `autoSync=False` | **Pending owner live dashboard confirmation** |
+| Runtime | `runtime: python` | Historical: `runtime=python` | **Pending owner live dashboard confirmation** |
+| Root Directory | `rootDir: backend` | Historical: `rootDir=backend` | **Pending owner live dashboard confirmation** |
+| Build Command | `pip install -r requirements.txt` | Historical: `buildCommand="pip install -r requirements.txt"` | **Pending owner live dashboard confirmation** |
+| Start Command | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` | Historical: `startCommand="python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT"` | **Pending owner live dashboard confirmation** |
+| Branch | `branch: main` | Historical: `branch=main` | **Pending owner live dashboard confirmation** |
+| Health Check Path | `healthCheckPath: /health` | Historical: `health=/health` | **Pending owner live dashboard confirmation** |
+| Auto-Deploy Trigger | `autoDeployTrigger: "off"` | Historical: `autoDeploy=no`, `autoDeployTrigger=off` | **Pending owner live dashboard confirmation** |
+| `PYTHON_VERSION` | `"3.11.18"` | Historical: Single-var PUT `"3.11.18"` (`02-EXECUTION.md:517`) | **Pending owner live dashboard confirmation** |
+| `render.yaml` repo diff | **Byte-unchanged** (`0` lines modified) | — | **Repo verified unchanged** (comment at line 15 left untouched intentionally because `render.yaml` classifies as `backend_deploy=true` per D-06) |
 
 ### Task 3: Repository-Wide Pre-Retirement Docker Reference Sweep
 Command: `git grep -n -i -E "Dockerfile|docker build|docker push|\.dockerignore|docker context|buildx" -- ':!.planning' ':!frontend/node_modules'`
