@@ -504,5 +504,5 @@ jobs:
             -H "Origin: $FRONTEND_URL" \
             -H "Access-Control-Request-Method: GET" -D - -o /dev/null)
           echo "$out"
-          echo "$out" | grep -qi "^access-control-allow-origin: ${FRONTEND_URL}$" || { echo "::error::CORS preflight did not allow $FRONTEND_URL"; exit 1; }
+          printf '%s\n' "$out" | python3 -c 'import os, sys; allow = [v.strip() for line in sys.stdin.read().splitlines() if ":" in line for k, v in [line.split(":", 1)] if k.strip().lower() == "access-control-allow-origin"]; sys.exit(0 if allow == [os.environ["FRONTEND_URL"]] else 1)' || { echo "::error::CORS preflight did not allow $FRONTEND_URL"; exit 1; }
           echo "OK: CORS allows $FRONTEND_URL"
