@@ -18,14 +18,14 @@ No merge, push, or deploy is authorized by this record. Branch disposition remai
 |---|---|---|---|
 | OPT-01 Baseline before optimization | **Satisfied** | `04-BASELINES.md`; `evidence/backend_baseline.json`, `frontend_baseline.json`, `ci_baseline.json`, `live_baseline.json`, `tracer_smoke.json` | Captured in Stage A (`b4d80a2`) before any `backend/app` edit; nightly/live caveats recorded (Win32 cap `applied=false` err 24; baked prod-API timings artifact; opennext Windows build failure with pre-existing `.open-next` bundles labeled as such) |
 | OPT-02 Measured problem + before/after, no behavior regression | **Satisfied for C3, C4** | `04-BASELINES.md` Stage B + addendum; `evidence/backend_after.json`, `backend_after_addendum_a.json`, `backend_after_addendum_b.json`, `micro_addendum.json`; parity 25/25; suite 95 passed | Only C3/C4 landed. Historical micro figures from deleted temp scripts labeled non-reproducible; tracked `scripts/bench_c3_c4_micro.py` reproduces after-state. Full-suite/local parity requires `PYTHONHASHSEED=0` (see Q3) |
-| OPT-03 Frontend optimizations justified by measurement; 80s retry intact | **Discharged by non-action; claim open** | `04-BASELINES.md` (F1/F2/F3 deferred); retry contract untouched (no diff in `frontend/src`) | No frontend change was authorized or made. OPT-03 cannot be marked satisfied by an optimization that does not exist; it closes by explicit owner acceptance of deferral, or by a future measured frontend stage |
+| OPT-03 Frontend optimizations justified by measurement; 80s retry intact | **Open / deferred — no frontend optimization landed (not a demonstrated improvement)** | `04-BASELINES.md` (F1/F2/F3 deferred); retry contract untouched (no diff in `frontend/src`) | No frontend change was authorized or made. OPT-03 cannot be marked satisfied by an optimization that does not exist; it closes by explicit owner acceptance of deferral, or by a future measured frontend stage |
 | OPT-04 No semantic change without PROJECT.md decision | **Satisfied** | Golden fixture unchanged (Stage B diff 0); dispatcher/quiz/feature_based untouched in Stage B | No PROJECT.md decision required because no semantic change occurred |
 
-## Q3 — PYTHONHASHSEED Option (A): minimal CI-only diff + verification plan (NOT IMPLEMENTED)
+## Q3 — PYTHONHASHSEED Option (A): minimal CI-only diff + verification plan (IMPLEMENTED in `8ba1d2a55397f69f4654c7d40d67b277afed7536`)
 
-**Finding:** `.github/workflows/ci-cd.yml` backend job (`Backend (pytest + Ruff)`) sets only `DATABASE_URL`; `PYTHONHASHSEED` appears nowhere in workflows. Unset-seed probe: `test_state2_warm_feature_based` fails 4/4 fresh processes, passes 5/5 with seed 0 (root cause: `feature_based` set-iteration order feeding greedy diversity re-ranking). This is a pre-existing CI robustness risk, not a Stage B regression.
+**Finding (at plan time):** `.github/workflows/ci-cd.yml` backend job (`Backend (pytest + Ruff)`) set only `DATABASE_URL`; `PYTHONHASHSEED` appeared nowhere in workflows. **Implemented 2026-12-15 in commit `8ba1d2a55397f69f4654c7d40d67b277afed7536`** (`fix(ci): stabilize backend pytest hash ordering`): one line, `PYTHONHASHSEED: "0"`, in the backend Pytest step `env:` only. Verified locally under documented seed-0 env: full backend suite **95 passed** (`TEST_EXIT=0`); golden parity 25/25. GitHub Actions confirmation pending the Phase 4 PR checks — not claimed here. Unset-seed probe: `test_state2_warm_feature_based` fails 4/4 fresh processes, passes 5/5 with seed 0 (root cause: `feature_based` set-iteration order feeding greedy diversity re-ranking). This is a pre-existing CI robustness risk, not a Stage B regression.
 
-**Proposed minimal diff (single job, one env line):**
+**Implemented minimal diff (single job, one env line):**
 
 ```diff
        - name: Pytest (isolated SQLite in runner temp)
@@ -39,7 +39,7 @@ Scope guardrails: golden parity assertions stay exact (no order-insensitive weak
 
 **Explicit limitation:** CI determinism does **not** establish production-process determinism. Production/local processes without a pinned seed remain order-variant for State2 warm; a permanent application-level deterministic-ordering fix requires a separate proposal with product-semantic review.
 
-**Verification plan when separately authorized:** (1) apply the one-line diff on a branch; (2) trigger backend CI — expect full suite green including `test_state2_warm_feature_based`; (3) re-run the backend job to confirm repeatability; (4) confirm no other job/env drift via `git diff` (one line). **Status: prepared only — implementation awaits separate authorization.**
+**Verification executed locally; CI confirmation pending PR:** (1) one-line diff applied on `phase/04-evidence-driven-optimization`; (2) local full suite under seed 0 green (95 passed) including `test_state2_warm_feature_based`; (3) workflow YAML validated locally (jobs/env inspected, `DATABASE_URL` unchanged); (4) `git diff` confined to the single env line. **Status: IMPLEMENTED in `8ba1d2a55397f69f4654c7d40d67b277afed7536` and verified locally.** Remaining: observe GitHub Actions on the Phase 4 PR, including a repeat backend run to confirm stability. Seed `1` was probed and rejected (deterministic but incompatible with the seed-0-captured golden fixture); Option 1 (seed `0`) was owner-selected.
 
 ## Q4 — Evidence retention addendum (executed 2026-12-15)
 
@@ -50,7 +50,7 @@ Scope guardrails: golden parity assertions stay exact (no order-insensitive weak
 ## Remaining release and post-deployment conditions (Stage D)
 
 1. **Owner branch disposition:** explicit decision to merge `phase/04-evidence-driven-optimization` (`8864370`) to `main` via PR or otherwise. Until then `main` stays at `b80b23b`; nothing deployed.
-2. **Q3 implementation decision:** separately authorize (or decline) the one-line CI `PYTHONHASHSEED: "0"` change; if authorized, execute its verification plan above before relying on CI parity.
+2. **Q3 implementation (done, CI confirmation pending):** the one-line CI `PYTHONHASHSEED: "0"` change is implemented in `8ba1d2a55397f69f4654c7d40d67b277afed7536` and verified locally (95 passed). Confirm the backend job is green on the Phase 4 PR and re-run it once for stability before relying on CI parity post-merge.
 3. **`_hydrate` docstring:** add the immutability invariant line during the next authorized code edit (Q1). No behavior change.
 4. **CI green on the merged SHA** (backend pytest + ruff; frontend jobs unaffected but confirmed).
 5. **Post-deployment verification (Stage D):** after an authorized production deploy — live `/health`, catalog list/detail (4,559 rows), catalog filter probes (family/q/brand), guest quiz + State0/1/2 recommendation smoke, and latency spot-checks vs `live_baseline.json`; record cold-wake separately. Compare against Stage A live numbers; do not claim the local TestClient medians as production gains.
