@@ -117,12 +117,15 @@ Minimal by design — a FastAPI backend that owns all the logic, a Next.js front
 | Deploy the $0 stack | [docs/deployment.md](docs/deployment.md) · [DEPLOYMENT.md](DEPLOYMENT.md) |
 | Fix a problem | [docs/troubleshooting.md](docs/troubleshooting.md) |
 | Full index | [docs/README.md](docs/README.md) |
+| Release history | [CHANGELOG.md](CHANGELOG.md) |
+| Contribute | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Security | [SECURITY.md](SECURITY.md) |
 
 ---
 
 ## Quickstart
 
-Prerequisites: **Python 3.11+**, **Node 20+**, PowerShell 7+.
+Prerequisites: **Python 3.11** (backend pins `3.11.18` in `render.yaml`/CI; `pyproject.toml` requires `>=3.11`) and **Node 22** recommended (CI uses Node 22; the frontend has no `engines` pin), PowerShell 7+ on Windows.
 
 ### Option A — one command (Windows)
 

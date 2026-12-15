@@ -6,8 +6,8 @@ Run Scentrix locally: a FastAPI backend on port 8000 and a Next.js frontend on p
 
 | Tool | Version | Why |
 |---|---|---|
-| Python | 3.11+ | backend (`backend/pyproject.toml` sets `requires-python >= 3.11`) |
-| Node.js | 20+ (22 recommended for deploy) | frontend (`frontend/package.json`) |
+| Python | 3.11 (pinned 3.11.18 in `render.yaml`/CI) | backend (`backend/pyproject.toml` sets `requires-python >= 3.11`) |
+| Node.js | 22 recommended (CI uses 22; `frontend/package.json` sets no `engines` pin) | frontend (`frontend/package.json`) |
 | PowerShell 7+ | — | Windows one-command launcher `start.ps1` (optional) |
 
 ## Option A — one command (Windows)

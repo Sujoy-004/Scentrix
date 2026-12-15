@@ -97,9 +97,9 @@ and `PYTHON_VERSION=3.11.18`.
 
 *(Historical note: prior to Phase 2 native-Python conversion, Render built
 `backend/Dockerfile` from the repo root with root `.dockerignore`. That Docker
-runtime is no longer active and is scheduled for separate file retirement in
-Phase 3 once authorized; `backend/Dockerfile` and `.dockerignore` remain
-retained in the repository until then.)*
+runtime was retired in Phase 3 (commit `74c2a86`); both `backend/Dockerfile`
+and root `.dockerignore` were deleted and neither path exists in the repo
+today. The native-Python Blueprint above is the only supported shape.)*
 </details>
 
 ## 3. Cloudflare Workers — the frontend
@@ -207,7 +207,7 @@ Every change reaches production through one path:
 2. **Push to `main`**: `.github/scripts/classify-changes.sh` emits four
    layer outputs (`backend_validate`, `frontend_validate`, `backend_deploy`,
    `frontend_deploy`) plus `blocked_unknown`. Docs-only, CI-only, and
-   `backend/Dockerfile`/`.dockerignore` paths never deploy; unknown/malformed paths fail
+   `backend/Dockerfile`/`.dockerignore` paths never deploy (both files retired in Phase 3 and absent from the repo; the classifier still treats those paths as never-deploy if they reappear); unknown/malformed paths fail
    `changes` before any deploy job starts. Validation runs only for affected
    layers, and deployments pause at the **`Production` GitHub Environment**
    human approval gate (`branch_policy` + `required_reviewers` — a required

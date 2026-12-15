@@ -16,6 +16,9 @@ Start here. This index routes you to the right guide by what you are trying to d
 | Understand the ML model and its evaluation | [ML & evaluation](ml-and-evaluation.md) |
 | Deploy the $0 free-tier stack | [Deployment](deployment.md) (also [../DEPLOYMENT.md](../DEPLOYMENT.md)) |
 | Fix a problem | [Troubleshooting](troubleshooting.md) |
+| Release history | [CHANGELOG.md](../CHANGELOG.md) |
+| Contribute | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| Report a vulnerability | [SECURITY.md](../SECURITY.md) |
 | Watch the product film | [../video-production/README.md](../video-production/README.md) |
 
 ## By audience
