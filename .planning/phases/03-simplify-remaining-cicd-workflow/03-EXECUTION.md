@@ -213,12 +213,50 @@ Command: `git grep -n -i -E "Dockerfile|docker build|docker push|\.dockerignore|
      - *Auto-Deploy*: `Off`
    - Also update `render.yaml` (`runtime: docker`, `dockerfilePath: ./backend/Dockerfile`, `dockerContext: .`) if reverting permanently, and trigger a verified deploy.
 
-#### Exact Two-File Deletion Preview (NOT Executed — Pending Owner Checkpoint)
+#### Exact Two-File Deletion Preview (NOT Executed — Blocked on Render Dashboard Access)
 - Files targeted for Task 5's separate retirement commit:
   1. `D\tbackend/Dockerfile` (`46` lines deleted)
   2. `D\t.dockerignore` (`55` lines deleted)
 - Total: `2` files, `101` deletions, `0` insertions (`backend/.dockerignore` does not exist).
 - Both files remain present and unmodified on disk (`Test-Path backend/Dockerfile == True`, `Test-Path .dockerignore == True`).
+
+---
+
+## Final Owner Authorization Execution Log (2026-12-15)
+
+### 1. Workflow Blocker Resolution — Run `49361926739`
+- **Root cause:** Commit `cc05b4df3689ad14b99fca1ede1ff94ce05e3306` (`docs/testing.md`) followed `106b87b` / `a15c289` / `67fe1d3` where `frontend/README.md` matched `frontend/*` before `docs/*|*.md|*.mdx` in `.github/scripts/classify-changes.sh`, causing `deploy-frontend` to queue for Production approval on push `49361926739`.
+- **Verified final state (`gh run view 49361926739`, `gh api .../pending_deployments`):**
+  - URL: `https://github.com/Sujoy-004/Scentrix/actions/runs/49361926739`
+  - `status`: `completed`, `conclusion`: `cancelled` (`headBranch`: `main`, `headSha`: `cc05b4df3689ad14b99fca1ede1ff94ce05e3306`)
+  - `Deploy frontend (Cloudflare Workers)` (`151912631323`): `completed / cancelled` (2026-12-14T18:58:22Z; never approved)
+  - `Post-deploy verification` (`151928230939`): `completed / cancelled`
+  - `pending_deployments`: `[]`
+
+### 2. Classifier Precedence Fix & Integration on `main` (`d109c41`)
+- **Commit:** `d109c41321afd149dd58f513f3f89bbe7608ee1c` (`fix(ci): classify layer-nested Markdown files as docs-only`), fast-forward integrated on `origin/main` (no PR, no force push).
+- **Change:** `.github/scripts/classify-changes.sh` places `docs/*|*.md|*.mdx)` ahead of `backend/*|backend|render.yaml)` and `frontend/*|frontend)` (after `backend/Dockerfile)` and `.dockerignore)`), and `.github/scripts/test-classify-changes.sh` adds regression cases for root, nested, backend, and frontend `.md`/`.mdx` files plus mixed docs+code combinations (both `pull_request` and `push`).
+- **Local suite verification (`2026-12-15`):**
+  - `bash .github/scripts/test-classify-changes.sh`: **61 passed, 0 failed** (`CLASSIFY_RC=0`, including all D-08 `D`/`M`/`A` Docker rows).
+  - `bash .github/scripts/test-deps-parity.sh`: **14 passed, 0 failed** (`PARITY_RC=0`), plus live repo check `OK: dependency parity verified (12 runtime dependencies match)` and `OK: Python pin parity verified (3 workflow pin(s) match render.yaml PYTHON_VERSION='3.11.18')`.
+- **Live GitHub Actions verification — Run `49367072493`:**
+  - URL: `https://github.com/Sujoy-004/Scentrix/actions/runs/49367072493`
+  - `status`: `completed`, `conclusion`: `success` (`headSha`: `d109c41321afd149dd58f513f3f89bbe7608ee1c`)
+  - Jobs: `Classify changed paths` (`success`), `Backend (pytest + Ruff)` (`success`), `Frontend (lint + type-check + OpenNext build)` (`success`), `Frontend e2e` (`skipped`), `Deploy backend` (`skipped`), `Deploy frontend` (`skipped`), `Post-deploy verification` (`skipped`); `pending_deployments`: `[]`.
+- **Workflow fixed-rule counts (`main` `d109c41`):** `.github/workflows/ci-cd.yml` = **485 lines** (`32` comment-only, `17` blank), **7 jobs**, **25 named steps**, **10 uses-only steps** (`35` total steps), **2 `setup-python`**, **3 `pip install`**.
+
+### 3. `03-02` Task 2 & Task 5 — Render Dashboard Access Blocker
+- **Attempted live Render verification (`2026-12-15`):**
+  - Chrome DevTools MCP navigation to `https://dashboard.render.com/` redirected to `https://dashboard.render.com/login-next` (unauthenticated login screen).
+  - `RENDER_API_KEY` is unset across `Process`, `User`, and `Machine` scopes (removed at Phase 2 closeout per `02-EXECUTION.md:724`); `$env:USERPROFILE\.render` does not exist; `render` CLI is not installed.
+  - Repo `render.yaml` verified unchanged (`runtime: python`, `rootDir: backend`, `buildCommand: pip install -r requirements.txt`, `startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`, `branch: main`, `healthCheckPath: /health`, `autoDeployTrigger: "off"`, `PYTHON_VERSION: "3.11.18"`).
+  - Pre-retirement reference sweep (`git grep`) shows `0` open `(c)` live Docker deploy rows; `DEPLOYMENT.md` and `docs/deployment.md` grep for `option b|Import from GitHub|no protection rules|wrangler login` returns `0` hits.
+- **Outcome:** Because live Render dashboard settings (`runtime = python`, `PYTHON_VERSION = 3.11.18`, `Blueprint Auto Sync = OFF`, `Auto-Deploy = OFF`) cannot be verified in this session, **Task 2 live dashboard audit and Task 5 Docker file deletion are BLOCKED**. `backend/Dockerfile` and root `.dockerignore` remain **retained and untouched** (`Test-Path == True`).
+
+### 4. D-19 / D-20 Fence Verification (`2026-12-15`)
+- **D-19 (`gh api` live check):** Ruleset `29354257` (`Protect main - Production Release`, `enforcement: active`) and `Production` environment (`branch_policy` + `required_reviewers`: `Sujoy-004`) are untouched; no ruleset or environment changes were made.
+- **D-20 & Run `49361926739`:** Both closed (`completed / cancelled`).
+
 
 
 
