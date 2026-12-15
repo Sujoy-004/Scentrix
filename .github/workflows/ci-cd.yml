@@ -134,6 +134,7 @@ jobs:
       - name: Pytest (isolated SQLite in runner temp)
         env:
           DATABASE_URL: sqlite:///${{ runner.temp }}/scentrix-test.db
+          PYTHONHASHSEED: "0"
         run: python -m pytest tests -q --no-cov
 
   frontend:
