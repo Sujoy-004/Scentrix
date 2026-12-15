@@ -73,11 +73,11 @@ Plans:
   2. Every optimization change cites its measurement and shows before/after improvement with backend tests passing and recommendation behavior unregressed
   3. No speculative rewrites: areas without measured problems are left alone, and the cold-start retry contract (80s, retry-once, 4xx never) is unchanged unless data says otherwise
   4. Any semantic/product-behavior change (dispatcher, quiz, explanations) has an explicit PROJECT.md decision before it lands
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Baseline measurement harness and recorded baselines
-- [ ] 04-02: Targeted optimizations with before/after proof (scope set by Phase 4 discovery)
+- [ ] 04-01-PLAN.md — Stage A CI classifier fix, Python 3.11.18 venv, permanent golden parity suite, and local/capped/frontend/CI/live baselines (`04-BASELINES.md`)
+- [ ] 04-02-PLAN.md — Stage B owner-approved optimization execution, before/after proof, full parity/E2E verification, and Stage C release hold (`CODE-COMPLETE`)
 
 ## Progress
 
