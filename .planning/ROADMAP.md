@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Native Python deployment, Docker out of CI** - Render backend runs natively on Python 3.11; CI drops the Docker build smoke; Dockerfile retained as rollback
 - [x] **Phase 2: Verify actual production deployment** - Live API + frontend proven end-to-end on the native runtime; go/no-go on retiring the Dockerfile (completed 2026-12-14)
 - [x] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow simplified with gated exact-SHA deploy invariants intact, single-authority docs aligned, and Docker files retired (completed 2026-12-15)
-- [ ] **Phase 4: Evidence-driven backend/frontend optimization** - Measured baselines first; optimizations only where profiles prove a problem, with before/after proof
+- [ ] **Phase 4: Evidence-driven backend/frontend optimization** - Measured baselines first; optimizations only where profiles prove a problem, with before/after proof (Stage A+B CODE-COMPLETE @8864370; not fully verified pending Stage D)
 
 ## Phase Details
 
@@ -77,7 +77,7 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md — Stage A CI classifier fix, Python 3.11.18 venv, permanent golden parity suite, and local/capped/frontend/CI/live baselines (`04-BASELINES.md`)
-- [ ] 04-02-PLAN.md — Stage B owner-approved optimization execution, before/after proof, full parity/E2E verification, and Stage C release hold (`CODE-COMPLETE`)
+- [x] 04-02-PLAN.md — Stage B owner-approved optimization execution (C3,C4), before/after proof, parity verification (CODE-COMPLETE @8864370; formal Phase 4 verification pending Stage D)
 
 ## Progress
 
@@ -89,4 +89,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
 | 2. Verify actual production deployment | 2/2 | Complete    | 2026-12-14 |
 | 3. Simplify remaining CI/CD workflow | 2/2 | Complete | 2026-12-15 |
-| 4. Evidence-driven backend/frontend optimization | Plans: 1/2 (04-01 Stage A complete; 04-02 awaiting owner gate) | In progress | - |
+| 4. Evidence-driven backend/frontend optimization | Plans: 2/2 (04-01 Stage A + 04-02 Stage B CODE-COMPLETE @8864370) | In progress — not fully verified (Stage D outstanding) | - |

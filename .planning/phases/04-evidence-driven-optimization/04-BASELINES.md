@@ -373,3 +373,10 @@ Implemented under owner approval approve-ranked-backend-only C3,C4 then explicit
 
 ### Rollback
 git checkout -- backend/app/services/popularity.py reverts C4 alone; git checkout -- backend/app/services/catalog.py backend/app/routers/catalog.py reverts C3 alone. Fixture never edited.
+
+### Stage B evidence addendum (Q4, 2026-12-15)
+
+Historical microbenchmark figures above came from temp scripts that were deleted before retention; they are labeled historical, non-reproducible measurements. Two reproducible replacements now exist:
+
+- Tracked microbench: scripts/bench_c3_c4_micro.py -> evidence/micro_addendum.json (N=80 median at commit 8864370d835341b5ac1ff5468347d4bc65b52bf7, PYTHONHASHSEED=0, workspace SQLite): filter_family_amber 0.703 ms, filter_q_oud 13.219 ms, filter_brand_byredo_q_vanilla 0.618 ms, filter_no_filters 0.934 ms, popularity_get_top12 0.006 ms (catalog 4559 rows). Consistent with historical after-state figures; before-state re-derivation requires running the same script at 8864370^ in a clean checkout (not performed; no baseline overwritten).
+- Full harness re-runs at 8864370: evidence/backend_after_addendum_a.json (2026-12-15T09:44:35Z) and backend_after_addendum_b.json (09:44:57Z), PYTHONHASHSEED=0, PYTHONPATH=backend, venv Python 3.11.18. Warm medians A/B (ms): health 6.901/6.597, catalog_default20 8.895/7.249, catalog_family_amber200 14.107/12.977, reco_state0 8.877/7.039, reco_state1_cold 21.578/20.137, reco_state2_warm 137.026/135.523, reco_cold_seed200 20.861/20.849; import 6149.141/6156.3 ms; tracemalloc peak 83061161/83065919 B; RSS working set A 211832832 B; all statuses 200; Win32 capped applied=false (err 24) unchanged. cProfile evidence preserved in backend_baseline.json / backend_after.json.

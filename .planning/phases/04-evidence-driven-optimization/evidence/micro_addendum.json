@@ -1,0 +1,9 @@
+{
+  "catalog_rows": 4559,
+  "hashseed": "0",
+  "filter_family_amber_median_ms": 0.703,
+  "filter_q_oud_median_ms": 13.219,
+  "filter_brand_byredo_q_vanilla_median_ms": 0.618,
+  "filter_no_filters_median_ms": 0.934,
+  "popularity_get_top12_median_ms": 0.006
+}

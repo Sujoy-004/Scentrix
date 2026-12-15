@@ -30,10 +30,10 @@
 
 ### Evidence-Driven Optimization (Phase 4)
 
-- [ ] **OPT-01**: Baseline measurements captured before any optimization: backend cold/warm latency (health, catalog, guest reco), memory footprint, CI duration — numbers recorded in phase artifacts
-- [ ] **OPT-02**: Each optimization lands only with a measured problem (profile shows it) and a before/after measurement proving improvement without regressing recommendation behavior (existing backend tests + eval expectations still pass)
+- [x] **OPT-01**: Baseline measurements captured before any optimization: backend cold/warm latency (health, catalog, guest reco), memory footprint, CI duration — numbers recorded in phase artifacts
+- [x] **OPT-02** (C3+C4 only; see 04-VERIFICATION.md): Each optimization lands only with a measured problem (profile shows it) and a before/after measurement proving improvement without regressing recommendation behavior (existing backend tests + eval expectations still pass)
 - [ ] **OPT-03**: Frontend bundle/loading optimizations (if any) are justified by build output or runtime measurement, not speculation; the 80s cold-start retry behavior stays intact unless measured unnecessary
-- [ ] **OPT-04**: No optimization changes product semantics (3-state dispatcher, quiz precedence, explanations) without an explicit decision recorded in PROJECT.md
+- [x] **OPT-04**: No optimization changes product semantics (3-state dispatcher, quiz precedence, explanations) without an explicit decision recorded in PROJECT.md
 
 ## v2 Requirements
 
@@ -77,10 +77,10 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 | CICD-02 | Phase 3 | Complete |
 | CICD-03 | Phase 3 | Complete |
 | CICD-04 | Phase 3 | Complete |
-| OPT-01 | Phase 4 | Pending |
-| OPT-02 | Phase 4 | Pending |
-| OPT-03 | Phase 4 | Pending |
-| OPT-04 | Phase 4 | Pending |
+| OPT-01 | Phase 4 | Satisfied (Stage A) |
+| OPT-02 | Phase 4 | Satisfied for C3,C4 (Stage B CODE-COMPLETE) |
+| OPT-03 | Phase 4 | Discharged by non-action; optimization claim open pending Stage D/owner deferral acceptance |
+| OPT-04 | Phase 4 | Satisfied |
 
 **Coverage:**
 - v1 requirements: 18 total
@@ -89,4 +89,4 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 
 ---
 *Requirements defined: 2026-12-13*
-*Last updated: 2026-12-15 — Phase 3 complete (CICD-01..04; 03-01 d109c41, 03-02 74c2a86, run 49451791200)*
+*Last updated: 2026-12-15 — Phase 4 Stage B CODE-COMPLETE (8864370); Phase 4 not fully verified pending Stage D*
