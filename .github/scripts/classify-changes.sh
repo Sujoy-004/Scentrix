@@ -23,7 +23,7 @@
 #   - "A\t<path>", "M\t<path>", "D\t<path>"   (single-path status lines)
 #
 # Rules (D-05 matrix; applied uniformly regardless of event name):
-#   docs/**, *.md, *.mdx                -> neither validate nor deploy (precedes
+#   docs/**, *.md, *.mdx, .planning/*   -> neither validate nor deploy (precedes
 #                                          app-dir rules so backend/frontend
 #                                          Markdown docs stay docs-only)
 #   backend/Dockerfile                  -> backend_validate=true, deploy neither (D-08)
@@ -64,9 +64,11 @@ classify_path() {
       # Root .dockerignore is shared build context: validate both, deploy neither (D-08).
       backend_validate=true
       frontend_validate=true ;;
-    docs/*|*.md|*.mdx)
+    docs/*|*.md|*.mdx|.planning/*)
       # Docs rule precedes backend/* and frontend/* so Markdown files inside
       # backend/ or frontend/ (e.g. frontend/README.md) remain docs-only.
+      # .planning/* added for Phase 04 baseline artifacts (non-Markdown scripts,
+      # evidence JSON) — non-deploying, non-blocking, no-op for CI.
       : ;; # docs-only: neither validate nor deploy
     backend/*|backend|render.yaml)
       backend_validate=true

@@ -219,6 +219,30 @@ expect "push frontend-only" "push" \
 expect "push both layers (backend + frontend)" "push" \
   "M${TAB}backend/app/main.py
 M${TAB}frontend/app/page.tsx" "true" "true" "true" "true" "false"
+expect "push .planning/* paths (non-deploying no-op)" "push" \
+  "M${TAB}.planning/phases/04-evidence-driven-optimization/scripts/bench_backend.py
+M${TAB}.planning/phases/04-evidence-driven-optimization/evidence/backend_baseline.json" "false" "false" "false" "false" "false"
+
+expect "push mixed .planning/* + backend" "push" \
+  "M${TAB}backend/app/main.py
+M${TAB}.planning/phases/04-evidence-driven-optimization/scripts/bench_backend.py" "true" "false" "true" "false" "false"
+
+expect "push mixed .planning/* + frontend" "push" \
+  "M${TAB}frontend/app/page.tsx
+M${TAB}.planning/phases/04-evidence-driven-optimization/scripts/bench_frontend.mjs" "false" "true" "false" "true" "false"
+
+expect "pull_request .planning/* paths (non-deploying no-op)" "pull_request" \
+  "A${TAB}.planning/phases/04-evidence-driven-optimization/scripts/probe_live.py
+A${TAB}.planning/phases/04-evidence-driven-optimization/evidence/live_baseline.json" "false" "false" "false" "false" "false"
+
+expect "pull_request mixed .planning/* + backend" "pull_request" \
+  "M${TAB}backend/app/main.py
+M${TAB}.planning/phases/04-evidence-driven-optimization/scripts/bench_backend.py" "true" "false" "true" "false" "false"
+
+expect "pull_request mixed .planning/* + frontend" "pull_request" \
+  "M${TAB}frontend/app/page.tsx
+M${TAB}.planning/phases/04-evidence-driven-optimization/scripts/bench_frontend.mjs" "false" "true" "false" "true" "false"
+
 
 expect "push CI-only (ci-cd.yml)" "push" \
   "M${TAB}.github/workflows/ci-cd.yml" "true" "true" "false" "false" "false"

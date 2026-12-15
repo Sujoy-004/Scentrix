@@ -1,0 +1,651 @@
+{
+  "generated_at_utc": "2026-12-15T07:44:44Z",
+  "method": "gh run list/view read-only; queue = createdAt->first job startedAt; execution = first job startedAt->updatedAt",
+  "runs": [
+    {
+      "databaseId": 49452284149,
+      "workflowName": "CI / CD",
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "b80b23bfa72e2f9c6464924a0ba25993889bb848",
+      "createdAt": "2026-12-15T03:06:22Z",
+      "firstJobStartedAt": "2026-12-15T03:06:25Z",
+      "updatedAt": "2026-12-15T03:06:45Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 20.0,
+      "total_duration_s": 23.0,
+      "run_class": "full-deploy",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-15T03:06:25Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": 19.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:06:44Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:06:44Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:06:44Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:06:44Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:06:44Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:06:45Z",
+          "completedAt": "2026-12-15T03:06:44Z",
+          "duration_s": -1.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49451791200,
+      "workflowName": "CI / CD",
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "74c2a862b5b475c545e12bcdcdb494b9a0f2acc9",
+      "createdAt": "2026-12-15T03:02:49Z",
+      "firstJobStartedAt": "2026-12-15T03:02:58Z",
+      "updatedAt": "2026-12-15T03:04:53Z",
+      "queue_duration_s": 9.0,
+      "execution_duration_s": 115.0,
+      "total_duration_s": 124.0,
+      "run_class": "full-deploy",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-15T03:02:58Z",
+          "completedAt": "2026-12-15T03:03:20Z",
+          "duration_s": 22.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "success",
+          "startedAt": "2026-12-15T03:03:23Z",
+          "completedAt": "2026-12-15T03:04:02Z",
+          "duration_s": 39.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "success",
+          "startedAt": "2026-12-15T03:03:23Z",
+          "completedAt": "2026-12-15T03:04:52Z",
+          "duration_s": 89.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:04:52Z",
+          "completedAt": "2026-12-15T03:04:52Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:04:52Z",
+          "completedAt": "2026-12-15T03:04:52Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:04:53Z",
+          "completedAt": "2026-12-15T03:04:52Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T03:04:53Z",
+          "completedAt": "2026-12-15T03:04:52Z",
+          "duration_s": -1.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49447989791,
+      "workflowName": "CI / CD",
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "84a6667472f65ce904e1ac4a7e7e9af239b0794a",
+      "createdAt": "2026-12-15T02:35:18Z",
+      "firstJobStartedAt": "2026-12-15T02:35:22Z",
+      "updatedAt": "2026-12-15T02:35:39Z",
+      "queue_duration_s": 4.0,
+      "execution_duration_s": 17.0,
+      "total_duration_s": 21.0,
+      "run_class": "full-deploy",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-15T02:35:22Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": 17.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T02:35:39Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T02:35:39Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T02:35:39Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T02:35:39Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T02:35:39Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-15T02:35:40Z",
+          "completedAt": "2026-12-15T02:35:39Z",
+          "duration_s": -1.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49367072493,
+      "workflowName": "CI / CD",
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "d109c41321afd149dd58f513f3f89bbe7608ee1c",
+      "createdAt": "2026-12-14T19:00:11Z",
+      "firstJobStartedAt": "2026-12-14T19:00:14Z",
+      "updatedAt": "2026-12-14T19:02:30Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 136.0,
+      "total_duration_s": 139.0,
+      "run_class": "full-deploy",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T19:00:14Z",
+          "completedAt": "2026-12-14T19:00:32Z",
+          "duration_s": 18.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T19:00:35Z",
+          "completedAt": "2026-12-14T19:02:29Z",
+          "duration_s": 114.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T19:00:35Z",
+          "completedAt": "2026-12-14T19:01:22Z",
+          "duration_s": 47.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T19:02:30Z",
+          "completedAt": "2026-12-14T19:02:29Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T19:02:30Z",
+          "completedAt": "2026-12-14T19:02:30Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T19:02:30Z",
+          "completedAt": "2026-12-14T19:02:29Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T19:02:30Z",
+          "completedAt": "2026-12-14T19:02:30Z",
+          "duration_s": 0.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49361926739,
+      "workflowName": "CI / CD",
+      "conclusion": "cancelled",
+      "event": "push",
+      "headSha": "cc05b4df3689ad14b99fca1ede1ff94ce05e3306",
+      "createdAt": "2026-12-14T18:34:58Z",
+      "firstJobStartedAt": "2026-12-14T18:35:01Z",
+      "updatedAt": "2026-12-14T18:58:23Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 1402.0,
+      "total_duration_s": 1405.0,
+      "run_class": "excluded-cancelled",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T18:35:01Z",
+          "completedAt": "2026-12-14T18:35:21Z",
+          "duration_s": 20.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T18:35:24Z",
+          "completedAt": "2026-12-14T18:37:00Z",
+          "duration_s": 96.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T18:35:22Z",
+          "completedAt": "2026-12-14T18:35:21Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "cancelled",
+          "startedAt": "2026-12-14T18:37:00Z",
+          "completedAt": "2026-12-14T18:58:22Z",
+          "duration_s": 1282.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T18:37:01Z",
+          "completedAt": "2026-12-14T18:37:00Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T18:37:01Z",
+          "completedAt": "2026-12-14T18:37:00Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "cancelled",
+          "startedAt": "2026-12-14T18:58:23Z",
+          "completedAt": "2026-12-14T18:58:22Z",
+          "duration_s": -1.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49349361781,
+      "workflowName": "CI / CD",
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "8a25a2b0f837fe47e0e0757f383c1188db1ddd75",
+      "createdAt": "2026-12-14T17:34:23Z",
+      "firstJobStartedAt": "2026-12-14T17:34:27Z",
+      "updatedAt": "2026-12-14T17:36:25Z",
+      "queue_duration_s": 4.0,
+      "execution_duration_s": 118.0,
+      "total_duration_s": 122.0,
+      "run_class": "full-deploy",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T17:34:27Z",
+          "completedAt": "2026-12-14T17:34:52Z",
+          "duration_s": 25.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T17:34:55Z",
+          "completedAt": "2026-12-14T17:35:30Z",
+          "duration_s": 35.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T17:34:54Z",
+          "completedAt": "2026-12-14T17:36:24Z",
+          "duration_s": 90.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T17:36:25Z",
+          "completedAt": "2026-12-14T17:36:24Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T17:36:25Z",
+          "completedAt": "2026-12-14T17:36:24Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T17:36:25Z",
+          "completedAt": "2026-12-14T17:36:24Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T17:36:25Z",
+          "completedAt": "2026-12-14T17:36:25Z",
+          "duration_s": 0.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49266293894,
+      "workflowName": "Keep the API warm",
+      "conclusion": "success",
+      "event": "schedule",
+      "headSha": "c688dcfabe7834925eed01df0fddd72a57e25fc7",
+      "createdAt": "2026-12-14T10:34:11Z",
+      "firstJobStartedAt": "2026-12-14T10:34:14Z",
+      "updatedAt": "2026-12-14T10:34:17Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 3.0,
+      "total_duration_s": 6.0,
+      "run_class": "excluded-keep-warm",
+      "jobs": [
+        {
+          "name": "Ping the API",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T10:34:14Z",
+          "completedAt": "2026-12-14T10:34:17Z",
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49254048299,
+      "workflowName": "CI / CD",
+      "conclusion": "cancelled",
+      "event": "push",
+      "headSha": "c688dcfabe7834925eed01df0fddd72a57e25fc7",
+      "createdAt": "2026-12-14T09:25:46Z",
+      "firstJobStartedAt": "2026-12-14T09:25:49Z",
+      "updatedAt": "2026-12-14T15:40:19Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 22470.0,
+      "total_duration_s": 22473.0,
+      "run_class": "excluded-cancelled",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T09:25:49Z",
+          "completedAt": "2026-12-14T09:26:05Z",
+          "duration_s": 16.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T09:26:08Z",
+          "completedAt": "2026-12-14T09:27:52Z",
+          "duration_s": 104.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T09:26:08Z",
+          "completedAt": "2026-12-14T09:26:40Z",
+          "duration_s": 32.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "cancelled",
+          "startedAt": "2026-12-14T09:27:52Z",
+          "completedAt": "2026-12-14T15:40:17Z",
+          "duration_s": 22345.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T09:27:52Z",
+          "completedAt": "2026-12-14T09:27:52Z",
+          "duration_s": 0.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "cancelled",
+          "startedAt": "2026-12-14T15:40:19Z",
+          "completedAt": "2026-12-14T15:40:17Z",
+          "duration_s": -2.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "cancelled",
+          "startedAt": "2026-12-14T15:40:19Z",
+          "completedAt": "2026-12-14T15:40:17Z",
+          "duration_s": -2.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49231938711,
+      "workflowName": "CI / CD",
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "e4201c7852ab8832f367d1c9f02b6e1a8bf4f6b1",
+      "createdAt": "2026-12-14T07:02:55Z",
+      "firstJobStartedAt": "2026-12-14T07:02:58Z",
+      "updatedAt": "2026-12-14T07:32:02Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 1744.0,
+      "total_duration_s": 1747.0,
+      "run_class": "full-deploy",
+      "jobs": [
+        {
+          "name": "Classify changed paths",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T07:02:58Z",
+          "completedAt": "2026-12-14T07:03:14Z",
+          "duration_s": 16.0
+        },
+        {
+          "name": "Backend (pytest + Ruff)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T07:03:16Z",
+          "completedAt": "2026-12-14T07:03:45Z",
+          "duration_s": 29.0
+        },
+        {
+          "name": "Frontend (lint + type-check + OpenNext build)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T07:03:17Z",
+          "completedAt": "2026-12-14T07:05:14Z",
+          "duration_s": 117.0
+        },
+        {
+          "name": "Deploy backend (Render, exact SHA, completion-gated)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T07:28:21Z",
+          "completedAt": "2026-12-14T07:29:56Z",
+          "duration_s": 95.0
+        },
+        {
+          "name": "Frontend e2e (blocking, isolated local backend)",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-14T07:05:15Z",
+          "completedAt": "2026-12-14T07:05:14Z",
+          "duration_s": -1.0
+        },
+        {
+          "name": "Deploy frontend (Cloudflare Workers)",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T07:30:49Z",
+          "completedAt": "2026-12-14T07:31:53Z",
+          "duration_s": 64.0
+        },
+        {
+          "name": "Post-deploy verification",
+          "conclusion": "success",
+          "startedAt": "2026-12-14T07:31:57Z",
+          "completedAt": "2026-12-14T07:32:02Z",
+          "duration_s": 5.0
+        }
+      ]
+    },
+    {
+      "databaseId": 49175274772,
+      "workflowName": "Keep the API warm",
+      "conclusion": "success",
+      "event": "schedule",
+      "headSha": "c44ee51bd958a2f632615d36c24f4ffe062f6dbe",
+      "createdAt": "2026-12-13T22:53:44Z",
+      "firstJobStartedAt": "2026-12-13T22:53:47Z",
+      "updatedAt": "2026-12-13T22:54:40Z",
+      "queue_duration_s": 3.0,
+      "execution_duration_s": 53.0,
+      "total_duration_s": 56.0,
+      "run_class": "excluded-keep-warm",
+      "jobs": [
+        {
+          "name": "Ping the API",
+          "conclusion": "success",
+          "startedAt": "2026-12-13T22:53:47Z",
+          "completedAt": "2026-12-13T22:54:39Z",
+          "duration_s": 52.0
+        }
+      ]
+    }
+  ],
+  "most_recent_pr_run": {
+    "databaseId": 49258173331,
+    "workflowName": "CI / CD",
+    "conclusion": "success",
+    "createdAt": "2026-12-14T09:48:49Z",
+    "firstJobStartedAt": "2026-12-14T09:48:52Z",
+    "updatedAt": "2026-12-14T09:54:11Z",
+    "queue_duration_s": 3.0,
+    "total_duration_s": 322.0,
+    "run_class": "validate-only",
+    "jobs": [
+      {
+        "name": "Classify changed paths",
+        "conclusion": "success",
+        "startedAt": "2026-12-14T09:48:52Z",
+        "completedAt": "2026-12-14T09:49:08Z",
+        "duration_s": 16.0
+      },
+      {
+        "name": "Backend (pytest + Ruff)",
+        "conclusion": "success",
+        "startedAt": "2026-12-14T09:49:11Z",
+        "completedAt": "2026-12-14T09:49:45Z",
+        "duration_s": 34.0
+      },
+      {
+        "name": "Frontend (lint + type-check + OpenNext build)",
+        "conclusion": "success",
+        "startedAt": "2026-12-14T09:49:11Z",
+        "completedAt": "2026-12-14T09:50:25Z",
+        "duration_s": 74.0
+      },
+      {
+        "name": "Frontend e2e (blocking, isolated local backend)",
+        "conclusion": "success",
+        "startedAt": "2026-12-14T09:50:29Z",
+        "completedAt": "2026-12-14T09:54:10Z",
+        "duration_s": 221.0
+      },
+      {
+        "name": "Deploy backend (Render, exact SHA, completion-gated)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-14T09:50:26Z",
+        "completedAt": "2026-12-14T09:50:25Z",
+        "duration_s": -1.0
+      },
+      {
+        "name": "Deploy frontend (Cloudflare Workers)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-14T09:50:26Z",
+        "completedAt": "2026-12-14T09:50:25Z",
+        "duration_s": -1.0
+      },
+      {
+        "name": "Post-deploy verification",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-14T09:50:26Z",
+        "completedAt": "2026-12-14T09:50:26Z",
+        "duration_s": 0.0
+      }
+    ],
+    "note": "Most recent PR run reference (supplemental; PR runs exercise validate + e2e paths)."
+  },
+  "summary": {
+    "n_runs": 10,
+    "total_duration_s": [
+      23.0,
+      124.0,
+      21.0,
+      139.0,
+      1405.0,
+      122.0,
+      6.0,
+      22473.0,
+      1747.0,
+      56.0
+    ],
+    "note": "Classes: docs-only runs (classifier no-op) still appear as completed CI/CD runs on push; see run_class per row. Cancelled/failed rows are labeled excluded-* and must not be averaged as deploy baselines."
+  }
+}

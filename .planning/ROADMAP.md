@@ -76,7 +76,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Stage A CI classifier fix, Python 3.11.18 venv, permanent golden parity suite, and local/capped/frontend/CI/live baselines (`04-BASELINES.md`)
+- [x] 04-01-PLAN.md — Stage A CI classifier fix, Python 3.11.18 venv, permanent golden parity suite, and local/capped/frontend/CI/live baselines (`04-BASELINES.md`)
 - [ ] 04-02-PLAN.md — Stage B owner-approved optimization execution, before/after proof, full parity/E2E verification, and Stage C release hold (`CODE-COMPLETE`)
 
 ## Progress
@@ -89,4 +89,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
 | 2. Verify actual production deployment | 2/2 | Complete    | 2026-12-14 |
 | 3. Simplify remaining CI/CD workflow | 2/2 | Complete | 2026-12-15 |
-| 4. Evidence-driven backend/frontend optimization | Plans: 0/2 (drafts 04-01, 04-02) | Not started | - |
+| 4. Evidence-driven backend/frontend optimization | Plans: 1/2 (04-01 Stage A complete; 04-02 awaiting owner gate) | In progress | - |

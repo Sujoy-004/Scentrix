@@ -1,0 +1,240 @@
+{
+  "generated_at_utc": "2026-12-15T07:47:58Z",
+  "api_base": "https://scentrix-api.onrender.com",
+  "frontend_base": "https://scentrix.iamsujoy004.workers.dev",
+  "method": "Sequential urllib GET/stateless POST, N=3, pacing >=1.25s. No quiz/session/start, no load test, no restart/redeploy.",
+  "keep_warm_context": "keep-warm.yml cron */16 * * * * pings Render health; Render free tier sleeps after idle, so first-sample latency may include wake time. Recorded separately via first_sample_note; medians reflect warm observations.",
+  "targets": {
+    "api_health": {
+      "url": "https://scentrix-api.onrender.com/health",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 491.8,
+        "p95_ms": 29678.7,
+        "samples_ms": [
+          32921.7,
+          380.5,
+          491.8
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 126,
+        "content_type": "application/json",
+        "cache_control": null
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "api_catalog20": {
+      "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=20&offset=0",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 429.3,
+        "p95_ms": 575.3,
+        "samples_ms": [
+          591.5,
+          429.3,
+          386.8
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 12695,
+        "content_type": "application/json",
+        "cache_control": null
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "api_detail_probe": {
+      "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 392.2,
+        "p95_ms": 442.7,
+        "samples_ms": [
+          448.3,
+          389.2,
+          392.2
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 784,
+        "content_type": "application/json",
+        "cache_control": null
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "api_reco_state0": {
+      "url": "https://scentrix-api.onrender.com/recommendations/guest",
+      "method": "POST",
+      "stats": {
+        "n": 3,
+        "median_ms": 387.1,
+        "p95_ms": 388.0,
+        "samples_ms": [
+          383.9,
+          388.1,
+          387.1
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 6122,
+        "content_type": "application/json",
+        "cache_control": null
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "api_reco_state1": {
+      "url": "https://scentrix-api.onrender.com/recommendations/guest",
+      "method": "POST",
+      "stats": {
+        "n": 3,
+        "median_ms": 603.5,
+        "p95_ms": 1054.9,
+        "samples_ms": [
+          489.6,
+          1105.1,
+          603.5
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 6969,
+        "content_type": "application/json",
+        "cache_control": null
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "api_reco_state2": {
+      "url": "https://scentrix-api.onrender.com/recommendations/guest",
+      "method": "POST",
+      "stats": {
+        "n": 3,
+        "median_ms": 486.8,
+        "p95_ms": 850.5,
+        "samples_ms": [
+          890.9,
+          388.6,
+          486.8
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 7753,
+        "content_type": "application/json",
+        "cache_control": null
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "front_home": {
+      "url": "https://scentrix.iamsujoy004.workers.dev/",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 1621.8,
+        "p95_ms": 1661.9,
+        "samples_ms": [
+          1621.8,
+          1307.3,
+          1666.4
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 43079,
+        "content_type": "text/html; charset=utf-8",
+        "cache_control": "s-maxage=31536000"
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "front_families": {
+      "url": "https://scentrix.iamsujoy004.workers.dev/families",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 1104.3,
+        "p95_ms": 1426.3,
+        "samples_ms": [
+          1462.1,
+          1104.3,
+          782.3
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 21827,
+        "content_type": "text/html; charset=utf-8",
+        "cache_control": "s-maxage=31536000"
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "front_family_amber": {
+      "url": "https://scentrix.iamsujoy004.workers.dev/families/amber",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 1325.8,
+        "p95_ms": 1767.8,
+        "samples_ms": [
+          1325.8,
+          1816.9,
+          620.4
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 30342,
+        "content_type": "text/html; charset=utf-8",
+        "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "front_recommendations": {
+      "url": "https://scentrix.iamsujoy004.workers.dev/recommendations",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 1085.4,
+        "p95_ms": 1189.8,
+        "samples_ms": [
+          1085.4,
+          1201.4,
+          952.5
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 12500,
+        "content_type": "text/html; charset=utf-8",
+        "cache_control": "s-maxage=31536000"
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    },
+    "front_detail_probe": {
+      "url": "https://scentrix.iamsujoy004.workers.dev/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+      "method": "GET",
+      "stats": {
+        "n": 3,
+        "median_ms": 769.1,
+        "p95_ms": 887.9,
+        "samples_ms": [
+          644.2,
+          901.1,
+          769.1
+        ]
+      },
+      "last": {
+        "status": 200,
+        "bytes": 16835,
+        "content_type": "text/html; charset=utf-8",
+        "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "first_sample_note": "Sample 0 may be a cold-woken Render instance; median across N with >=1s pacing is the recorded warm observation separate from first-sample cold-wake latency."
+    }
+  }
+}

@@ -1,0 +1,1968 @@
+{
+  "mode": "timings",
+  "generated_at_utc": "2026-12-15T07:56:01.421Z",
+  "commit_note": "HEAD at collection time recorded by the caller in 04-BASELINES.md; this script does not shell out to git.",
+  "runtime_note": "Timings use local next start (Node) + local Uvicorn; Cloudflare Worker runtime is documented separately in the live probe.",
+  "timings": {
+    "browser_version": "159.0.8154.6",
+    "servers": {
+      "backend": "uvicorn :8001 single worker (backend/venv python)",
+      "frontend": "next start :3000 (production build; local Node runtime, NOT Cloudflare Worker)"
+    },
+    "results": {
+      "desktop-1280x720": {
+        "cold-cache": {
+          "/": {
+            "load_median_ms": 101,
+            "lcp_median_ms": 916,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 9,
+                  "domContentLoaded": 46,
+                  "load": 252,
+                  "duration": 252,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 200
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 332
+                    }
+                  ]
+                },
+                "lcp_ms": 1176
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 23,
+                  "load": 101,
+                  "duration": 101,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 68
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 100
+                    }
+                  ]
+                },
+                "lcp_ms": 116
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 19,
+                  "load": 77,
+                  "duration": 77,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 48
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 100
+                    }
+                  ]
+                },
+                "lcp_ms": 916
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families": {
+            "load_median_ms": 54,
+            "lcp_median_ms": 140,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 11,
+                  "domContentLoaded": 54,
+                  "load": 54,
+                  "duration": 54,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 176
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 176
+                    }
+                  ]
+                },
+                "lcp_ms": 176
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 3,
+                  "domContentLoaded": 13,
+                  "load": 45,
+                  "duration": 45,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 136
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 136
+                    }
+                  ]
+                },
+                "lcp_ms": 136
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 17,
+                  "load": 60,
+                  "duration": 60,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 140
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 140
+                    }
+                  ]
+                },
+                "lcp_ms": 140
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families/amber": {
+            "load_median_ms": 354,
+            "lcp_median_ms": 892,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 367,
+                  "domContentLoaded": 442,
+                  "load": 467,
+                  "duration": 467,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 564
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 596
+                    }
+                  ]
+                },
+                "lcp_ms": 1400
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 15,
+                  "domContentLoaded": 353,
+                  "load": 354,
+                  "duration": 354,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 636
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 680
+                    }
+                  ]
+                },
+                "lcp_ms": 704
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 24,
+                  "domContentLoaded": 56,
+                  "load": 68,
+                  "duration": 68,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 368
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 396
+                    }
+                  ]
+                },
+                "lcp_ms": 892
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/fragrances/frag_elizabeth-arden_provocative-woman_2004": {
+            "load_median_ms": 147,
+            "lcp_median_ms": 720,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 32,
+                  "domContentLoaded": 387,
+                  "load": 387,
+                  "duration": 387,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 396
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 472
+                    }
+                  ]
+                },
+                "lcp_ms": 732
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 18,
+                  "domContentLoaded": 147,
+                  "load": 147,
+                  "duration": 147,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 332
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 352
+                    }
+                  ]
+                },
+                "lcp_ms": 720
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 21,
+                  "domContentLoaded": 73,
+                  "load": 79,
+                  "duration": 79,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 224
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 224
+                    }
+                  ]
+                },
+                "lcp_ms": 468
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_ABORTED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/quiz": {
+            "load_median_ms": 99,
+            "lcp_median_ms": 1868,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 18,
+                  "domContentLoaded": 78,
+                  "load": 99,
+                  "duration": 99,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 732
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 732
+                    }
+                  ]
+                },
+                "lcp_ms": 808
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 28,
+                  "load": 60,
+                  "duration": 60,
+                  "paints": []
+                },
+                "lcp_ms": null
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 167,
+                  "load": 246,
+                  "duration": 246,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 1140
+                    }
+                  ]
+                },
+                "lcp_ms": 1868
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/recommendations": {
+            "load_median_ms": 75,
+            "lcp_median_ms": 488,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 17,
+                  "domContentLoaded": 49,
+                  "load": 75,
+                  "duration": 75,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 168
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 448
+                    }
+                  ]
+                },
+                "lcp_ms": 448
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 7,
+                  "domContentLoaded": 34,
+                  "load": 59,
+                  "duration": 59,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 488
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 488
+                    }
+                  ]
+                },
+                "lcp_ms": 488
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 14,
+                  "domContentLoaded": 49,
+                  "load": 75,
+                  "duration": 75,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 500
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 500
+                    }
+                  ]
+                },
+                "lcp_ms": 572
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          }
+        },
+        "warm-cache": {
+          "/": {
+            "load_median_ms": 106,
+            "lcp_median_ms": 932,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 9,
+                  "domContentLoaded": 47,
+                  "load": 268,
+                  "duration": 268,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 148
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 304
+                    }
+                  ]
+                },
+                "lcp_ms": 304
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 37,
+                  "load": 106,
+                  "duration": 106,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 80
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 112
+                    }
+                  ]
+                },
+                "lcp_ms": 932
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 8,
+                  "domContentLoaded": 35,
+                  "load": 102,
+                  "duration": 102,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 84
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 112
+                    }
+                  ]
+                },
+                "lcp_ms": 932
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families": {
+            "load_median_ms": 62,
+            "lcp_median_ms": 176,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 19,
+                  "domContentLoaded": 142,
+                  "load": 142,
+                  "duration": 142,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 284
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 284
+                    }
+                  ]
+                },
+                "lcp_ms": 284
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 25,
+                  "load": 62,
+                  "duration": 62,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 176
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 176
+                    }
+                  ]
+                },
+                "lcp_ms": 176
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 16,
+                  "load": 53,
+                  "duration": 53,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 160
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 160
+                    }
+                  ]
+                },
+                "lcp_ms": 160
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families/amber": {
+            "load_median_ms": 78,
+            "lcp_median_ms": 620,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 17,
+                  "domContentLoaded": 45,
+                  "load": 67,
+                  "duration": 67,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 176
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 252
+                    }
+                  ]
+                },
+                "lcp_ms": 1044
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 25,
+                  "domContentLoaded": 80,
+                  "load": 92,
+                  "duration": 92,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 524
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 580
+                    }
+                  ]
+                },
+                "lcp_ms": 612
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 26,
+                  "domContentLoaded": 63,
+                  "load": 78,
+                  "duration": 78,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 428
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 476
+                    }
+                  ]
+                },
+                "lcp_ms": 620
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/fragrances/frag_elizabeth-arden_provocative-woman_2004": {
+            "load_median_ms": 88,
+            "lcp_median_ms": 608,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 19,
+                  "domContentLoaded": 61,
+                  "load": 88,
+                  "duration": 88,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 276
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 324
+                    }
+                  ]
+                },
+                "lcp_ms": 632
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 25,
+                  "domContentLoaded": 84,
+                  "load": 84,
+                  "duration": 84,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 252
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 276
+                    }
+                  ]
+                },
+                "lcp_ms": 608
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 15,
+                  "domContentLoaded": 108,
+                  "load": 108,
+                  "duration": 108,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 240
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 292
+                    }
+                  ]
+                },
+                "lcp_ms": 596
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/quiz": {
+            "load_median_ms": 72,
+            "lcp_median_ms": 1024,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 9,
+                  "domContentLoaded": 54,
+                  "load": 72,
+                  "duration": 72,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 764
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 764
+                    }
+                  ]
+                },
+                "lcp_ms": 804
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 7,
+                  "domContentLoaded": 50,
+                  "load": 77,
+                  "duration": 77,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 936
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 936
+                    }
+                  ]
+                },
+                "lcp_ms": 1108
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 25,
+                  "load": 53,
+                  "duration": 53,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 888
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 888
+                    }
+                  ]
+                },
+                "lcp_ms": 1024
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/recommendations": {
+            "load_median_ms": 63,
+            "lcp_median_ms": 1004,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 42,
+                  "load": 67,
+                  "duration": 67,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 340
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 744
+                    }
+                  ]
+                },
+                "lcp_ms": 1316
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 36,
+                  "load": 60,
+                  "duration": 60,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 216
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 476
+                    }
+                  ]
+                },
+                "lcp_ms": 568
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 32,
+                  "load": 63,
+                  "duration": 63,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 448
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 448
+                    }
+                  ]
+                },
+                "lcp_ms": 1004
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          }
+        }
+      },
+      "mobile-375x812": {
+        "cold-cache": {
+          "/": {
+            "load_median_ms": 97,
+            "lcp_median_ms": 104,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 12,
+                  "domContentLoaded": 147,
+                  "load": 251,
+                  "duration": 251,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 140
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 252
+                    }
+                  ]
+                },
+                "lcp_ms": 1088
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 26,
+                  "load": 97,
+                  "duration": 97,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 72
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 104
+                    }
+                  ]
+                },
+                "lcp_ms": 104
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 21,
+                  "load": 93,
+                  "duration": 93,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 60
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 76
+                    }
+                  ]
+                },
+                "lcp_ms": 92
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families": {
+            "load_median_ms": 56,
+            "lcp_median_ms": 108,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 9,
+                  "domContentLoaded": 47,
+                  "load": 59,
+                  "duration": 59,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 136
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 136
+                    }
+                  ]
+                },
+                "lcp_ms": 136
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 17,
+                  "load": 56,
+                  "duration": 56,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 104
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 104
+                    }
+                  ]
+                },
+                "lcp_ms": 104
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 17,
+                  "load": 47,
+                  "duration": 47,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 108
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 108
+                    }
+                  ]
+                },
+                "lcp_ms": 108
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families/amber": {
+            "load_median_ms": 100,
+            "lcp_median_ms": 564,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 16,
+                  "domContentLoaded": 39,
+                  "load": 65,
+                  "duration": 65,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 132
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 160
+                    }
+                  ]
+                },
+                "lcp_ms": 160
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 17,
+                  "domContentLoaded": 105,
+                  "load": 106,
+                  "duration": 106,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 560
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 584
+                    }
+                  ]
+                },
+                "lcp_ms": 916
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 17,
+                  "domContentLoaded": 62,
+                  "load": 100,
+                  "duration": 100,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 316
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 348
+                    }
+                  ]
+                },
+                "lcp_ms": 564
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/fragrances/frag_elizabeth-arden_provocative-woman_2004": {
+            "load_median_ms": 64,
+            "lcp_median_ms": 472,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 12,
+                  "domContentLoaded": 36,
+                  "load": 56,
+                  "duration": 56,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 160
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 176
+                    }
+                  ]
+                },
+                "lcp_ms": 1016
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 17,
+                  "domContentLoaded": 57,
+                  "load": 64,
+                  "duration": 64,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 128
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 164
+                    }
+                  ]
+                },
+                "lcp_ms": 472
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 16,
+                  "domContentLoaded": 58,
+                  "load": 65,
+                  "duration": 65,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 124
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 132
+                    }
+                  ]
+                },
+                "lcp_ms": 460
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/quiz": {
+            "load_median_ms": 70,
+            "lcp_median_ms": 1108,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 58,
+                  "load": 63,
+                  "duration": 63,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 292
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 528
+                    }
+                  ]
+                },
+                "lcp_ms": 980
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 8,
+                  "domContentLoaded": 41,
+                  "load": 70,
+                  "duration": 70,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 296
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 564
+                    }
+                  ]
+                },
+                "lcp_ms": 1108
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 7,
+                  "domContentLoaded": 54,
+                  "load": 82,
+                  "duration": 82,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 300
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 480
+                    }
+                  ]
+                },
+                "lcp_ms": 1144
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/recommendations": {
+            "load_median_ms": 60,
+            "lcp_median_ms": 388,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 40,
+                  "load": 68,
+                  "duration": 68,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 68
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 312
+                    }
+                  ]
+                },
+                "lcp_ms": 388
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 32,
+                  "load": 59,
+                  "duration": 59,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 72
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 308
+                    }
+                  ]
+                },
+                "lcp_ms": 308
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 8,
+                  "domContentLoaded": 31,
+                  "load": 60,
+                  "duration": 60,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 64
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 304
+                    }
+                  ]
+                },
+                "lcp_ms": 484
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          }
+        },
+        "warm-cache": {
+          "/": {
+            "load_median_ms": 96,
+            "lcp_median_ms": 116,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 293,
+                  "load": 307,
+                  "duration": 307,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 224
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 356
+                    }
+                  ]
+                },
+                "lcp_ms": 1192
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 26,
+                  "load": 91,
+                  "duration": 91,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 60
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 100
+                    }
+                  ]
+                },
+                "lcp_ms": 100
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 35,
+                  "load": 96,
+                  "duration": 96,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 100
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 116
+                    }
+                  ]
+                },
+                "lcp_ms": 116
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families": {
+            "load_median_ms": 62,
+            "lcp_median_ms": 112,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 4,
+                  "domContentLoaded": 59,
+                  "load": 59,
+                  "duration": 59,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 120
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 120
+                    }
+                  ]
+                },
+                "lcp_ms": 120
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 39,
+                  "load": 70,
+                  "duration": 70,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 112
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 112
+                    }
+                  ]
+                },
+                "lcp_ms": 112
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 9,
+                  "domContentLoaded": 60,
+                  "load": 62,
+                  "duration": 62,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 112
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 112
+                    }
+                  ]
+                },
+                "lcp_ms": 112
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": []
+          },
+          "/families/amber": {
+            "load_median_ms": 104,
+            "lcp_median_ms": 1184,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 20,
+                  "domContentLoaded": 58,
+                  "load": 106,
+                  "duration": 106,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 144
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 176
+                    }
+                  ]
+                },
+                "lcp_ms": 660
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 16,
+                  "domContentLoaded": 66,
+                  "load": 82,
+                  "duration": 82,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 344
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 364
+                    }
+                  ]
+                },
+                "lcp_ms": 1184
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 16,
+                  "domContentLoaded": 81,
+                  "load": 104,
+                  "duration": 104,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 444
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 476
+                    }
+                  ]
+                },
+                "lcp_ms": 1316
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/catalog?limit=200&offset=0&family=amber",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/fragrances/frag_elizabeth-arden_provocative-woman_2004": {
+            "load_median_ms": 55,
+            "lcp_median_ms": 512,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 28,
+                  "domContentLoaded": 67,
+                  "load": 89,
+                  "duration": 89,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 196
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 220
+                    }
+                  ]
+                },
+                "lcp_ms": 508
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 16,
+                  "domContentLoaded": 55,
+                  "load": 55,
+                  "duration": 55,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 164
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 196
+                    }
+                  ]
+                },
+                "lcp_ms": 512
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 14,
+                  "domContentLoaded": 48,
+                  "load": 54,
+                  "duration": 54,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 156
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 176
+                    }
+                  ]
+                },
+                "lcp_ms": 1004
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/frag_elizabeth-arden_provocative-woman_2004",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/quiz": {
+            "load_median_ms": 78,
+            "lcp_median_ms": 1120,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 70,
+                  "load": 80,
+                  "duration": 80,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 272
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 464
+                    }
+                  ]
+                },
+                "lcp_ms": 1120
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 27,
+                  "load": 65,
+                  "duration": 65,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 392
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 752
+                    }
+                  ]
+                },
+                "lcp_ms": 1236
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 28,
+                  "domContentLoaded": 47,
+                  "load": 78,
+                  "duration": 78,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 440
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 684
+                    }
+                  ]
+                },
+                "lcp_ms": 724
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/fragrances/quiz/session/start",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          },
+          "/recommendations": {
+            "load_median_ms": 56,
+            "lcp_median_ms": 556,
+            "timings": [
+              {
+                "rep": 0,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 23,
+                  "load": 56,
+                  "duration": 56,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 80
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 252
+                    }
+                  ]
+                },
+                "lcp_ms": 404
+              },
+              {
+                "rep": 1,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 28,
+                  "load": 55,
+                  "duration": 55,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 156
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 384
+                    }
+                  ]
+                },
+                "lcp_ms": 556
+              },
+              {
+                "rep": 2,
+                "nav": {
+                  "responseStart": 6,
+                  "domContentLoaded": 26,
+                  "load": 57,
+                  "duration": 57,
+                  "paints": [
+                    {
+                      "name": "first-paint",
+                      "startTime": 84
+                    },
+                    {
+                      "name": "first-contentful-paint",
+                      "startTime": 372
+                    }
+                  ]
+                },
+                "lcp_ms": 972
+              }
+            ],
+            "api_waterfall_sample": [],
+            "request_failures": [
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              },
+              {
+                "url": "https://scentrix-api.onrender.com/recommendations/guest",
+                "error": "net::ERR_FAILED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "server_log_tail": "FE:\n> frontend@0.0.1 start\n> next start\n\nFE:▲ Next.js 16.3.8\nFE:- Local:         http://localhost:3000\n- Network:       http://10.5.7.72:3000\nFE:✓ Ready in 271ms\nFE-ERR:⚠ Warning: Next.js ignored package-lock.json in C:\\Users\\KIIT because it is outside the current Git repository (C:\\Users\\KIIT\\Documents\\projects\\Scentrix).\n To use this directory, set `outputFileTracingRoot` in your Next.js config.\n\nFE:✓ Running next.config.ts took 54ms\nBE-ERR:INFO:     Started server process [25360]\r\nBE-ERR:INFO:     Waiting for application startup.\r\nBE-ERR:INFO:     Application startup complete.\r\nBE-ERR:INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)\r\nBE:INFO:     127.0.0.1:52603 - \"GET /health HTTP/1.1\" 200 OK\r\nFE-ERR:(node:26236) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\nBE:INFO:     127.0.0.1:59724 - \"GET /health HTTP/1.1\" 200 OK\r\n"
+  },
+  "bundles": {
+    "open_next_exists": true,
+    "worker_js_bytes": 2278,
+    "handler_mjs_bytes": 3711777,
+    "client_js_chunks_total_bytes": 949394,
+    "client_js_chunk_count": 17,
+    "top_client_js": [
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\1rj7ns8rte9vc.js",
+        "size": 229156
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\3d3qcqzuimm1m.js",
+        "size": 160161
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\2ytjen_0hkp32.js",
+        "size": 119486
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\0cz1d0mv5g_q7.js",
+        "size": 112594
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\1nmi3ze1y1_db.js",
+        "size": 60821
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\3v6ha7w_tvcfj.js",
+        "size": 38895
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\3racxro_fnr31.js",
+        "size": 37299
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\2mmpezlrfmbu5.js",
+        "size": 34718
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\0b63eafxeg0lx.js",
+        "size": 34121
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\09zwwsx8wbsh7.js",
+        "size": 29618
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\0w6de7cq8hkcb.js",
+        "size": 27405
+      },
+      {
+        "file": "\\.open-next\\assets\\_next\\static\\chunks\\2mgin5c_f0obg.js",
+        "size": 17075
+      }
+    ],
+    "client_css_total_bytes": 0,
+    "top_client_css": [],
+    "open_next_assets_total_bytes": 59697496,
+    "open_next_assets_file_count": 4622,
+    "public_static_total_bytes": 58360213,
+    "public_static_file_count": 4583,
+    "public_static_top": [
+      {
+        "file": "\\public\\assets\\top_hero.mp4",
+        "size": 1797188
+      },
+      {
+        "file": "\\public\\assets\\ui\\step_card_bg.png",
+        "size": 861809
+      },
+      {
+        "file": "\\public\\assets\\family\\woody.webp",
+        "size": 425966
+      },
+      {
+        "file": "\\public\\assets\\family\\fruity.webp",
+        "size": 367956
+      },
+      {
+        "file": "\\public\\assets\\family\\leather.webp",
+        "size": 366490
+      },
+      {
+        "file": "\\public\\assets\\family\\powdery.webp",
+        "size": 339180
+      },
+      {
+        "file": "\\public\\assets\\family\\oriental.webp",
+        "size": 302604
+      },
+      {
+        "file": "\\public\\assets\\family\\citrus.webp",
+        "size": 296444
+      },
+      {
+        "file": "\\public\\assets\\family\\smoky.webp",
+        "size": 275692
+      },
+      {
+        "file": "\\public\\assets\\family\\earthy.webp",
+        "size": 273118
+      }
+    ],
+    "headers_rules": "# https://developers.cloudflare.com/workers/static-assets/headers\r\n# https://opennext.js.org/cloudflare/caching#static-assets-caching\r\n/_next/static/*\r\n  Cache-Control: public,max-age=31536000,immutable\r\n",
+    "posthog_in_client_chunks": [],
+    "posthog_in_handler_meta": false,
+    "node_modules_bytes": 781070571
+  }
+}
