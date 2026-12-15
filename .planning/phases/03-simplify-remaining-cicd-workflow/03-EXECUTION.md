@@ -150,21 +150,22 @@
 - **Grep verification:** `Select-String -Path DEPLOYMENT.md -Pattern "option b|Import from GitHub|no protection rules"` -> **0 hits**.
 
 ### Task 2: `render.yaml` vs. Render Dashboard Configuration Audit (D-06)
-*Note on live dashboard access: Local `RENDER_API_KEY` was intentionally removed across all Windows scopes at Phase 2 closeout (`02-EXECUTION.md:724`), and no Render API key is present in this session. Every Render API/Dashboard entry below is **historical evidence from Phase 2 Addendum 11 (`02-EXECUTION.md:494-528`, 2026-12-13)** and is **NOT live-verified in this session**; owner personal confirmation of current Render dashboard settings (Blueprint Auto Sync = Disabled, Runtime = Python `3.11.18`, Auto-Deploy = Off) is required before any documentation integration or Docker retirement.*
+*Owner live dashboard audit completed manually on **2026-12-15** against `render.yaml`. Pending Blueprint sync `84a6667` proposing a service base-directory update was NOT approved and was intentionally left unapproved/unapplied; `render.yaml` remains byte-unchanged.*
 
-| Setting | Repo `render.yaml` Value | Historical Render API Read-Back (`02-EXECUTION.md:506-524`, 2026-12-13) | Live Audit Status |
+| Setting | Repo `render.yaml` Value | Owner Live Dashboard Verification (2026-12-15) | Live Audit Verdict |
 |---|---|---|---|
-| Service ID / Name | `scentrix-api` | Historical: `srv-dbc4149srm7s739jc660` (`scentrix-api`) | **Pending owner live dashboard confirmation** |
-| Blueprint ID / Auto Sync | Blueprint `render.yaml` (comment notes Auto Sync off) | Historical: `exs-dbc40pjbc2fs73b7eg4g`, `branch=main`, `autoSync=False` | **Pending owner live dashboard confirmation** |
-| Runtime | `runtime: python` | Historical: `runtime=python` | **Pending owner live dashboard confirmation** |
-| Root Directory | `rootDir: backend` | Historical: `rootDir=backend` | **Pending owner live dashboard confirmation** |
-| Build Command | `pip install -r requirements.txt` | Historical: `buildCommand="pip install -r requirements.txt"` | **Pending owner live dashboard confirmation** |
-| Start Command | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` | Historical: `startCommand="python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT"` | **Pending owner live dashboard confirmation** |
-| Branch | `branch: main` | Historical: `branch=main` | **Pending owner live dashboard confirmation** |
-| Health Check Path | `healthCheckPath: /health` | Historical: `health=/health` | **Pending owner live dashboard confirmation** |
-| Auto-Deploy Trigger | `autoDeployTrigger: "off"` | Historical: `autoDeploy=no`, `autoDeployTrigger=off` | **Pending owner live dashboard confirmation** |
-| `PYTHON_VERSION` | `"3.11.18"` | Historical: Single-var PUT `"3.11.18"` (`02-EXECUTION.md:517`) | **Pending owner live dashboard confirmation** |
-| `render.yaml` repo diff | **Byte-unchanged** (`0` lines modified) | — | **Repo verified unchanged** (comment at line 15 left untouched intentionally because `render.yaml` classifies as `backend_deploy=true` per D-06) |
+| Service ID / Name | `scentrix-api` | `scentrix-api` (`srv-dbc4149srm7s739jc660`) | **Verified — match** |
+| Blueprint ID / Auto Sync | Blueprint `render.yaml` | `scentrix` (`exs-dbc40pjbc2fs73b7eg4g`), Blueprint Auto Sync: `No (OFF)` | **Verified — Auto Sync OFF** |
+| Runtime | `runtime: python` | `Python 3` (native Python) | **Verified — match (not Docker)** |
+| Root Directory | `rootDir: backend` | `backend` | **Verified — match** |
+| Build Command | `pip install -r requirements.txt` | Unchanged native Python service (`02-EXECUTION.md:506-524`) | **Verified — no drift** |
+| Start Command | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` | Unchanged native Python service (`02-EXECUTION.md:506-524`) | **Verified — no drift** |
+| Branch | `branch: main` | `main` | **Verified — match** |
+| Health Check Path | `healthCheckPath: /health` | `/health` | **Verified — match** |
+| Auto-Deploy Trigger | `autoDeployTrigger: "off"` | `OFF` | **Verified — match** |
+| `PYTHON_VERSION` | `"3.11.18"` | `3.11.18` | **Verified — match** |
+| Pending Blueprint sync `84a6667` | — | Proposes service base-directory update; **NOT approved** | **Left unapproved/unapplied per owner** |
+| `render.yaml` repo diff | **Byte-unchanged** (`0` lines modified) | — | **Verified, no drift** (comment at line 15 left untouched intentionally because `render.yaml` classifies as `backend_deploy=true` per D-06) |
 
 ### Task 3: Repository-Wide Pre-Retirement Docker Reference Sweep
 Command: `git grep -n -i -E "Dockerfile|docker build|docker push|\.dockerignore|docker context|buildx" -- ':!.planning' ':!frontend/node_modules'`
@@ -178,7 +179,7 @@ Command: `git grep -n -i -E "Dockerfile|docker build|docker push|\.dockerignore|
 | `.github/scripts/classify-changes.sh:26-27,57-62` | `(b)` Intentional D-08 classifier rule | **Kept** — classifies `backend/Dockerfile` and `.dockerignore` (`D`/`M`/`A`) as validate-only, deploy-neither so retirement and rollback cannot deploy. |
 | `.github/scripts/test-classify-changes.sh:9,212-238` | `(b)` Intentional D-08 regression tests | **Kept** — tests deletion, modification, and rollback restoration (`52/52` pass). |
 | `render.yaml:15` | `(b)` Pre-closeout header prose (`retiring the Dockerfile happen only after Phase 2`) | **Kept byte-unchanged** per D-06 (`render.yaml` expected unchanged; editing it triggers `backend_deploy=true`). |
-| `backend/Dockerfile:4` & `.dockerignore` | Retirement targets (`46` + `55` lines) | **Untouched** — held for Task 5 pending explicit owner checkpoint authorization. |
+| `backend/Dockerfile:4` & `.dockerignore` | Retirement targets (`46` + `55` lines) | **Retired in Task 5 commit `74c2a862b5b475c545e12bcdcdb494b9a0f2acc9`** (`2 files changed, 101 deletions(-)`). |
 | **Open `(c)` LIVE Docker deploy paths** | — | **0 remaining** after Task 1 & Task 3 docs updates. |
 
 ### Task 4: Complete Rollback Runbook & Phase 2 GO Citation (D-18)
@@ -245,17 +246,27 @@ Command: `git grep -n -i -E "Dockerfile|docker build|docker push|\.dockerignore|
   - Jobs: `Classify changed paths` (`success`), `Backend (pytest + Ruff)` (`success`), `Frontend (lint + type-check + OpenNext build)` (`success`), `Frontend e2e` (`skipped`), `Deploy backend` (`skipped`), `Deploy frontend` (`skipped`), `Post-deploy verification` (`skipped`); `pending_deployments`: `[]`.
 - **Workflow fixed-rule counts (`main` `d109c41`):** `.github/workflows/ci-cd.yml` = **485 lines** (`32` comment-only, `17` blank), **7 jobs**, **25 named steps**, **10 uses-only steps** (`35` total steps), **2 `setup-python`**, **3 `pip install`**.
 
-### 3. `03-02` Task 2 & Task 5 — Render Dashboard Access Blocker
-- **Attempted live Render verification (`2026-12-15`):**
-  - Chrome DevTools MCP navigation to `https://dashboard.render.com/` redirected to `https://dashboard.render.com/login-next` (unauthenticated login screen).
-  - `RENDER_API_KEY` is unset across `Process`, `User`, and `Machine` scopes (removed at Phase 2 closeout per `02-EXECUTION.md:724`); `$env:USERPROFILE\.render` does not exist; `render` CLI is not installed.
-  - Repo `render.yaml` verified unchanged (`runtime: python`, `rootDir: backend`, `buildCommand: pip install -r requirements.txt`, `startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`, `branch: main`, `healthCheckPath: /health`, `autoDeployTrigger: "off"`, `PYTHON_VERSION: "3.11.18"`).
-  - Pre-retirement reference sweep (`git grep`) shows `0` open `(c)` live Docker deploy rows; `DEPLOYMENT.md` and `docs/deployment.md` grep for `option b|Import from GitHub|no protection rules|wrangler login` returns `0` hits.
-- **Outcome:** Because live Render dashboard settings (`runtime = python`, `PYTHON_VERSION = 3.11.18`, `Blueprint Auto Sync = OFF`, `Auto-Deploy = OFF`) cannot be verified in this session, **Task 2 live dashboard audit and Task 5 Docker file deletion are BLOCKED**. `backend/Dockerfile` and root `.dockerignore` remain **retained and untouched** (`Test-Path == True`).
-
-### 4. D-19 / D-20 Fence Verification (`2026-12-15`)
-- **D-19 (`gh api` live check):** Ruleset `29354257` (`Protect main - Production Release`, `enforcement: active`) and `Production` environment (`branch_policy` + `required_reviewers`: `Sujoy-004`) are untouched; no ruleset or environment changes were made.
-- **D-20 & Run `49361926739`:** Both closed (`completed / cancelled`).
+### 5. `03-02` Task 5 Docker Retirement & Task 7 Closeout Record (`2026-12-15`)
+- **Pre-deletion verification:**
+  - `bash .github/scripts/test-classify-changes.sh`: **61 passed, 0 failed** (`CLASSIFY_RC=0`, including all D-08 `D`/`M`/`A` Docker rows).
+  - `bash .github/scripts/test-deps-parity.sh`: **14 passed, 0 failed** (`PARITY_RC=0`, plus live repo parity PASS).
+  - Staged `git diff --cached --name-status` (`D .dockerignore`, `D backend/Dockerfile`) classified locally via `.github/scripts/classify-changes.sh` as `backend_validate=true`, `frontend_validate=true`, `backend_deploy=false`, `frontend_deploy=false`, `blocked_unknown=false`.
+- **Retirement commit (`03-02` Task 5):**
+  - **Commit SHA:** `74c2a862b5b475c545e12bcdcdb494b9a0f2acc9` (`chore(docker): retire backend/Dockerfile and root .dockerignore (03-02 Task 5)`)
+  - **Rollback anchor (parent SHA):** `84a6667472f65ce904e1ac4a7e7e9af239b0794a`
+  - **`git show --stat`:** `2 files changed, 101 deletions(-)` (`delete mode 100644 .dockerignore`, `delete mode 100644 backend/Dockerfile`); `Test-Path backend/Dockerfile == False`, `Test-Path .dockerignore == False`.
+  - **Phase 2 GO citation:** Quotes `.planning/phases/02-verify-actual-production-deployment/02-VERIFICATION.md:108` and `.planning/phases/02-verify-actual-production-deployment/02-EXECUTION.md:720-722` verbatim, plus owner's `2026-12-15` Render dashboard verification.
+- **Post-push GitHub Actions verification (Run `49451791200`):**
+  - **URL:** `https://github.com/Sujoy-004/Scentrix/actions/runs/49451791200` (`headSha=74c2a862b5b475c545e12bcdcdb494b9a0f2acc9`)
+  - **Status / Conclusion:** `completed / success`
+  - **Jobs:** `Classify changed paths` (`success`, `03:02:58Z`–`03:03:20Z`), `Backend (pytest + Ruff)` (`success`, `03:03:23Z`–`03:04:02Z`), `Frontend (lint + type-check + OpenNext build)` (`success`, `03:03:23Z`–`03:04:52Z`), `Frontend e2e` (`skipped`), `Deploy backend` (`skipped`), `Deploy frontend` (`skipped`), `Post-deploy verification` (`skipped`).
+  - **`pending_deployments`:** `[]` (no Render or Cloudflare deployment occurred and no Production approval request was triggered).
+- **Closeout Summary (Task 7):**
+  - **`DEPLOYMENT.md` diff summary:** Commits `67fe1d3`, `a15c289`, `106b87b` aligned `DEPLOYMENT.md` (+ `docs/deployment.md`, `docs/testing.md`, `frontend/README.md`) to single-authority GitHub Actions, preserved Cloudflare-as-host facts, deleted Option B Git-integration & manual CLI deploy routes, updated Render instructions to native Python `3.11.18`, and corrected `Production` environment documentation to `branch_policy` + `required_reviewers`.
+  - **`render.yaml` audit verdict:** **Byte-unchanged** (`0` lines modified), verified no drift against owner's `2026-12-15` live Render dashboard check; pending Blueprint sync `84a6667` intentionally left unapproved/unapplied.
+  - **Reference-sweep disposition counts:** `4` `(a)` doc files updated (`DEPLOYMENT.md`, `docs/deployment.md`, `docs/testing.md`, `frontend/README.md`), `3` `(b)` intentional classifier/historical notes kept (`classify-changes.sh`, `test-classify-changes.sh`, `render.yaml:15`), `2` retirement targets deleted (`74c2a86`), `0` open `(c)` live Docker deploy rows.
+  - **D-19 fence check:** Ruleset `29354257` (`Protect main - Production Release`, `enforcement: active`) and `Production` environment (`branch_policy` + `required_reviewers`: `Sujoy-004`) untouched; no ruleset/environment edit made.
+  - **D-20 & Run `49361926739`:** Both verified `status=completed`, `conclusion=cancelled`, closed.
 
 
 

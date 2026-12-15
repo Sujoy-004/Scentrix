@@ -26,7 +26,7 @@
 - [x] **CICD-01**: ci-cd.yml is simplified post-Docker (separate runtime and dev Python install paths guarded by check-deps-parity.sh per D-09/D-10; dead Docker/Buildx steps and stale comments removed) with no loss of required checks
 - [x] **CICD-02**: Gated deploy invariants preserved verbatim: PR validate-only, exact-SHA Render deploy hook + commit.id poll, backend-before-frontend order, production concurrency group never cancelled
 - [x] **CICD-03**: Workflow wall-clock and duplication measurably reduced versus the 508-line main baseline (and 577-line historical reference), with before/after job/step counts recorded
-- [ ] **CICD-04**: DEPLOYMENT.md and render.yaml comments updated to describe the native runtime accurately, live Render dashboard reconciled, and backend/Dockerfile + root .dockerignore retired in a separate reversible commit (`DEPLOYMENT.md` & docs updated on `main`; `03-02` Task 2 live dashboard audit & Task 5 Docker deletion blocked on Render dashboard login)
+- [x] **CICD-04**: DEPLOYMENT.md and render.yaml comments updated/audited to describe the native runtime accurately, live Render dashboard reconciled, and backend/Dockerfile + root .dockerignore retired in a separate reversible commit (`74c2a86`, run `49451791200`)
 
 ### Evidence-Driven Optimization (Phase 4)
 
@@ -76,7 +76,7 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 | CICD-01 | Phase 3 | Complete |
 | CICD-02 | Phase 3 | Complete |
 | CICD-03 | Phase 3 | Complete |
-| CICD-04 | Phase 3 | Blocked (`03-02` Task 2/5 awaiting Render dashboard access) |
+| CICD-04 | Phase 3 | Complete |
 | OPT-01 | Phase 4 | Pending |
 | OPT-02 | Phase 4 | Pending |
 | OPT-03 | Phase 4 | Pending |
@@ -89,4 +89,4 @@ Deferred to a future milestone. Tracked but not in current roadmap.
 
 ---
 *Requirements defined: 2026-12-13*
-*Last updated: 2026-12-15 — Phase 3 03-01 live-verified on main (d109c41, run 49367072493); CICD-01..03 Complete; CICD-04 blocked on Render dashboard verification for 03-02 Task 2/5*
+*Last updated: 2026-12-15 — Phase 3 complete (CICD-01..04; 03-01 d109c41, 03-02 74c2a86, run 49451791200)*

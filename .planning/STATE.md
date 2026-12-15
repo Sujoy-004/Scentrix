@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 3
-current_phase_name: Simplify remaining CI/CD workflow
-status: blocked
-stopped_at: 03-01 live-verified on main (d109c41, run 49367072493); run 49361926739 cancelled; 03-02 Tasks 1, 3, 4 on main; Task 2 live Render dashboard audit & Task 5 Docker deletion blocked on Render dashboard authentication
-last_updated: "2026-12-15T02:35:00Z"
+current_phase: 4
+current_phase_name: Evidence-driven backend/frontend optimization
+status: ready_for_phase_4
+stopped_at: Phase 3 complete (03-01 d109c41 + 03-02 Docker retirement 74c2a86, run 49451791200 validation-only PASS); ready for Phase 4 discovery
+last_updated: "2026-12-15T03:06:00Z"
 last_activity: 2026-12-15
-last_activity_desc: Verified run 49361926739 completed/cancelled, verified classifier fix d109c41 on main (61/61 classifier, 14/14 parity, run 49367072493 validation pass/deploys skipped); blocked on Render dashboard login for 03-02 Task 2/5 Docker retirement
-state_head: d109c41321afd149dd58f513f3f89bbe7608ee1c
+last_activity_desc: Phase 3 completed — owner verified Render dashboard (no drift), retired backend/Dockerfile + .dockerignore in 74c2a86 (run 49451791200 validation-only PASS, deploys skipped), updated planning/verification docs
+state_head: 74c2a862b5b475c545e12bcdcdb494b9a0f2acc9
 progress:
   total_phases: 4
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 8
-  completed_plans: 6
-  percent: 75
+  completed_plans: 7
+  percent: 88
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-13)
 
 **Core value:** A first-time visitor can go from zero knowledge to credible, explained fragrance recommendations in under a minute â€” no account, no card, no blank screen.
-**Current focus:** Phase 3 - Simplify remaining CI/CD workflow (`03-01` integrated & live-verified on `main` including `d109c41`, run `49367072493` green with deploys skipped; `03-02` Tasks 1, 3, 4 on `main`; **Task 2 live Render dashboard verification & Task 5 Docker retirement BLOCKED** because Render dashboard is unauthenticated in this session).
+**Current focus:** Phase 4 - Evidence-driven backend/frontend optimization (Phase 3 complete on `main`: `03-01` `d109c41` + `03-02` Docker retirement `74c2a86`, run `49451791200` validation-only PASS).
 
 ## Current Position
 
-Phase: 3 of 4 (Simplify remaining CI/CD workflow) — `03-01` complete on `main`; `03-02` Tasks 1, 3, 4 on `main`; Task 2/5 blocked
-Plan: 1/2 complete (`03-01` live on `main` `d109c41`), `03-02` blocked at Task 2/5 (`backend/Dockerfile` and `.dockerignore` retained untouched)
-Status: Blocked — Render dashboard (`https://dashboard.render.com/`) redirects to `/login-next` and no `RENDER_API_KEY` exists in this session, preventing live verification of `runtime=python`, `PYTHON_VERSION=3.11.18`, `autoSync=OFF`, and `autoDeployTrigger=off` before Task 5 deletion
-Last activity: 2026-12-15 — Verified run `49361926739` `completed/cancelled`; verified `d109c41` classifier fix (`61/61`, parity `14/14`, CI run `49367072493` pass/deploys skipped); recorded Render dashboard blocker and updated Phase 3 docs
+Phase: 4 of 4 (Evidence-driven backend/frontend optimization) — Phase 3 complete (`2/2` plans)
+Plan: 0/2 started in Phase 4 (`04-01`, `04-02` TBD)
+Status: Ready for Phase 4 baseline measurement discovery (`OPT-01..04`)
+Last activity: 2026-12-15 — Completed Phase 3 (`03-02` Task 2 owner Render dashboard audit, Task 5 Docker retirement `74c2a86` + run `49451791200` validation-only PASS, Tasks 6–7 closeout)
 
-Progress: [███████░░░] 75%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -78,7 +78,8 @@ None yet.
 - [Phase 1] Temp service scentrix-api-native-check deleted by user; verified 404 (Task 5 closed)
 - [Phase 1] setup-python 3.11.18 proven resolved in CI run 49079146252 (backend + e2e jobs executed)
 - [Phase 3] visual-snapshots.yml pin aligned to 3.11.18 (was 3.11 drift) — closed in Phase 3
-- [Phase 3] **BLOCKER (03-02 Task 2/5):** Render dashboard cannot be accessed in this session (`https://dashboard.render.com/` redirects to `/login-next`, `RENDER_API_KEY` unset across `Process`/`User`/`Machine`, no `~/.render` or `render` CLI). `backend/Dockerfile` and `.dockerignore` are retained until the owner verifies live Render settings or provides authenticated access.
+- [Phase 3] `03-02` Task 2 Render dashboard live audit verified by owner (2026-12-15): `scentrix-api` (`srv-dbc4149srm7s739jc660`, Python 3, `3.11.18`, `rootDir=backend`, `Auto-Deploy=OFF`), Blueprint `scentrix` (`exs-dbc40pjbc2fs73b7eg4g`, `Auto Sync=OFF`); pending Blueprint sync `84a6667` intentionally left unapproved/unapplied.
+- [Phase 3] Docker retirement completed in standalone commit `74c2a86` (`backend/Dockerfile` + `.dockerignore` deleted; run `49451791200` validation-only PASS, deploys skipped).
 - [Phase 2] Production switch completed under explicit user authorization; manual revocation of temporary Render workspace API key via Render Dashboard -> Account Settings -> API Keys remains an owner account action
 
 ## Deferred Items
@@ -91,6 +92,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: 03-01 live-verified on main (`d109c41`, run `49367072493`); run `49361926739` cancelled; `03-02` Tasks 1, 3, 4 on `main`; Task 2 live Render dashboard audit & Task 5 Docker retirement blocked on Render dashboard authentication
+Stopped at: Phase 3 complete (`03-01` `d109c41`, `03-02` `74c2a86`, run `49451791200` PASS); ready for Phase 4 discovery
 Resume file: .planning/phases/03-simplify-remaining-cicd-workflow/03-VERIFICATION.md
 

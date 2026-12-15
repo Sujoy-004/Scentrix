@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Native Python deployment, Docker out of CI** - Render backend runs natively on Python 3.11; CI drops the Docker build smoke; Dockerfile retained as rollback
 - [x] **Phase 2: Verify actual production deployment** - Live API + frontend proven end-to-end on the native runtime; go/no-go on retiring the Dockerfile (completed 2026-12-14)
-- [ ] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow simplified with gated exact-SHA deploy invariants intact and measured reduction (`03-01` live-verified on `main` at `d109c41`; `03-02` Tasks 1, 3, 4 on `main`, Task 2 live Render dashboard verification & Task 5 Docker retirement blocked on Render dashboard login)
+- [x] **Phase 3: Simplify remaining CI/CD workflow** - Post-Docker workflow simplified with gated exact-SHA deploy invariants intact, single-authority docs aligned, and Docker files retired (completed 2026-12-15)
 - [ ] **Phase 4: Evidence-driven backend/frontend optimization** - Measured baselines first; optimizations only where profiles prove a problem, with before/after proof
 
 ## Phase Details
@@ -58,11 +58,11 @@ Plans:
   2. Deploy path unchanged in guarantees: exact-SHA trigger, commit.id live confirmation, backend deploys before frontend, production concurrency never cancelled
   3. Before/after counts recorded (workflow lines, jobs, steps, typical wall-clock) showing a real reduction versus the 577-line baseline
   4. DEPLOYMENT.md + render.yaml describe the native runtime as the live path (Docker mentioned only as retired/rollback per Phase 2 decision)
-**Plans**: 2 planned, 1 complete (`03-01` live-verified on `main` via runs `49349361781` and `49367072493`; `03-02` Tasks 1, 3, 4 on `main`, Task 2 live Render dashboard audit & Task 5 Docker retirement blocked on Render dashboard access)
+**Plans**: 2/2 complete (`03-01` live-verified on `main` via runs `49349361781` and `49367072493`; `03-02` complete on `main` via commits `67fe1d3`, `a15c289`, `106b87b`, `cc05b4d`, and Docker retirement `74c2a86` / run `49451791200`)
 
 Plans:
 - [x] 03-01: Four-output classifier + workflow rewiring (wave 1; live-verified on `main`: `bf821b4`, `8a25a2b`, `d109c41`)
-- [ ] 03-02: Docs alignment (`DEPLOYMENT.md`, `render.yaml` audit) + separate Docker retirement commit (wave 2; Tasks 1, 3, 4 on `main`, Task 2 live Render dashboard check & Task 5 Docker deletion blocked on Render dashboard login)
+- [x] 03-02: Docs alignment (`DEPLOYMENT.md`, `render.yaml` audit) + separate Docker retirement commit (wave 2; complete on `main`: `67fe1d3`..`cc05b4d`, `74c2a86` / run `49451791200`)
 
 ### Phase 4: Evidence-driven backend/frontend optimization
 **Goal**: Backend and frontend code are optimized only where measurements prove a problem: baselines captured first (latency, memory, CI duration, bundle size), each change justified by a profile and verified with before/after numbers plus the existing test suite.
@@ -88,5 +88,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Native Python deployment, Docker out of CI | Plans: 2/2 | Complete (pushed, CI green) | 2026-12-13 |
 | 2. Verify actual production deployment | 2/2 | Complete    | 2026-12-14 |
-| 3. Simplify remaining CI/CD workflow | 1/2 | Blocked on Render dashboard access for 03-02 Task 2/5 (03-01 live-verified on `main`; 03-02 Tasks 1, 3, 4 on `main`) | - |
+| 3. Simplify remaining CI/CD workflow | 2/2 | Complete | 2026-12-15 |
 | 4. Evidence-driven backend/frontend optimization | Plans: 0/2 (drafts 04-01, 04-02) | Not started | - |
