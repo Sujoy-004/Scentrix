@@ -19,10 +19,21 @@ A first-time visitor can go from zero knowledge to credible, explained fragrance
 
 ### Active
 
-- [ ] Native Python deployment on Render (no Docker build) proven equivalent to the current image, with the Dockerfile retained until verification passes
-- [ ] Actual production deployment verified end-to-end (health, catalog, quiz, recommendations, DB-backed paths) under the native runtime
-- [ ] Remaining CI/CD workflow simplified after Docker removal, keeping the exact-SHA gated-deploy guarantees
-- [ ] Backend/frontend optimization driven by measurable baselines, not speculative rewrites
+- [x] Native Python deployment on Render (no Docker build) proven equivalent; Dockerfile retired in Phase 3 (74c2a86) after Phase 2 GO
+- [x] Actual production deployment verified end-to-end (health, catalog, quiz, recommendations, DB-backed paths) under the native runtime
+- [x] Remaining CI/CD workflow simplified after Docker removal, keeping the exact-SHA gated-deploy guarantees
+- [x] Backend optimization (C3/C4) driven by measurable baselines with golden-parity proof; frontend optimization OPT-03 deferred by owner 2026-12-15 (no frontend optimization landed)
+
+## Current State (v1.0 shipped 2026-12-15)
+
+Milestone v1.0 complete: production code 2ba70d1 on main, Render backend live (dep-dcgibnsipgvc73fng8pg), Stage D verified. 17/18 v1 requirements satisfied; OPT-03 deferred by owner. Archive: .planning/milestones/v1.0-ROADMAP.md + v1.0-REQUIREMENTS.md; audit: v1.0-MILESTONE-AUDIT.md (PASSED WITH ACCEPTED DEFERRALS).
+
+## Next Milestone Goals (candidates — to be defined via /gsd-new-milestone)
+
+- OPT-03: measured frontend bundle/loading optimization (F1 _headers, F2 FragranceCard lazy, F3 CI node_modules caching)
+- Production State2/feature_based hash-order determinism (CI PYTHONHASHSEED=0 only stabilizes tests, not production)
+- SEC-01..03: legacy auth retirement, rating/query bounds, log/CORS hardening
+- PROD-01: device-local collections/wishlist or shareable scent profiles
 
 ### Out of Scope
 
@@ -58,4 +69,4 @@ A first-time visitor can go from zero knowledge to credible, explained fragrance
 | Codebase mapped before planning (76d61dc at a579425) | Phase scope grounded in real render.yaml/Dockerfile/CI evidence | ✓ Good |
 
 ---
-*Last updated: 2026-12-13 after milestone ordering directive (native deploy -> verify prod -> simplify CI -> optimize)*
+*Last updated: 2026-12-15 — milestone v1.0 complete and released @2ba70d1 (Stage D verified); next milestone via /gsd-new-milestone*

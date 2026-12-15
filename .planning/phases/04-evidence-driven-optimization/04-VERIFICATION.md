@@ -7,7 +7,7 @@
 
 | Role | Name | Decision | Date | Evidence refs |
 |---|---|---|---|---|
-| Owner (product) | — pending — | ☐ Approve ☐ Approve w/ conditions ☐ Reject | — | — |
+| Owner (product) | Sujoy-004 (via m00960 authorization + Stage D) | Approve (release executed) | 2026-12-15 | 04-STAGE-D-REPORT.md |
 | Reviewer (independent audit) | read-only audits @8864370 | CODE-COMPLETE confirmed (qualified) | 2026-12-15 | `04-02-SUMMARY.md`, audit verdicts therein |
 
 No merge, push, or deploy is authorized by this record. Branch disposition remains an explicit owner decision.
@@ -65,3 +65,7 @@ Scope guardrails: golden parity assertions stay exact (no order-insensitive weak
 - [ ] Frontend loads recommendations end-to-end against production API (no localhost fallback)
 - [ ] No semantic drift vs golden expectations (ids/scores where deterministic)
 - [ ] Rollback path confirmed (`git checkout --` per-candidate, or revert of merge commit) but not exercised unless needed
+
+## Stage D addendum (2026-12-15) — supersedes header status above
+
+The NOT FULLY VERIFIED / Stage D outstanding header above was written before the authorized production release. It is superseded by 04-STAGE-D-REPORT.md: owner authorized direct fast-forward of 2ba70d1 to main, approved the Production environment gate, Render backend went live at 2ba70d1 (deploy dep-dcgibnsipgvc73fng8pg), main run 49530271311 succeeded, and Stage D probes (evidence/live_stage_d.json) completed. Phase 4 final status: VERIFIED-RELEASED for OPT-01, OPT-02 (C3,C4), OPT-04; OPT-03 remains deferred by owner (no frontend optimization landed). Production feature_based hash-order nondeterminism remains unresolved (CI seed only stabilizes the CI test process). The unchecked UAT boxes above were executed via Stage D probes + PR/main CI; see 04-STAGE-D-REPORT.md Integration checks.
