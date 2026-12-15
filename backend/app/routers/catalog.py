@@ -17,9 +17,11 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app.schemas.schemas import StandardResponse
 from app.services.catalog import (
+    _as_list,
     _normalize_id,
     get_catalog_map,
     get_catalog_version,
+    primary_families_for_label,
 )
 from app.services.catalog import (
     get_catalog as get_catalog_rows,
@@ -28,17 +30,11 @@ from app.services.catalog import (
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/fragrances", tags=["fragrances"])
 
+# Compatibility alias: tests and _row_to_item use the router-local name.
+_primary_families = primary_families_for_label
 
-def _as_list(value: Any) -> list[str]:
-    """Coerce a notes/accords cell (list or comma-string) to a clean str list."""
-    if value is None:
-        return []
-    if isinstance(value, str):
-        raw = [item.strip() for item in value.split(",") if item.strip()]
-    else:
-        raw = list(value)
-    return [str(item).strip() for item in raw if item and str(item).strip()]
 
+# _as_list is imported from app.services.catalog (Phase 4 C3 single source).
 
 def _row_to_item(row: dict[str, Any], match_score: float | None = None) -> dict[str, Any]:
     """Project one hydrated catalog row into the catalog/detail response shape.
@@ -77,95 +73,7 @@ def _matches_text(value: str, query: str) -> bool:
     return query in value.lower()
 
 
-# Canonical family slugs (substring-matched against a fragrance's primary accord).
-_CANONICAL_FAMILIES = [
-    "amber",
-    "animalic",
-    "aquatic",
-    "aromatic",
-    "citrus",
-    "earthy",
-    "floral",
-    "fresh",
-    "fruity",
-    "gourmand",
-    "green",
-    "leather",
-    "musky",
-    "oriental",
-    "powdery",
-    "smoky",
-    "spicy",
-    "woody",
-]
-
-# Lowercased primary-accord labels -> family slug(s). Compound labels resolve to
-# both constituent families (e.g. Amber-Oriental counts toward amber AND oriental).
-PRIMARY_ACCORD_TO_FAMILY: dict[str, list[str]] = {
-    "amber-oriental": ["amber", "oriental"],
-    "white-floral": ["floral"],
-    "marine-aquatic": ["aquatic"],
-    "marin-aquatic": ["aquatic"],
-    "earthy-mossy": ["earthy"],
-    "warm spicy": ["spicy"],
-    "fresh spicy": ["spicy"],
-    "soft spicy": ["spicy"],
-    "rose": ["floral"],
-    "iris": ["floral"],
-    "tuberose": ["floral"],
-    "violet": ["floral"],
-    "jasmine": ["floral"],
-    "oud": ["woody"],
-    "sandalwood": ["woody"],
-    "cedar": ["woody"],
-    "vetiver": ["woody"],
-    "patchouli": ["woody"],
-    "agarwood": ["woody"],
-    "lactonic": ["gourmand"],
-    "caramel": ["gourmand"],
-    "chocolate": ["gourmand"],
-    "vanilla": ["gourmand"],
-    "sweet": ["gourmand"],
-    "almond": ["gourmand"],
-    "tropical": ["fruity"],
-    "cherry": ["fruity"],
-    "coconut": ["fruity"],
-    "cacao": ["fruity"],
-    "nutty": ["fruity"],
-    "coffee": ["fruity"],
-    "beeswax": ["fruity"],
-    "coca-cola": ["fruity"],
-    "lavender": ["aromatic"],
-    "herbal": ["aromatic"],
-    "aldehydic": ["powdery"],
-    "soapy": ["powdery"],
-    "talc": ["powdery"],
-    "tobacco": ["smoky"],
-    "incense": ["smoky"],
-    "musk": ["musky"],
-    "white musk": ["musky"],
-    "clean musk": ["musky"],
-    "mineral": ["aquatic"],
-    "balsamic": ["oriental"],
-    "resin": ["oriental"],
-    "cinnamon": ["spicy"],
-}
-
-
-def _primary_families(primary_accord: str) -> list[str]:
-    """Map a fragrance's PRIMARY (strongest) accord to family slug(s).
-
-    Exact compound/simple labels come from PRIMARY_ACCORD_TO_FAMILY; otherwise
-    the canonical family slugs are substring-matched against the label.
-    """
-    label = (primary_accord or "").strip().lower()
-    if not label:
-        return []
-    if label in PRIMARY_ACCORD_TO_FAMILY:
-        return PRIMARY_ACCORD_TO_FAMILY[label]
-    return [slug for slug in _CANONICAL_FAMILIES if slug in label]
-
-
+# Canonical family tables (Phase 4 C3) live in app.services.catalog; imported above.
 def _filter_rows(
     rows: list[dict[str, Any]],
     *,
@@ -186,35 +94,56 @@ def _filter_rows(
 
     results: list[tuple[dict[str, Any], float]] = []
     for row in rows:
-        name = str(row.get("name", "") or "")
-        brand_name = str(row.get("brand", "") or "")
-        description = str(row.get("description", "") or "")
-        top_notes = _as_list(row.get("top_notes"))
-        middle_notes = _as_list(row.get("middle_notes"))
-        base_notes = _as_list(row.get("base_notes"))
-        accords = _as_list(row.get("accords"))
-
-        if brand_norm and not _matches_text(brand_name, brand_norm):
+        # Phase 4 C3: consume _hydrate precomputed lowered fields when present
+        # (canonical catalog). Synthetic/unhydrated rows fall back to the exact
+        # original on-the-fly derivation (_as_list + .lower()), so semantics
+        # are identical for every row.
+        brand_lower = row.get("_brand_lower")
+        if brand_lower is None:
+            brand_lower = str(row.get("brand", "") or "").lower()
+        if brand_norm and brand_norm not in brand_lower:
             continue
 
         if family_norm:
-            primary = accords[0] if accords else ""
-            if family_norm not in _primary_families(primary):
+            primary_fams = row.get("_primary_families")
+            if primary_fams is None:
+                _accords_fb = _as_list(row.get("accords"))
+                primary_fams = _primary_families(_accords_fb[0] if _accords_fb else "")
+            if family_norm not in primary_fams:
                 continue
 
         if accord_norm:
-            if not any(accord_norm in a.lower() for a in accords):
+            accords_lower = row.get("_accords_lower")
+            if accords_lower is None:
+                accords_lower = tuple(a.lower() for a in _as_list(row.get("accords")))
+            if not any(accord_norm in a for a in accords_lower):
                 continue
 
         if not query_norm:
             results.append((row, 0.0))
             continue
 
-        haystack = [name.lower(), brand_name.lower(), description.lower()]
-        haystack.extend(n.lower() for n in top_notes)
-        haystack.extend(n.lower() for n in middle_notes)
-        haystack.extend(n.lower() for n in base_notes)
-        haystack.extend(a.lower() for a in accords)
+        haystack = [
+            row.get("_name_lower") if row.get("_name_lower") is not None else str(row.get("name", "") or "").lower(),
+            brand_lower,
+            row.get("_description_lower") if row.get("_description_lower") is not None else str(row.get("description", "") or "").lower(),
+        ]
+        _top = row.get("_top_notes_lower")
+        if _top is None:
+            _top = tuple(n.lower() for n in _as_list(row.get("top_notes")))
+        _mid = row.get("_middle_notes_lower")
+        if _mid is None:
+            _mid = tuple(n.lower() for n in _as_list(row.get("middle_notes")))
+        _base = row.get("_base_notes_lower")
+        if _base is None:
+            _base = tuple(n.lower() for n in _as_list(row.get("base_notes")))
+        _acc = row.get("_accords_lower")
+        if _acc is None:
+            _acc = tuple(a.lower() for a in _as_list(row.get("accords")))
+        haystack.extend(_top)
+        haystack.extend(_mid)
+        haystack.extend(_base)
+        haystack.extend(_acc)
 
         query_terms = query_norm.split()
         if not query_terms:

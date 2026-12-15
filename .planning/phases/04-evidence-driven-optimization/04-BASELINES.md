@@ -335,3 +335,41 @@ Task 1 is a blocking checkpoint: the owner must reply with an option
 (`approve-ranked-backend-only` /
 `approve-ranked-backend-and-conditional-frontend` / `defer-all-no-edits`)
 and candidate IDs before any `backend/app/` change.
+
+## Stage B results - 04-02 (C3, C4 only)
+
+Implemented under owner approval approve-ranked-backend-only C3,C4 then explicit plan approval: C4 first (validated), then C3. C1/C2 deferred, C5 rejected, C6/F1-F3 not authorized. No changes outside the three approved files plus one new test file.
+
+### What changed
+- C4 popularity sorted-row cache (services/popularity.py): caches rating_count-descending order only for canonical get_catalog() list, keyed by retained strong reference + is identity + id() + get_catalog_version() + length. Stable sort preserved; synthetic catalogs always fresh-sort; get_top still builds fresh output dicts per call.
+- C3 catalog filter precomputation (services/catalog.py _hydrate + routers/catalog.py _filter_rows): _hydrate precomputes _name_lower/_brand_lower/_description_lower/_top_notes_lower/_middle_notes_lower/_base_notes_lower/_accords_lower/_primary_accord_lower/_primary_families using identical _as_list coercion and .lower() derivation previously per row per request. _as_list and canonical family tables moved to services/catalog.py as single source; router re-imports and keeps _primary_families alias. _filter_rows consumes precomputed values with exact on-the-fly fallback for synthetic rows. Internal keys never leak (explicit projections, tested).
+
+### Correctness
+- Golden parity: 25/25 passed, fixture unchanged (git diff on golden_parity.json empty).
+- Full backend suite: 95 passed (84 pre-existing + 11 new Stage B tests).
+- Ruff on backend/app + Stage B tests: clean.
+- C3 tests verify all 4559 rows vs verbatim original-algorithm oracle (8 cases), synthetic fallback equivalence, mixed rows, precomputed identity, zero leakage.
+- C4 tests verify byte-identical order/ties vs reference sort, fresh dicts, synthetic bypass, version/length invalidation, empty catalog.
+### Measured effect (in-process microbenchmarks, N=80 median; before via git-stash bridge)
+| Path | Before | After | Effect |
+|---|---|---|---|
+| _filter_rows family=amber (no q) | 20.12 ms | 0.78 ms | ~26x |
+| _filter_rows q=oud | 39.54 ms | 13.20 ms | ~3.0x |
+| _filter_rows brand=byredo q=vanilla | 15.84 ms | 0.60 ms | ~26x |
+| _filter_rows no filters | 16.17 ms | 0.87 ms | ~19x |
+| PopularityService.get_top(12) | 0.85 ms | 0.006 ms | ~140x |
+
+### Measured effect (full harness, two complete after runs; evidence/backend_after.json)
+| Scenario warm median | Before | After1 | After2 |
+|---|---|---|---|
+| catalog_family_amber200 | 10.18 ms | 14.11 ms | 13.47 ms |
+| catalog_default20 | 6.36 ms | 8.71 ms | 7.50 ms |
+| reco_state2_warm | 261.60 ms | 135.49 ms | 134.33 ms |
+| reco_cold_seed200 | 35.98 ms | 21.13 ms | 20.74 ms |
+- cProfile proves mechanism: catalog filter 10x cumtime 1.800s to 0.043s (2366482 to 93662 calls; _as_list 182360 calls eliminated); popularity get_top 30x 0.168s to 0.001s (sorted eliminated after first call).
+- Honest limitation: end-to-end HTTP medians dominated by TestClient/FastAPI overhead (~5-8ms floor; health also rose 5.00 to 6.66ms between sessions), so harness medians do not show in-process filter gain and are not a regression - filter isolated by microbench + cProfile. State2/seed200 harness gains are machine-load variance, not claimed C3/C4 effects.
+- Memory within budget: tracemalloc peak 74802916 to 83076365 B (+7.89 MiB, under 10 MiB stop/revert budget, stable both runs); RSS ~194MB to ~212MB is explicit precompute cost.
+- Import time rose (4.7s to 6.2s) consistent with one-time hydration precompute. Win32 capped limits still could not apply on this build (err 24), unchanged from Stage A.
+
+### Rollback
+git checkout -- backend/app/services/popularity.py reverts C4 alone; git checkout -- backend/app/services/catalog.py backend/app/routers/catalog.py reverts C3 alone. Fixture never edited.
